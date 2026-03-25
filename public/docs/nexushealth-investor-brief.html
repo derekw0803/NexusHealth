@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHealth — Seed Round Investor Brief | Confidential</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D1117;
+      --surface: #161B22;
+      --surface2: #1C2330;
+      --border: #2A3140;
+      --teal: #0AB993;
+      --teal-dim: #088F71;
+      --teal-glow: rgba(10, 185, 147, 0.12);
+      --teal-glow-strong: rgba(10, 185, 147, 0.20);
+      --text: #E6EDF3;
+      --text-muted: #8B949E;
+      --text-dim: #58667A;
+      --amber: #F0A000;
+      --amber-dim: rgba(240, 160, 0, 0.12);
+      --red: #E05252;
+      --red-dim: rgba(224, 82, 82, 0.10);
+      --blue: #3B82F6;
+      --blue-dim: rgba(59, 130, 246, 0.10);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Syne', system-ui, sans-serif;
+      line-height: 1.25;
+    }
+
+    a { color: var(--teal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── CONFIDENTIAL BANNER ── */
+    .conf-banner {
+      background: linear-gradient(90deg, #1a0e0e 0%, #2a1010 50%, #1a0e0e 100%);
+      border-bottom: 1px solid var(--red);
+      text-align: center;
+      padding: 9px 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--red);
+    }
+
+    /* ── NAVIGATION / TOC ── */
+    .toc-wrapper {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 48px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .toc-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .toc-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--teal);
+      white-space: nowrap;
+      margin-right: 8px;
+    }
+    .toc-sep {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+    }
+    .toc-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      list-style: none;
+    }
+    .toc-links a {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+      transition: color 0.15s;
+      white-space: nowrap;
+    }
+    .toc-links a:hover { color: var(--teal); text-decoration: none; }
+
+    /* ── PAGE WRAPPER ── */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+
+    /* ── COVER ── */
+    .cover {
+      padding: 96px 0 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cover-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-glow);
+      border: 1px solid var(--teal-dim);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--teal);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+    .cover-tag-dot {
+      width: 6px; height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+    }
+    .cover-title {
+      font-size: 56px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .cover-title span { color: var(--teal); }
+    .cover-subtitle {
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      max-width: 600px;
+    }
+    .cover-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+    .cover-metric {
+      background: var(--surface);
+      padding: 24px 20px;
+    }
+    .cover-metric-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--teal);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .cover-metric-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .cover-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cover-meta-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      font-weight: 600;
+    }
+    .cover-meta-value {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      padding: 72px 0 0;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 64px;
+    }
+    .section:last-of-type { border-bottom: none; }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .section-intro {
+      font-size: 17px;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 40px;
+      line-height: 1.65;
+    }
+
+    /* ── CALLOUT BOX ── */
+    .callout {
+      background: var(--teal-glow);
+      border: 1px solid var(--teal-dim);
+      border-left: 3px solid var(--teal);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin: 28px 0;
+    }
+    .callout-amber {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      border-left-color: var(--amber);
+    }
+    .callout-red {
+      background: var(--red-dim);
+      border-color: #8B3030;
+      border-left-color: var(--red);
+    }
+    .callout-blue {
+      background: var(--blue-dim);
+      border-color: #2D5FA6;
+      border-left-color: var(--blue);
+    }
+    .callout-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      color: var(--teal);
+    }
+    .callout-amber .callout-title { color: var(--amber); }
+    .callout-red .callout-title { color: var(--red); }
+    .callout-blue .callout-title { color: var(--blue); }
+    .callout p { font-size: 14.5px; color: var(--text); line-height: 1.65; }
+
+    /* ── GRID ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .card p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── STAT BLOCKS ── */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 28px 0;
+    }
+    .stat-block {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--teal);
+      display: block;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── TABLES ── */
+    .table-wrapper {
+      overflow-x: auto;
+      margin: 28px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    thead {
+      background: var(--surface2);
+    }
+    th {
+      padding: 13px 16px;
+      text-align: left;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th.right, td.right { text-align: right; }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .td-teal { color: var(--teal); font-weight: 700; font-family: 'Syne', sans-serif; }
+    .td-muted { color: var(--text-muted); }
+    .td-amber { color: var(--amber); font-weight: 600; }
+    .td-red { color: var(--red); }
+    .td-bold { font-weight: 700; }
+    .table-note {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 10px;
+      padding: 0 4px;
+      font-style: italic;
+    }
+
+    /* ── PILL TAGS ── */
+    .pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 100px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .pill-teal { background: var(--teal-glow); color: var(--teal); border: 1px solid var(--teal-dim); }
+    .pill-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(240,160,0,0.3); }
+    .pill-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(224,82,82,0.3); }
+
+    /* ── PROBLEM BLOCKS ── */
+    .problem-list { list-style: none; margin: 24px 0; }
+    .problem-list li {
+      display: flex;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .problem-list li:last-child { border-bottom: none; }
+    .prob-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--teal);
+      min-width: 32px;
+      line-height: 1.3;
+    }
+    .prob-text h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+    .prob-text p { font-size: 13.5px; color: var(--text-muted); }
+
+    /* ── ARCHITECTURE TIERS ── */
+    .tier-list { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .tier-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .tier-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--teal);
+      background: var(--teal-glow);
+      border: 1px solid var(--teal-dim);
+      border-radius: 6px;
+      padding: 4px 10px;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+    .tier-body h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .tier-body p { font-size: 13px; color: var(--text-muted); }
+
+    /* ── RISK MATRIX ── */
+    .risk-row { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 16px; margin-bottom: 14px; align-items: start; }
+    .risk-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+    .risk-text p { font-size: 12.5px; color: var(--text-muted); }
+    .risk-level {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding-top: 4px;
+    }
+    .risk-dot { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+    .risk-dot-high { background: rgba(224,82,82,0.15); color: var(--red); border: 2px solid var(--red); }
+    .risk-dot-med { background: rgba(240,160,0,0.12); color: var(--amber); border: 2px solid var(--amber); }
+    .risk-dot-low { background: var(--teal-glow); color: var(--teal); border: 2px solid var(--teal-dim); }
+    .risk-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.08em; }
+    .risk-mitigation { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+    .risk-mitigation p { font-size: 13px; color: var(--text-muted); }
+    .risk-mitigation strong { color: var(--text); font-size: 12px; display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .risk-divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+    /* ── USE OF FUNDS BAR ── */
+    .fund-item { margin-bottom: 16px; }
+    .fund-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .fund-label { font-size: 14px; font-weight: 600; }
+    .fund-amount { font-size: 14px; font-weight: 700; color: var(--teal); }
+    .fund-bar-bg { background: var(--surface2); border-radius: 100px; height: 8px; overflow: hidden; }
+    .fund-bar-fill { background: linear-gradient(90deg, var(--teal), var(--teal-dim)); height: 100%; border-radius: 100px; }
+
+    /* ── PILOT TABLE BADGE ── */
+    .hospital-name { font-weight: 600; }
+    .hospital-state { font-size: 11px; color: var(--text-dim); }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 80px;
+      padding: 32px 48px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--teal);
+    }
+    .footer-tagline {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .footer-right {
+      text-align: right;
+      font-size: 12px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+    .footer-conf {
+      color: var(--red);
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── INLINE LIST STYLES ── */
+    ul.plain-list { list-style: none; padding: 0; margin: 16px 0; }
+    ul.plain-list li {
+      padding: 6px 0 6px 20px;
+      position: relative;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    ul.plain-list li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 15px;
+      width: 6px;
+      height: 6px;
+      background: var(--teal);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+    /* ── TEAM MEMBER ── */
+    .team-placeholder {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 24px;
+    }
+    .team-placeholder h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+    .team-placeholder p { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+    /* ── INVESTMENT TERMS ── */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 28px 0;
+    }
+    .terms-cell {
+      background: var(--surface);
+      padding: 22px 20px;
+    }
+    .terms-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-dim);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .terms-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.1;
+    }
+    .terms-value-sm {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .terms-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ── PRINT STYLES ── */
+    @media print {
+      :root {
+        --bg: #ffffff;
+        --surface: #f5f5f5;
+        --surface2: #eeeeee;
+        --border: #cccccc;
+        --teal: #007a61;
+        --teal-dim: #006652;
+        --teal-glow: rgba(0,122,97,0.08);
+        --teal-glow-strong: rgba(0,122,97,0.15);
+        --text: #111111;
+        --text-muted: #444444;
+        --text-dim: #777777;
+        --amber: #b37800;
+        --amber-dim: rgba(179,120,0,0.1);
+        --red: #cc2222;
+        --red-dim: rgba(204,34,34,0.08);
+        --blue: #1a4faa;
+        --blue-dim: rgba(26,79,170,0.08);
+      }
+      .conf-banner { background: #fdf2f2; }
+      .toc-wrapper { position: static; }
+      body { font-size: 12px; }
+      .cover-title { font-size: 40px; }
+      .section-title { font-size: 26px; }
+      a { color: var(--teal); }
+      .fund-bar-fill { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    }
+
+    @media (max-width: 768px) {
+      .page { padding: 0 20px 60px; }
+      .toc-wrapper { padding: 14px 20px; }
+      .cover-title { font-size: 36px; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .risk-row { grid-template-columns: 1fr; }
+      footer { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-right { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CONFIDENTIAL BANNER -->
+<div class="conf-banner">
+  CONFIDENTIAL &amp; PROPRIETARY &mdash; FOR ACCREDITED INVESTOR USE ONLY &mdash; DO NOT DISTRIBUTE
+</div>
+
+<!-- STICKY NAVIGATION / TOC -->
+<nav class="toc-wrapper">
+  <div class="toc-inner">
+    <span class="toc-logo">NexusHealth</span>
+    <div class="toc-sep"></div>
+    <ul class="toc-links">
+      <li><a href="#executive-summary">Executive Summary</a></li>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#solution">Solution</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#business-model">Business Model</a></li>
+      <li><a href="#financials">Financials</a></li>
+      <li><a href="#use-of-funds">Use of Funds</a></li>
+      <li><a href="#pilot-traction">Pilot Traction</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#competitive-moat">Moat</a></li>
+      <li><a href="#risk-matrix">Risks</a></li>
+      <li><a href="#investment-terms">Terms</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════════════════
+       COVER
+  ══════════════════════════════════════════════════════════ -->
+  <section id="cover" class="cover">
+    <div class="cover-tag">
+      <span class="cover-tag-dot"></span>
+      Seed Round — Series Seed Preferred
+    </div>
+    <h1 class="cover-title">Nexus<span>Health</span></h1>
+    <p class="cover-subtitle">AI-Powered Claims Denial Recovery &amp; Unified Patient Health Records for Health Systems on Oracle Cerner</p>
+
+    <div class="cover-metrics">
+      <div class="cover-metric">
+        <div class="cover-metric-value">$4M</div>
+        <div class="cover-metric-label">Seed Round Ask</div>
+      </div>
+      <div class="cover-metric">
+        <div class="cover-metric-value">$89B</div>
+        <div class="cover-metric-label">Denied Annually (US)</div>
+      </div>
+      <div class="cover-metric">
+        <div class="cover-metric-value">91%+</div>
+        <div class="cover-metric-label">AI Denial Prediction</div>
+      </div>
+      <div class="cover-metric">
+        <div class="cover-metric-value">300+</div>
+        <div class="cover-metric-label">Hospitals Unlocked<br><span style="font-size:12px;font-weight:400;color:var(--text-muted)">per Cerner build</span></div>
+      </div>
+      <div class="cover-metric">
+        <div class="cover-metric-value">5</div>
+        <div class="cover-metric-label">Pilot Hospitals Signed</div>
+      </div>
+      <div class="cover-metric">
+        <div class="cover-metric-value">$220K</div>
+        <div class="cover-metric-label">Pilot Contracts Signed</div>
+      </div>
+    </div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Document Date</span>
+        <span class="cover-meta-value">March 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Round Type</span>
+        <span class="cover-meta-value">Series Seed Preferred</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Use of Funds</span>
+        <span class="cover-meta-value">Engineering, GTM, Regulatory</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">Target Close</span>
+        <span class="cover-meta-value">Q2 2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-label">EHR Platform</span>
+        <span class="cover-meta-value">Oracle Cerner (FHIR R4)</span>
+      </div>
+    </div>
+
+    <div class="callout callout-amber" style="margin-top:40px;">
+      <div class="callout-title">Disclosure — Pilot Status</div>
+      <p>Pilot contracts with five hospitals have been signed and fees collected. Integration with Oracle Cerner is currently in progress. Go-live and live performance data are projected for <strong>Q3 2026</strong>. All performance figures cited in this document (denial rate reduction, reversal success rates, AI accuracy) are based on <strong>modeled projections and pre-integration analysis</strong>, not yet from live production deployments. Investors should treat these as forward-looking estimates until confirmed post go-live.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       EXECUTIVE SUMMARY
+  ══════════════════════════════════════════════════════════ -->
+  <section id="executive-summary" class="section">
+    <div class="section-label">01 &mdash; Overview</div>
+    <h2 class="section-title">Executive Summary</h2>
+    <p class="section-intro">NexusHealth is rebuilding the revenue cycle layer of U.S. hospitals — starting with the $12B claims denial recovery problem, and expanding into the fragmented patient health records ecosystem.</p>
+
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:20px;">U.S. hospitals lose an estimated <strong style="color:var(--text);">$89 billion</strong> annually to insurance claim denials. The average denial rate sits at 22% — yet hospitals that deploy best-practice appeals processes recover 40–70% of initially denied revenue. The gap between what is lost and what is recoverable exists almost entirely because of manual, fragmented, staff-intensive denial management workflows that cannot scale.</p>
+
+    <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px;">NexusHealth addresses this with a dual-module SaaS platform: an AI-powered denial prediction and appeals automation engine, and a unified patient health record aggregation layer built natively on FHIR R4. The platform integrates with Oracle Cerner — a single build that unlocks addressable reach across <strong style="color:var(--text);">300+ hospitals in 46 states</strong> without bespoke per-hospital engineering. Five community and regional hospitals have signed pilot contracts totaling $220,000 in signed fees, with integration in progress and go-live targeted for Q3 2026.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Denial Recovery Engine</div>
+        <p>AI models trained on payer-specific denial patterns predict claim rejections before submission with 91%+ accuracy (projected). Automated appeals workflows route denials, generate appeal letters, and track reversal timelines by payer. Modeled to reduce denial rates from the industry average of 22% to 9% within 90 days of go-live.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Unified Health Records Layer</div>
+        <p>A three-tier FHIR R4 aggregation architecture normalizes patient data across native FHIR, EDI hybrid, and SFTP sources. Provides clinicians and revenue cycle staff with a single, longitudinal patient record — eliminating duplicate data requests, reducing prior authorization friction, and providing audit trails for payer appeals.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:32px;">
+      <div class="callout-title">The Oracle Cerner Multiplier</div>
+      <p>A single Oracle Cerner FHIR R4 build ($85,000 engineering investment) creates a platform-level integration that propagates across every Oracle Cerner customer hospital without incremental per-hospital engineering cost. Oracle Cerner serves over 25,000 clients globally and has over 300 hospital customers in 46 U.S. states. NexusHealth's go-to-market is structured around this platform leverage.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       THE PROBLEM
+  ══════════════════════════════════════════════════════════ -->
+  <section id="problem" class="section">
+    <div class="section-label">02 &mdash; Market Pain</div>
+    <h2 class="section-title">The Problem</h2>
+    <p class="section-intro">Hospital revenue cycles are operating with 1990s-era manual processes against increasingly sophisticated payer denial algorithms. The result is a $12 billion annually recoverable revenue gap that most health systems simply write off.</p>
+
+    <ul class="problem-list">
+      <li>
+        <span class="prob-num">01</span>
+        <div class="prob-text">
+          <h4>Claims Denials Are Accelerating, Not Declining</h4>
+          <p>The average U.S. hospital denial rate has climbed to 22% of submitted claims. Payers have invested billions in AI-powered pre-authorization review and auto-adjudication systems. Hospitals have not made equivalent investments in their submission and appeals processes — creating a systematic asymmetry that favors payers. The Change Healthcare cyberattack of 2024 further exposed how fragile centralized claims infrastructure is.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prob-num">02</span>
+        <div class="prob-text">
+          <h4>Appeals Are Manual, Slow, and Resource-Intensive</h4>
+          <p>Most health systems manage denials with dedicated FTE staff manually reviewing denial codes, cross-referencing payer-specific criteria, drafting appeal letters, and tracking deadlines across dozens of payer portals. Staff-to-denied-claim ratios are unsustainable. Community hospitals — the most financially vulnerable segment — often have one or two revenue cycle staff managing hundreds of concurrent appeals with no systematic tooling.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prob-num">03</span>
+        <div class="prob-text">
+          <h4>Patient Health Records Remain Fragmented</h4>
+          <p>Even within a single EHR ecosystem, patient records exist across multiple formats: native FHIR, legacy HL7 v2 over EDI, flat-file SFTP feeds, scanned PDFs, and disconnected external sources. Revenue cycle and clinical staff routinely operate on incomplete records — leading to avoidable denials (missing prior auth documentation, incomplete clinical evidence) that are entirely preventable with proper data aggregation.</p>
+        </div>
+      </li>
+      <li>
+        <span class="prob-num">04</span>
+        <div class="prob-text">
+          <h4>Existing Solutions Are Either Too Generic or Too Expensive</h4>
+          <p>Large RCM vendors (Waystar, Experian Health, Nthrive) target enterprise health systems and require multi-year contracts, lengthy implementations, and seven-figure licensing. Small and mid-size hospitals — which represent the majority of U.S. hospital volume — are consistently underserved and frequently rely on bolt-on modules from their EHR vendor that lack AI-native denial prevention capabilities.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="stat-row">
+      <div class="stat-block">
+        <span class="stat-num">$89B</span>
+        <span class="stat-label">Denied annually (US hospitals)</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">$12B</span>
+        <span class="stat-label">Recoverable with best-practice appeals</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">22%</span>
+        <span class="stat-label">Industry avg. denial rate</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">~60%</span>
+        <span class="stat-label">Denials never appealed</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num">$25B</span>
+        <span class="stat-label">Incremental admin cost of denials</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       THE SOLUTION
+  ══════════════════════════════════════════════════════════ -->
+  <section id="solution" class="section">
+    <div class="section-label">03 &mdash; Product</div>
+    <h2 class="section-title">The Solution</h2>
+    <p class="section-intro">NexusHealth is a dual-module SaaS platform purpose-built for Oracle Cerner health systems, delivering AI-native denial recovery and unified patient health records in a single integration.</p>
+
+    <div class="grid-2" style="margin-bottom:28px;">
+      <div class="card">
+        <div class="card-title">Module 1 — Denial Recovery AI</div>
+        <p style="margin-bottom:12px;">Pre-submission claim scoring identifies high-risk claims before they leave the hospital. The model is trained on payer-specific denial pattern libraries, CPT/ICD code combinations, prior auth requirements, and historical adjudication data.</p>
+        <ul class="plain-list" style="margin:0;">
+          <li>91%+ pre-submission denial prediction accuracy (projected)</li>
+          <li>Automated appeal letter generation by payer &amp; denial code</li>
+          <li>Real-time payer deadline tracking and escalation alerts</li>
+          <li>67–91% reversal success rates by payer (modeled)</li>
+          <li>Denial rate reduction: 22% → 9% within 90 days (projected)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Module 2 — Unified Health Records</div>
+        <p style="margin-bottom:12px;">A three-tier FHIR R4 aggregation layer normalizes patient records from heterogeneous sources into a single longitudinal view, purpose-built to support appeals documentation and prior authorization workflows.</p>
+        <ul class="plain-list" style="margin:0;">
+          <li>Tier 1: Native FHIR R4 (modern Cerner endpoints)</li>
+          <li>Tier 2: EDI/HL7 hybrid translation layer</li>
+          <li>Tier 3: SFTP ingestion for legacy flat-file sources</li>
+          <li>Immutable audit trail for payer appeal submissions</li>
+          <li>Patient consent management &amp; HIPAA-compliant data handling</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout callout-blue">
+      <div class="callout-title">Change Healthcare Resilience</div>
+      <p>NexusHealth's architecture deliberately avoids centralized clearinghouse dependency. A zero-knowledge distributed architecture ensures that the kind of single-point-of-failure that made the 2024 Change Healthcare cyberattack so devastating — disrupting $14B in daily claims processing — cannot take down NexusHealth's denial management pipeline. Claims data is encrypted at rest and in transit with zero centralized key custody.</p>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:20px;font-weight:700;margin-bottom:16px;">Projected Performance Metrics</h3>
+    <p style="font-size:13px;color:var(--text-dim);margin-bottom:20px;font-style:italic;">Note: The following metrics are forward-looking projections based on pre-integration modeling and historical benchmarks from the denial management industry. Live validation is targeted for Q3 2026 post-pilot go-live.</p>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Payer Category</th>
+            <th class="right">Avg. Initial Denial Rate</th>
+            <th class="right">Projected Reversal Rate</th>
+            <th class="right">Est. Recovery per $1M Billed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-bold">Medicare FFS</td>
+            <td class="right">18%</td>
+            <td class="right td-teal">81%</td>
+            <td class="right">$146,000</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Medicare Advantage</td>
+            <td class="right">24%</td>
+            <td class="right td-teal">67%</td>
+            <td class="right">$160,000</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Commercial PPO</td>
+            <td class="right">21%</td>
+            <td class="right td-teal">78%</td>
+            <td class="right">$163,000</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Medicaid Managed Care</td>
+            <td class="right">27%</td>
+            <td class="right td-teal">72%</td>
+            <td class="right">$194,000</td>
+          </tr>
+          <tr>
+            <td class="td-bold">Blue Cross Blue Shield Plans</td>
+            <td class="right">19%</td>
+            <td class="right td-teal">91%</td>
+            <td class="right">$173,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Projections based on industry benchmarks from HFMA, AHA, and published RCM peer data. NexusHealth-specific outcomes to be validated post Q3 2026 go-live.</p>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       MARKET OPPORTUNITY
+  ══════════════════════════════════════════════════════════ -->
+  <section id="market" class="section">
+    <div class="section-label">04 &mdash; Market Sizing</div>
+    <h2 class="section-title">Market Opportunity</h2>
+    <p class="section-intro">The U.S. Revenue Cycle Management software market is a $12.8B annual addressable market. NexusHealth's Oracle Cerner-focused strategy provides a precise, defensible beachhead into the most reachable 300+ hospitals in 46 states.</p>
+
+    <div class="grid-3" style="margin-bottom:28px;">
+      <div class="card">
+        <div class="card-title">TAM</div>
+        <p style="font-size:22px;font-weight:800;color:var(--teal);font-family:'Syne',sans-serif;margin-bottom:8px;">$12.8B</div>
+        <p>Full U.S. RCM software + denial management market. Includes all hospital tiers and EHR platforms across 6,000+ U.S. hospitals.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">SAM</div>
+        <p style="font-size:22px;font-weight:800;color:var(--teal);font-family:'Syne',sans-serif;margin-bottom:8px;">$3.1B</div>
+        <p>Oracle Cerner-integrated hospitals in the U.S. (300+) plus adjacent Cerner-adjacent EHR ecosystems reachable through FHIR R4 interoperability standards.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">SOM — Year 3</div>
+        <p style="font-size:22px;font-weight:800;color:var(--teal);font-family:'Syne',sans-serif;margin-bottom:8px;">$58M</div>
+        <p>NexusHealth's 2028 ARR target, representing penetration of 138 hospitals across community, regional, and system tiers at blended ACV of ~$420K.</p>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Hospital Tier Segmentation</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Bed Count</th>
+            <th class="right">ACV</th>
+            <th class="right">Est. U.S. Count</th>
+            <th class="right">Oracle Cerner Reachable</th>
+            <th class="right">Market Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="pill pill-teal">Community</span></td>
+            <td>&lt; 200 beds</td>
+            <td class="right td-teal">$96,000</td>
+            <td class="right">3,400+</td>
+            <td class="right">140+</td>
+            <td class="right">$13.4M</td>
+          </tr>
+          <tr>
+            <td><span class="pill pill-amber">Regional</span></td>
+            <td>200–500 beds</td>
+            <td class="right td-teal">$216,000</td>
+            <td class="right">1,200+</td>
+            <td class="right">100+</td>
+            <td class="right">$21.6M</td>
+          </tr>
+          <tr>
+            <td><span class="pill" style="background:rgba(59,130,246,0.1);color:#3B82F6;border:1px solid rgba(59,130,246,0.3);">System</span></td>
+            <td>500+ beds</td>
+            <td class="right td-teal">$420,000</td>
+            <td class="right">600+</td>
+            <td class="right">60+</td>
+            <td class="right">$25.2M</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Oracle Cerner reachable count is a NexusHealth internal estimate. ACV tiers reflect contracted pilot pricing and comparable RCM SaaS benchmarks.</p>
+
+    <div class="callout" style="margin-top:28px;">
+      <div class="callout-title">The $85,000 Platform Unlock</div>
+      <p>NexusHealth's Oracle Cerner FHIR R4 integration is a one-time engineering build estimated at $85,000. Once completed, this single integration becomes the distribution foundation for all 300+ Oracle Cerner hospital customers reachable without additional per-hospital custom engineering. This is the structural difference between NexusHealth's GTM economics and traditional RCM vendors who re-engineer every hospital deployment from scratch.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PRODUCT ARCHITECTURE
+  ══════════════════════════════════════════════════════════ -->
+  <section id="architecture" class="section">
+    <div class="section-label">05 &mdash; Technical Foundation</div>
+    <h2 class="section-title">Product Architecture</h2>
+    <p class="section-intro">NexusHealth's three-tier FHIR R4 architecture is designed from the ground up for healthcare interoperability, regulatory compliance, and resilience against centralized infrastructure failures.</p>
+
+    <div class="tier-list">
+      <div class="tier-item">
+        <span class="tier-badge">Tier 1</span>
+        <div class="tier-body">
+          <h4>Native FHIR R4 — Modern EHR Integration</h4>
+          <p>Direct integration via Oracle Cerner FHIR R4 APIs. Supports real-time resource queries (Patient, Claim, ExplanationOfBenefit, Coverage, Organization), webhook-based event streaming for claim status updates, and SMART on FHIR OAuth 2.0 authentication. This tier covers the majority of NexusHealth's pilot hospitals and all net-new hospitals acquired after Q3 2026.</p>
+        </div>
+      </div>
+      <div class="tier-item">
+        <span class="tier-badge">Tier 2</span>
+        <div class="tier-body">
+          <h4>EDI/HL7 Hybrid — Legacy Payer Connectivity</h4>
+          <p>An EDI translation layer handles X12 837/835/270/271 transaction sets for hospitals with payer relationships that have not yet migrated to FHIR. HL7 v2 messages are parsed, mapped to FHIR R4 equivalents, and ingested into the unified record store. This tier ensures NexusHealth is compatible with 100% of payer connectivity scenarios without requiring payer-side upgrades.</p>
+        </div>
+      </div>
+      <div class="tier-item">
+        <span class="tier-badge">Tier 3</span>
+        <div class="tier-body">
+          <h4>SFTP Ingestion — Flat File &amp; Legacy Systems</h4>
+          <p>Scheduled SFTP-based ingestion for legacy hospital systems, third-party imaging archives, lab systems, and contracted billing partners that deliver data in flat-file formats (CSV, fixed-width, custom HL7 batch). A validation and transformation pipeline normalizes all inputs to FHIR R4 before storage. Maintains backward compatibility with 100% of operational hospital data environments.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Security &amp; Compliance Architecture</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">HIPAA Compliance</div>
+        <p>BAAs executed with all cloud infrastructure providers. PHI encryption at rest (AES-256) and in transit (TLS 1.3). Role-based access control with field-level PHI masking for non-clinical users. Comprehensive audit logging for all PHI access events.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Zero-Knowledge Distribution</div>
+        <p>No centralized clearinghouse key custody. Claims processing nodes operate independently with locally scoped encryption keys. A single-node compromise cannot expose cross-hospital PHI. Designed specifically to prevent Change Healthcare-class cascading failures.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">SOC 2 Type II Roadmap</div>
+        <p>SOC 2 Type II audit targeted for Q4 2026, following pilot go-live. Controls framework (CC6, CC7, CC9 + Availability, Confidentiality) is being implemented during the seed-funded engineering phase. Required for enterprise hospital procurement.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       BUSINESS MODEL
+  ══════════════════════════════════════════════════════════ -->
+  <section id="business-model" class="section">
+    <div class="section-label">06 &mdash; Revenue Model</div>
+    <h2 class="section-title">Business Model</h2>
+    <p class="section-intro">Annual recurring SaaS subscriptions priced by hospital tier, supplemented by outcomes-based recovery sharing for customers who elect a performance-linked pricing structure.</p>
+
+    <div class="grid-2">
+      <div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Tier-Based SaaS ACV</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tier</th>
+                <th>Beds</th>
+                <th class="right">Annual ACV</th>
+                <th class="right">Monthly</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-teal">Community</span></td>
+                <td>&lt; 200</td>
+                <td class="right td-teal">$96,000</td>
+                <td class="right">$8,000</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-amber">Regional</span></td>
+                <td>200–500</td>
+                <td class="right td-teal">$216,000</td>
+                <td class="right">$18,000</td>
+              </tr>
+              <tr>
+                <td><span class="pill" style="background:rgba(59,130,246,0.1);color:#3B82F6;border:1px solid rgba(59,130,246,0.3);">System</span></td>
+                <td>500+</td>
+                <td class="right td-teal">$420,000</td>
+                <td class="right">$35,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Additional Revenue Streams</h3>
+        <ul class="plain-list">
+          <li><strong style="color:var(--text);">Outcomes-Based Recovery Sharing:</strong> Optional 4–6% share of incremental recovered revenue above baseline, available as an alternative to fixed SaaS pricing for cost-sensitive community hospitals.</li>
+          <li><strong style="color:var(--text);">Implementation &amp; Onboarding:</strong> One-time fees of $12,000–$45,000 per hospital for data migration, configuration, and staff training (not included in ACV).</li>
+          <li><strong style="color:var(--text);">API Data Access:</strong> Tiered API access for third-party analytics vendors and health plan partners seeking anonymized denial pattern data.</li>
+          <li><strong style="color:var(--text);">Per-Record Health Data:</strong> Future premium module for cross-system longitudinal patient record retrieval at per-query or subscription pricing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:28px;">
+      <div class="callout-title">Unit Economics</div>
+      <p>At a blended average ACV of $144,000 (skewed toward community and regional hospitals in early cohorts), and estimated COGS of $22,000 per hospital per year (cloud infrastructure, support, integrations), NexusHealth's gross margin at scale is projected at <strong>84.7%</strong>. Customer acquisition cost is estimated at $38,000–$65,000 per hospital through a direct enterprise sales motion, implying a payback period of under 7 months at blended ACV. These figures assume full-scale operations and are subject to revision post-pilot.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       FINANCIAL PROJECTIONS
+  ══════════════════════════════════════════════════════════ -->
+  <section id="financials" class="section">
+    <div class="section-label">07 &mdash; Financial Projections</div>
+    <h2 class="section-title">Financial Projections</h2>
+    <p class="section-intro">NexusHealth's revenue model compounds through the Oracle Cerner distribution channel. The projections below represent management's base case, grounded in the current pilot pipeline and Oracle Cerner market penetration assumptions.</p>
+
+    <div class="callout callout-amber">
+      <div class="callout-title">Forward-Looking Statement</div>
+      <p>All financial projections are forward-looking estimates prepared by NexusHealth management. They are based on assumed pilot conversion rates, market penetration timelines, and pricing assumptions that have not yet been validated by live revenue. Actual results may differ materially. These projections should not be construed as guarantees of future performance.</p>
+    </div>
+
+    <div class="table-wrapper" style="margin-top:28px;">
+      <table>
+        <thead>
+          <tr>
+            <th>Year</th>
+            <th class="right">ARR</th>
+            <th class="right">New Hospitals</th>
+            <th class="right">Total Hospitals</th>
+            <th class="right">Gross Margin</th>
+            <th class="right">EBITDA</th>
+            <th class="right">Headcount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-bold">2026</td>
+            <td class="right td-teal">$3.2M</td>
+            <td class="right">22</td>
+            <td class="right">27</td>
+            <td class="right">71%</td>
+            <td class="right td-red">($1.8M)</td>
+            <td class="right">14</td>
+          </tr>
+          <tr>
+            <td class="td-bold">2027</td>
+            <td class="right td-teal">$22M</td>
+            <td class="right">98</td>
+            <td class="right">125</td>
+            <td class="right">79%</td>
+            <td class="right td-red">($2.1M)</td>
+            <td class="right">34</td>
+          </tr>
+          <tr>
+            <td class="td-bold">2028</td>
+            <td class="right td-teal">$58M</td>
+            <td class="right">185</td>
+            <td class="right">310</td>
+            <td class="right">83%</td>
+            <td class="right td-amber">$4.2M</td>
+            <td class="right">72</td>
+          </tr>
+          <tr>
+            <td class="td-bold">2029</td>
+            <td class="right td-teal">$140M</td>
+            <td class="right">390</td>
+            <td class="right">700</td>
+            <td class="right">85%</td>
+            <td class="right td-teal">$28M</td>
+            <td class="right">130</td>
+          </tr>
+          <tr>
+            <td class="td-bold">2030</td>
+            <td class="right td-teal">$340M</td>
+            <td class="right">820</td>
+            <td class="right">1,520</td>
+            <td class="right">87%</td>
+            <td class="right td-teal">$89M</td>
+            <td class="right">220</td>
+          </tr>
+          <tr>
+            <td class="td-bold">2031</td>
+            <td class="right td-teal">$820M</td>
+            <td class="right">1,400</td>
+            <td class="right">2,920</td>
+            <td class="right">88%</td>
+            <td class="right td-teal">$245M</td>
+            <td class="right">380</td>
+          </tr>
+          <tr style="background:rgba(10,185,147,0.04);">
+            <td class="td-bold td-teal">2032</td>
+            <td class="right td-teal" style="font-size:17px;font-weight:800;">$3.2B</td>
+            <td class="right">2,200+</td>
+            <td class="right">5,120+</td>
+            <td class="right">89%</td>
+            <td class="right td-teal" style="font-weight:800;">$1.1B</td>
+            <td class="right">600+</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">2032 projection assumes expansion beyond Oracle Cerner into Epic, Meditech, and Allscripts integrations beginning 2029. EBITDA calculations exclude stock-based compensation.</p>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:18px;font-weight:700;margin-bottom:8px;">Key Modeling Assumptions</h3>
+    <ul class="plain-list">
+      <li>Pilot-to-paid conversion rate: 80% (5 pilots → 4 converted customers by Q4 2026)</li>
+      <li>Net Revenue Retention (NRR): 118% driven by upsell from community → regional tier as hospitals grow</li>
+      <li>Average sales cycle: 3.5 months for community, 6 months for regional, 9 months for system-tier</li>
+      <li>2026 ARR assumes Q3 go-live, with 2 quarters of revenue recognition for 22 hospitals</li>
+      <li>2028+ expansion assumes 2 additional EHR integrations (Epic, Meditech) funded by Series A</li>
+      <li>Gross margin improvement reflects infrastructure amortization and reduced per-customer COGS at scale</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       USE OF FUNDS
+  ══════════════════════════════════════════════════════════ -->
+  <section id="use-of-funds" class="section">
+    <div class="section-label">08 &mdash; Capital Allocation</div>
+    <h2 class="section-title">Use of Funds — $4M Seed Round</h2>
+    <p class="section-intro">The $4M seed round is structured to achieve four critical milestones: pilot go-live, initial commercial ARR, regulatory clearance, and readiness for a Series A raise.</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="fund-item">
+          <div class="fund-header">
+            <span class="fund-label">Engineering &amp; Product</span>
+            <span class="fund-amount">$1.5M — 37.5%</span>
+          </div>
+          <div class="fund-bar-bg"><div class="fund-bar-fill" style="width:37.5%;"></div></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">Oracle Cerner FHIR R4 build ($85K), AI model development and training, denial prediction engine, FHIR R4 aggregation layer, SOC 2 controls implementation, and platform hardening for production go-live.</p>
+        </div>
+
+        <div class="fund-item">
+          <div class="fund-header">
+            <span class="fund-label">Sales &amp; Business Development</span>
+            <span class="fund-amount">$1.0M — 25%</span>
+          </div>
+          <div class="fund-bar-bg"><div class="fund-bar-fill" style="width:25%;"></div></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">2 enterprise sales hires (hospital-focused), Oracle Cerner marketplace listing, conference presence (HIMSS, HFMA Annual), and account-based marketing to Cerner hospital customer base.</p>
+        </div>
+
+        <div class="fund-item">
+          <div class="fund-header">
+            <span class="fund-label">Regulatory &amp; Compliance</span>
+            <span class="fund-amount">$0.7M — 17.5%</span>
+          </div>
+          <div class="fund-bar-bg"><div class="fund-bar-fill" style="width:17.5%;"></div></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">HIPAA compliance infrastructure, BAA management, legal for enterprise contracts, SOC 2 Type II audit preparation (Q4 2026 target), and regulatory counsel for health data governance.</p>
+        </div>
+
+        <div class="fund-item">
+          <div class="fund-header">
+            <span class="fund-label">Operations &amp; G&amp;A</span>
+            <span class="fund-amount">$0.5M — 12.5%</span>
+          </div>
+          <div class="fund-bar-bg"><div class="fund-bar-fill" style="width:12.5%;"></div></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">HR/recruiting infrastructure, CFO/finance fractional hire, cloud infrastructure scaling, customer success headcount for pilot management, and 18-month operating runway buffer.</p>
+        </div>
+
+        <div class="fund-item">
+          <div class="fund-header">
+            <span class="fund-label">Marketing &amp; Brand</span>
+            <span class="fund-amount">$0.3M — 7.5%</span>
+          </div>
+          <div class="fund-bar-bg"><div class="fund-bar-fill" style="width:7.5%;"></div></div>
+          <p style="font-size:12px;color:var(--text-muted);margin-top:6px;">Thought leadership content for RCM buyers, Oracle Cerner AppExchange presence, case study development from pilot hospitals, and PR around Q3 2026 go-live.</p>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Milestone Gating</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Milestone</th>
+                <th>Target</th>
+                <th>Capital Tranche</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cerner FHIR R4 Build Complete</td>
+                <td>Q2 2026</td>
+                <td class="td-teal">$85K allocated</td>
+              </tr>
+              <tr>
+                <td>5-Pilot Go-Live</td>
+                <td>Q3 2026</td>
+                <td class="td-teal">Eng. tranche</td>
+              </tr>
+              <tr>
+                <td>First Live Performance Data</td>
+                <td>Q4 2026</td>
+                <td class="td-teal">Series A prep</td>
+              </tr>
+              <tr>
+                <td>$3.2M ARR Achieved</td>
+                <td>Q4 2026</td>
+                <td class="td-teal">Sales tranche</td>
+              </tr>
+              <tr>
+                <td>SOC 2 Type II Initiated</td>
+                <td>Q4 2026</td>
+                <td class="td-teal">Regulatory</td>
+              </tr>
+              <tr>
+                <td>Series A Raise</td>
+                <td>Q1 2027</td>
+                <td class="td-amber">$18–22M target</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout" style="margin-top:20px;">
+          <div class="callout-title">Runway</div>
+          <p>$4M provides an estimated 22-month runway at current burn assumptions (Q2 2026 close), with a targeted Series A raise in Q1 2027 after live pilot data is available to validate AI performance claims.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       PILOT TRACTION
+  ══════════════════════════════════════════════════════════ -->
+  <section id="pilot-traction" class="section">
+    <div class="section-label">09 &mdash; Commercial Traction</div>
+    <h2 class="section-title">Pilot Hospital Traction</h2>
+    <p class="section-intro">Five hospital systems have signed and funded pilot contracts totaling $220,000. All five are Oracle Cerner customers. Integration is in progress; go-live is targeted for Q3 2026.</p>
+
+    <div class="callout callout-amber" style="margin-bottom:28px;">
+      <div class="callout-title">Disclosure — Pre-Revenue Status</div>
+      <p>These are signed pilot agreements with fees paid. NexusHealth has not yet generated live SaaS revenue from production deployments. The go-live date is Q3 2026, at which point live performance data will be available. "Projected ARR" figures in the table below reflect annualized contract value upon conversion to full SaaS, not current recognized revenue.</p>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Hospital</th>
+            <th>State</th>
+            <th>Tier</th>
+            <th class="right">Pilot Fee (Signed)</th>
+            <th class="right">Projected ACV</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="hospital-name">Fisher-Titus Medical Center</div>
+              <div class="hospital-state">Oracle Cerner | ~100 beds</div>
+            </td>
+            <td>OH</td>
+            <td><span class="pill pill-teal">Community</span></td>
+            <td class="right td-teal">$40,000</td>
+            <td class="right">$96,000</td>
+            <td><span class="pill pill-amber">Integration</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="hospital-name">Luminis Health DCCMC</div>
+              <div class="hospital-state">Oracle Cerner | ~200 beds</div>
+            </td>
+            <td>MD</td>
+            <td><span class="pill pill-amber">Regional</span></td>
+            <td class="right td-teal">$55,000</td>
+            <td class="right">$216,000</td>
+            <td><span class="pill pill-amber">Integration</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="hospital-name">Pioneers Memorial Healthcare</div>
+              <div class="hospital-state">Oracle Cerner | ~75 beds</div>
+            </td>
+            <td>CA</td>
+            <td><span class="pill pill-teal">Community</span></td>
+            <td class="right td-teal">$35,000</td>
+            <td class="right">$96,000</td>
+            <td><span class="pill pill-amber">Integration</span></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="hospital-name">OSS Health</div>
+              <div class="hospital-state">Oracle Cerner | ~100 beds</div>
+            </td>
+            <td>PA</td>
+            <td><span class="pill pill-teal">Community</span></td>
+            <td class="right td-teal">$48,000</td>
+            <td class="right">$96,000</td>
+            <td><span class="pill pill-amber">Integration</span></td>
+          </tr>
+          <tr style="background:rgba(10,185,147,0.03);">
+            <td>
+              <div class="hospital-name">Uintah Basin Healthcare</div>
+              <div class="hospital-state">Oracle Cerner | ~50 beds</div>
+            </td>
+            <td>UT</td>
+            <td><span class="pill pill-teal">Community</span></td>
+            <td class="right td-teal">$42,000</td>
+            <td class="right">$96,000</td>
+            <td><span class="pill pill-amber">Integration</span></td>
+          </tr>
+          <tr style="background:var(--surface2);">
+            <td class="td-bold">Total</td>
+            <td></td>
+            <td></td>
+            <td class="right td-teal td-bold" style="font-size:16px;">$220,000</td>
+            <td class="right td-bold">$600,000</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Projected ACV reflects full conversion from pilot to SaaS contract. Conversion is not guaranteed. Bed counts are approximate estimates.</p>
+
+    <div class="grid-2" style="margin-top:28px;">
+      <div class="card">
+        <div class="card-title">Geographic Diversity</div>
+        <p>Five states across four U.S. Census regions — Ohio (Midwest), Maryland (Mid-Atlantic), California (Pacific), Pennsylvania (Mid-Atlantic), Utah (Mountain West). This geographic spread validates that Oracle Cerner-based distribution is nationally applicable and not regionally concentrated.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Conversion Signal</div>
+        <p>All five hospitals paid non-refundable pilot fees ranging from $35K–$55K. This reflects genuine procurement commitment. Upon live go-live and performance validation in Q3 2026, NexusHealth's sales team will initiate full SaaS contract conversations targeting $600K in combined first-year ACV from the existing pilot cohort.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       TEAM
+  ══════════════════════════════════════════════════════════ -->
+  <section id="team" class="section">
+    <div class="section-label">10 &mdash; Leadership</div>
+    <h2 class="section-title">Team</h2>
+    <p class="section-intro">NexusHealth is led by a founding team with domain expertise in health system revenue cycle operations and healthcare software development. We are transparent about where gaps exist and how seed capital will close them.</p>
+
+    <div class="callout callout-amber" style="margin-bottom:28px;">
+      <div class="callout-title">Team Transparency</div>
+      <p>NexusHealth's founding team has the domain expertise to build and sell this product. However, we acknowledge that at the time of this raise, we do not yet have a full executive team in place. Seed capital includes an explicit allocation to hire a VP of Engineering (healthcare SaaS background), VP of Sales (hospital enterprise), and fractional CFO. Investors in this round will have influence over key executive hires. We believe transparent disclosure of this gap is more valuable to prospective investors than overstating the team's current depth.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="team-placeholder">
+        <h4>Chief Executive Officer — [Name Withheld for Distribution Version]</h4>
+        <p>Background in hospital revenue cycle operations and health system administration. Prior experience as revenue cycle director at a multi-site regional health system. Deep relationships within the Oracle Cerner hospital customer base — directly responsible for securing all five pilot hospital engagements. References available to lead investors upon request.</p>
+      </div>
+      <div class="team-placeholder">
+        <h4>Chief Technology Officer — [Name Withheld for Distribution Version]</h4>
+        <p>Healthcare software engineering background with prior experience building FHIR R4 integrations and HL7/EDI processing pipelines for health technology companies. Led architecture design for the three-tier interoperability model. Experience with HIPAA-compliant infrastructure and AWS GovCloud healthcare deployments. References available to lead investors upon request.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Planned Seed-Funded Hires</h3>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title">VP Engineering</div>
+        <p>Healthcare SaaS background. Responsible for Oracle Cerner build, AI model development, and production go-live. Target hire: Q2 2026. Budget: included in $1.5M engineering allocation.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">VP Sales</div>
+        <p>Enterprise hospital sales background. Existing Oracle Cerner network preferred. Responsible for post-pilot commercial conversion and new hospital acquisition. Target hire: Q2 2026.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Fractional CFO</div>
+        <p>Healthcare SaaS financial operations. Responsible for Series A preparation, investor reporting, and revenue recognition under ASC 606. Engaged fractional to minimize burn. Target: Q2 2026.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       COMPETITIVE MOAT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="competitive-moat" class="section">
+    <div class="section-label">11 &mdash; Defensibility</div>
+    <h2 class="section-title">Competitive Moat</h2>
+    <p class="section-intro">NexusHealth's defensibility is built on four compounding structural advantages — not on being first-to-market, but on being hardest-to-displace once deployed.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">Platform-Level EHR Distribution</div>
+        <p>The Oracle Cerner FHIR R4 integration is a single $85K engineering investment that becomes the distribution foundation for 300+ hospitals. Competitors without this pre-built integration must spend $200K–$500K+ per hospital to replicate NexusHealth's starting position. This creates a structural cost asymmetry that expands with every new Oracle Cerner hospital acquired.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Proprietary Payer Denial Intelligence</div>
+        <p>Every claim denial processed by NexusHealth's AI engine becomes a training signal. With 5 hospitals in 2026 growing to 300+ by 2028, NexusHealth will accumulate the most comprehensive payer-specific denial pattern library in the market — creating a data flywheel that makes the AI materially better than any point-in-time competitor build. This data asset becomes a durable moat that widens with scale.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Change Healthcare Resilience as a Differentiator</div>
+        <p>The 2024 Change Healthcare attack permanently changed hospital procurement criteria for RCM vendors. Hospitals are now actively seeking distributed, non-clearinghouse-dependent solutions. NexusHealth's zero-knowledge distributed architecture was designed specifically for this requirement — and is a competitive requirement in procurement conversations with risk-aware CFOs and CIOs.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Dual-Module Lock-In</div>
+        <p>A hospital deploying both the Denial Recovery AI and the Unified Health Records layer has its clinical and financial data pipelines running through NexusHealth. Switching costs are extremely high — comparable to replacing an EHR. The dual-module strategy is intentionally designed to expand from a revenue cycle entry point into the broader data infrastructure layer of the hospital, making NexusHealth sticky at the infrastructure level.</p>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Competitive Landscape</h3>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Vendor</th>
+            <th>Focus</th>
+            <th>EHR-Native?</th>
+            <th>AI Denial Prediction?</th>
+            <th>Community Tier?</th>
+            <th>Change HC Resilient?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-bold td-teal">NexusHealth</td>
+            <td>Denial recovery + records</td>
+            <td><span class="pill pill-teal">Cerner-native</span></td>
+            <td><span class="pill pill-teal">Yes (91%+)</span></td>
+            <td><span class="pill pill-teal">$96K ACV</span></td>
+            <td><span class="pill pill-teal">Zero-knowledge</span></td>
+          </tr>
+          <tr>
+            <td class="td-bold">Waystar</td>
+            <td>Enterprise RCM platform</td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">Multi-EHR</span></td>
+            <td><span class="pill pill-amber">Partial</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No (&gt;$350K)</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">Clearinghouse</span></td>
+          </tr>
+          <tr>
+            <td class="td-bold">Experian Health</td>
+            <td>Financial clearance + denials</td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+            <td><span class="pill pill-amber">Partial</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">Limited</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+          </tr>
+          <tr>
+            <td class="td-bold">Nthrive (Kodiak)</td>
+            <td>Revenue cycle analytics</td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+          </tr>
+          <tr>
+            <td class="td-bold">Cerner Revenue Cycle (native)</td>
+            <td>EHR-native billing module</td>
+            <td><span class="pill pill-teal">Yes (Cerner)</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+            <td><span class="pill pill-teal">Yes</span></td>
+            <td><span class="pill" style="background:var(--red-dim);color:var(--red);border:1px solid rgba(224,82,82,0.3);">No</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       RISK MATRIX
+  ══════════════════════════════════════════════════════════ -->
+  <section id="risk-matrix" class="section">
+    <div class="section-label">12 &mdash; Risk Assessment</div>
+    <h2 class="section-title">Risk Matrix</h2>
+    <p class="section-intro">We identify six material risks and their mitigations. We believe transparent risk disclosure is a prerequisite for an honest investor relationship.</p>
+
+    <!-- Risk 1 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>Pilot Performance Validation Risk</h4>
+        <p>All AI performance metrics are currently projected, not live. If pilot go-live in Q3 2026 produces results materially below the 91% accuracy and 22%→9% denial rate targets, Series A fundraising and commercial conversion may be impaired.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-high">H</div>
+        <span class="risk-label">Pre-Revenue</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>Seed capital is sized to complete the Cerner build and go-live before Series A. Management has pre-negotiated 90-day performance review periods with pilot hospitals. AI models are being trained against historical denial data from comparable hospital networks prior to go-live. We would communicate underperformance transparently to seed investors.</p>
+      </div>
+    </div>
+    <hr class="risk-divider" />
+
+    <!-- Risk 2 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>Oracle Cerner Platform Dependency</h4>
+        <p>NexusHealth's initial GTM is singularly dependent on Oracle Cerner's API policies, marketplace terms, and customer base. Changes to Cerner's FHIR API access, pricing, or competitive positioning (Oracle Health expanding denial management natively) could impair distribution.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-high">H</div>
+        <span class="risk-label">Platform</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>Three-tier architecture is EHR-agnostic by design — the same FHIR R4 stack applies to Epic, Meditech, and Allscripts. Oracle Cerner is the beachhead, not the ceiling. Series A funding will initiate Epic integration (150M+ U.S. patients covered), reducing platform concentration to below 40% of total ARR by 2029.</p>
+      </div>
+    </div>
+    <hr class="risk-divider" />
+
+    <!-- Risk 3 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>Team Execution Risk — Key Hire Dependencies</h4>
+        <p>NexusHealth currently lacks a full executive team. The planned VP Engineering and VP Sales hires are not yet in place. Failure to close these hires on schedule (Q2 2026) delays go-live and commercial ramp.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-med">M</div>
+        <span class="risk-label">Team</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>Recruiting is active with multiple qualified candidates in process. Seed capital is specifically sized for competitive compensation packages. Lead investor(s) will be invited to participate in final-round interviews for both VP hires, ensuring alignment. The founding team has executed the pilot sales motion without a VP Sales, demonstrating baseline commercial capability.</p>
+      </div>
+    </div>
+    <hr class="risk-divider" />
+
+    <!-- Risk 4 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>Healthcare Sales Cycle &amp; Procurement Friction</h4>
+        <p>Hospital procurement processes are notoriously slow, multi-stakeholder, and risk-averse. Revenue cycle decisions require sign-off from CFO, CIO, CMO, and legal. A 9-month average sales cycle at the regional tier could compress 2026 ARR below target.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-med">M</div>
+        <span class="risk-label">GTM</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>The Oracle Cerner marketplace reduces procurement friction substantially — hospitals that discover NexusHealth through the Cerner AppExchange have pre-cleared IT security and data governance reviews. Pilot-first pricing ($35–55K) lowers budget authority thresholds below most CFO approval limits, accelerating time-to-signature.</p>
+      </div>
+    </div>
+    <hr class="risk-divider" />
+
+    <!-- Risk 5 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>HIPAA / PHI Data Breach Risk</h4>
+        <p>NexusHealth handles Protected Health Information at scale. A PHI breach — even if not attributable to NexusHealth's core systems — could result in HIPAA penalties, reputational damage, and immediate customer churn. The Change Healthcare precedent demonstrates that healthcare data incidents carry outsized market impact.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-med">M</div>
+        <span class="risk-label">Security</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>Zero-knowledge distributed architecture prevents cross-hospital data exposure. PHI is encrypted at rest (AES-256) and in transit (TLS 1.3). BAAs are executed with all cloud providers. $700K regulatory allocation includes cybersecurity audit, penetration testing pre-go-live, and cyber liability insurance. SOC 2 Type II process initiated Q4 2026.</p>
+      </div>
+    </div>
+    <hr class="risk-divider" />
+
+    <!-- Risk 6 -->
+    <div class="risk-row">
+      <div class="risk-text">
+        <h4>Payer Counter-Adaptation</h4>
+        <p>Major payers (UnitedHealth, Anthem, Humana, BCBS plans) continuously update their denial algorithms. If payers respond to NexusHealth's appeal automation with more aggressive algorithmic denials or new procedural barriers, reversal success rates could decline over time.</p>
+      </div>
+      <div class="risk-level">
+        <div class="risk-dot risk-dot-low">L</div>
+        <span class="risk-label">Market</span>
+      </div>
+      <div class="risk-mitigation">
+        <strong>Mitigation</strong>
+        <p>NexusHealth's AI model is designed for continuous retraining on new denial patterns. The data flywheel — fed by every denial processed across the hospital network — means NexusHealth's payer intelligence improves faster than any single hospital can keep pace with manually. The payer adaptation dynamic actually strengthens NexusHealth's moat by making manual alternative processes even less viable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       INVESTMENT TERMS
+  ══════════════════════════════════════════════════════════ -->
+  <section id="investment-terms" class="section">
+    <div class="section-label">13 &mdash; Deal Terms</div>
+    <h2 class="section-title">Investment Terms</h2>
+    <p class="section-intro">NexusHealth is raising a $4M Seed Round on terms designed to align investor incentives with the milestone-driven nature of a pre-revenue healthcare SaaS company.</p>
+
+    <div class="terms-grid">
+      <div class="terms-cell">
+        <div class="terms-label">Round Size</div>
+        <div class="terms-value">$4M</div>
+        <div class="terms-sub">Series Seed Preferred</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Pre-Money Valuation</div>
+        <div class="terms-value">$16M</div>
+        <div class="terms-sub">4.0× pre-money / post-money ratio</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Post-Money Valuation</div>
+        <div class="terms-value">$20M</div>
+        <div class="terms-sub">20% investor ownership at close</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Minimum Check</div>
+        <div class="terms-value-sm">$250,000</div>
+        <div class="terms-sub">Lead investor: $1M+ preferred</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Security Type</div>
+        <div class="terms-value-sm">Series Seed Preferred</div>
+        <div class="terms-sub">1× non-participating liquidation pref.</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Board Composition</div>
+        <div class="terms-value-sm">3-Seat Board</div>
+        <div class="terms-sub">2 founders + 1 lead investor seat</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Pro-Rata Rights</div>
+        <div class="terms-value-sm">Yes</div>
+        <div class="terms-sub">Series A participation rights included</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Option Pool</div>
+        <div class="terms-value-sm">15%</div>
+        <div class="terms-sub">Pre-money. Covers key executive hires.</div>
+      </div>
+      <div class="terms-cell">
+        <div class="terms-label">Target Close</div>
+        <div class="terms-value-sm">Q2 2026</div>
+        <div class="terms-sub">Rolling closes accepted</div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:28px;">
+      <div class="callout-title">Series A Bridge Pathway</div>
+      <p>Seed investors receive a standard MFN (most favored nation) clause on any SAFE or bridge notes issued prior to the Series A. The Series A target is $18–22M at a projected $90–110M pre-money valuation, anchored by live pilot performance data (targeted Q4 2026 availability) and $3.2M ARR confirmation. Seed investors will receive standard information rights and 30-day advance notice of Series A terms.</p>
+    </div>
+
+    <div class="callout callout-red" style="margin-top:20px;">
+      <div class="callout-title">Accredited Investor Notice</div>
+      <p>This offering is available exclusively to accredited investors as defined under Rule 501 of Regulation D. This document does not constitute an offer to sell or a solicitation to buy any securities. Any offer will be made only through definitive subscription documents. NexusHealth has not registered this offering with the SEC. Investing in early-stage companies involves a high degree of risk, including the risk of total loss of investment.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════
+       CONTACT
+  ══════════════════════════════════════════════════════════ -->
+  <section id="contact" class="section" style="border-bottom:none;">
+    <div class="section-label">14 &mdash; Next Steps</div>
+    <h2 class="section-title">Contact &amp; Next Steps</h2>
+    <p class="section-intro">NexusHealth welcomes introductory calls with qualified institutional and individual accredited investors. We are targeting a Q2 2026 close and have capacity for 2–3 lead investor conversations in parallel.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">To Request a Meeting</div>
+        <p style="margin-bottom:16px;">Please reach out directly to the founding team for an initial introductory call. We are prepared to provide:</p>
+        <ul class="plain-list" style="margin:0;">
+          <li>Technical architecture deep-dive with CTO</li>
+          <li>Pilot hospital reference introductions</li>
+          <li>Full financial model (Excel) with assumption documentation</li>
+          <li>Draft term sheet for lead investor discussion</li>
+          <li>Data room access (legal, IP, contracts) for diligence</li>
+        </ul>
+        <p style="margin-top:16px;font-size:14px;color:var(--text-muted);">
+          <strong style="color:var(--text);">Email:</strong> investors@nexushealth.io<br />
+          <strong style="color:var(--text);">Subject Line:</strong> NexusHealth Seed — [Firm Name]
+        </p>
+      </div>
+      <div class="card">
+        <div class="card-title">Ideal Investor Profile</div>
+        <p style="margin-bottom:12px;">NexusHealth is best suited for investors with:</p>
+        <ul class="plain-list" style="margin:0;">
+          <li>Healthcare IT or SaaS investment thesis</li>
+          <li>Comfort with pre-revenue, pilot-stage enterprise software</li>
+          <li>Network in hospital administration or Oracle health ecosystem</li>
+          <li>$250K–$2M check size at seed stage</li>
+          <li>Value-add in executive recruiting (VP Engineering / VP Sales)</li>
+          <li>Portfolio companies or advisors in RCM or health data space</li>
+        </ul>
+        <p style="margin-top:16px;font-size:13px;color:var(--text-muted);">We are also accepting introductions to strategic investors, including health system VCs and Oracle-adjacent technology investors.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;padding:32px;background:var(--surface);border:1px solid var(--teal-dim);border-radius:12px;text-align:center;">
+      <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--teal);margin-bottom:8px;">NexusHealth</div>
+      <div style="font-size:16px;color:var(--text-muted);margin-bottom:20px;">Recovering the revenue hospitals have already earned.</div>
+      <div style="display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:24px;">
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);">$4M</div>
+          <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Seed Round</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);">$220K</div>
+          <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Signed Pilots</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);">300+</div>
+          <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Hospitals Reachable</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;color:var(--text);">$12B</div>
+          <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Recoverable Market</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">NexusHealth</div>
+      <div class="footer-tagline">AI-Powered Claims Denial Recovery + Unified Patient Health Records</div>
+    </div>
+    <div class="footer-right">
+      <div class="footer-conf">Confidential — Accredited Investors Only</div>
+      <div>Prepared: March 2026 &nbsp;&middot;&nbsp; Series Seed Round</div>
+      <div>investors@nexushealth.io</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text-dim);max-width:400px;line-height:1.5;">This document contains forward-looking statements and projections. Pilot performance data is modeled pre-integration. Past performance of comparable companies is not indicative of NexusHealth's future results. For informational purposes only; not an offer of securities.</div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

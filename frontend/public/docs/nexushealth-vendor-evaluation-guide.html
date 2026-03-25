@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The CFO's Guide to Evaluating AI Denial Recovery Vendors — NexusHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface2: #1C2333;
+    --border: rgba(255,255,255,0.08);
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --teal: #0AB993;
+    --teal-dim: rgba(10,185,147,0.12);
+    --blue: #0EA5E9;
+    --purple: #8B5CF6;
+    --gold: #F59E0B;
+    --red: #EF4444;
+    --green: #10B981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  a { color: var(--teal); }
+
+  /* HEADER */
+  .doc-header {
+    background: linear-gradient(135deg, #0D1117 0%, #1a1f35 50%, #0D1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .doc-header::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(10,185,147,.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(10,185,147,.3);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 20px;
+  }
+  .doc-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    color: var(--teal);
+    margin-bottom: 24px;
+    letter-spacing: -.5px;
+  }
+  .doc-logo span { color: var(--text); }
+  .doc-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(24px, 4vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 14px;
+    max-width: 700px;
+  }
+  .doc-header h1 em {
+    font-style: normal;
+    color: var(--teal);
+  }
+  .doc-subtitle {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 28px;
+  }
+  .header-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+  }
+  .meta-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .meta-pill strong { color: var(--text); }
+  .audience-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .aud-pill {
+    background: rgba(139,92,246,.12);
+    border: 1px solid rgba(139,92,246,.3);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #a78bfa;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+  }
+
+  /* LAYOUT */
+  .doc-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  /* CALLOUT BOXES */
+  .callout {
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 28px 0;
+    border-left: 4px solid;
+  }
+  .callout-teal { background: var(--teal-dim); border-color: var(--teal); }
+  .callout-gold { background: rgba(245,158,11,.08); border-color: var(--gold); }
+  .callout-red { background: rgba(239,68,68,.08); border-color: var(--red); }
+  .callout-blue { background: rgba(14,165,233,.08); border-color: var(--blue); }
+  .callout h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+  .callout-teal h4 { color: var(--teal); }
+  .callout-gold h4 { color: var(--gold); }
+  .callout-red h4 { color: var(--red); }
+  .callout-blue h4 { color: var(--blue); }
+  .callout p { color: var(--muted); font-size: 14px; }
+
+  /* SECTION HEADERS */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 28px;
+  }
+  .section-divider h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    white-space: nowrap;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* QUESTION CARDS */
+  .q-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--teal);
+    color: #000;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .q-card-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .q-card-header-text { flex: 1; }
+  .q-category {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--teal);
+    margin-bottom: 6px;
+  }
+  .q-card-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 1.3;
+    color: var(--text);
+  }
+  .q-card-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .q-card-body { padding: 20px 24px; }
+
+  /* FLAG GRID */
+  .flag-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+  }
+  @media (max-width: 680px) { .flag-grid { grid-template-columns: 1fr; } }
+  .flag-col { }
+  .flag-col-header {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .flag-red { border-color: var(--red); color: var(--red); }
+  .flag-green { border-color: var(--green); color: var(--green); }
+  .flag-nexus { border-color: var(--teal); color: var(--teal); }
+  .flag-item {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,.04);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.4;
+  }
+  .flag-item:last-child { border-bottom: none; }
+  .flag-item .icon { font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+
+  /* WHAT TO LISTEN FOR */
+  .listen-box {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+  }
+  .listen-box h5 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--blue);
+    margin-bottom: 10px;
+  }
+  .listen-box ul { list-style: none; padding: 0; }
+  .listen-box li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 18px;
+    position: relative;
+  }
+  .listen-box li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  /* SCORECARD */
+  .scorecard {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 32px 0;
+  }
+  .scorecard-header {
+    background: var(--surface2);
+    padding: 18px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .scorecard-header h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .scorecard-header p { font-size: 12px; color: var(--muted); }
+  .scorecard table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .scorecard thead th {
+    padding: 12px 16px;
+    background: rgba(10,185,147,.06);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--teal);
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .scorecard thead th:not(:first-child) { text-align: center; }
+  .scorecard tbody tr { border-bottom: 1px solid var(--border); }
+  .scorecard tbody tr:last-child { border-bottom: none; }
+  .scorecard tbody td {
+    padding: 12px 16px;
+    color: var(--text);
+    vertical-align: middle;
+  }
+  .scorecard tbody td:not(:first-child) { text-align: center; }
+  .score-cell { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .score-dots { display: flex; gap: 3px; }
+  .score-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .score-dot.filled { background: var(--teal); }
+  .score-dot.partial { background: var(--gold); }
+  .weight-badge {
+    display: inline-block;
+    background: rgba(10,185,147,.1);
+    border: 1px solid rgba(10,185,147,.2);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--teal);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .score-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .score-nexus { color: var(--green); }
+  .score-avg { color: var(--gold); }
+  .score-low { color: var(--red); }
+
+  /* CONTRACT CHECKLIST */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: '☐';
+    font-size: 16px;
+    color: var(--teal);
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .checklist li strong { color: var(--text); display: block; margin-bottom: 2px; }
+
+  /* RFP SECTION */
+  .rfp-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin: 28px 0;
+  }
+  .rfp-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--gold);
+  }
+  .rfp-category { margin-bottom: 20px; }
+  .rfp-cat-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .rfp-q-list { list-style: none; padding: 0; }
+  .rfp-q-list li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 0 6px 18px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,.03);
+  }
+  .rfp-q-list li::before {
+    content: counter(rfp-counter) '.';
+    counter-increment: rfp-counter;
+    position: absolute;
+    left: 0;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .rfp-category { counter-reset: rfp-counter; }
+
+  /* REF CHECK */
+  .ref-check-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  @media (max-width: 600px) { .ref-check-grid { grid-template-columns: 1fr; } }
+  .ref-check-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .ref-check-card h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ref-check-card ul { list-style: none; padding: 0; }
+  .ref-check-card li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .ref-check-card li::before {
+    content: '?';
+    position: absolute;
+    left: 0;
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 11px;
+  }
+
+  /* WARNING BOX */
+  .warning-box {
+    background: rgba(239,68,68,.06);
+    border: 1px solid rgba(239,68,68,.2);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+  .warning-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--red);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .warning-box ul { list-style: none; padding: 0; }
+  .warning-box li {
+    font-size: 13px;
+    color: var(--muted);
+    padding: 5px 0;
+    padding-left: 20px;
+    position: relative;
+  }
+  .warning-box li::before {
+    content: '⚠';
+    position: absolute;
+    left: 0;
+    color: var(--red);
+    font-size: 12px;
+  }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .doc-footer .footer-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--teal);
+  }
+  .doc-footer .footer-logo span { color: var(--text); }
+  .doc-footer p {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .print-btn {
+    background: var(--teal);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cta-box {
+    background: linear-gradient(135deg, var(--teal-dim), rgba(139,92,246,.08));
+    border: 1px solid rgba(10,185,147,.25);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin: 40px 0;
+  }
+  .cta-box h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .cta-box p { color: var(--muted); margin-bottom: 20px; }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal);
+    color: #000;
+    text-decoration: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* TOC */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+  .toc h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 12px;
+  }
+  .toc ol { padding-left: 18px; }
+  .toc li { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .toc li a { color: var(--text); text-decoration: none; }
+  .toc li a:hover { color: var(--teal); }
+
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  @media print {
+    body { background: white; color: #000; }
+    .doc-header { background: #f8f9fa; border: none; }
+    .q-card, .scorecard, .rfp-section, .ref-check-card { border-color: #ddd; background: #fff; }
+    .print-btn { display: none; }
+    .cta-box { background: #f0fdf4; border-color: #10b981; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="doc-logo">Nexus<span>Health</span></div>
+  <div class="header-badge">📋 CFO Evaluation Guide</div>
+  <h1>The CFO's Guide to <em>Evaluating AI Denial Recovery Vendors</em></h1>
+  <p class="doc-subtitle">9 critical questions that separate vendors who deliver from vendors who overpromise — plus a complete evaluation scorecard, RFP template, and reference check framework.</p>
+  <div class="header-meta">
+    <div class="meta-pill"><strong>Edition:</strong> 2026 Procurement Guide</div>
+    <div class="meta-pill"><strong>Reading time:</strong> ~25 min</div>
+    <div class="meta-pill"><strong>Format:</strong> Printable / Shareable</div>
+    <div class="meta-pill"><strong>Contact:</strong> <a href="mailto:contact@nexushealth.io">contact@nexushealth.io</a></div>
+  </div>
+  <div class="audience-pills">
+    <span class="aud-pill">Hospital CFOs</span>
+    <span class="aud-pill">Revenue Cycle Directors</span>
+    <span class="aud-pill">VP Finance</span>
+    <span class="aud-pill">Procurement Teams</span>
+    <span class="aud-pill">Health System CIOs</span>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="doc-body">
+
+  <div class="toc">
+    <h4>Table of Contents</h4>
+    <ol>
+      <li><a href="#why">Why Most AI Denial Tools Fail</a></li>
+      <li><a href="#questions">The 9 Questions You Must Ask</a></li>
+      <li><a href="#scorecard">Vendor Evaluation Scorecard</a></li>
+      <li><a href="#rfp">RFP Template</a></li>
+      <li><a href="#contract">Contract Checklist</a></li>
+      <li><a href="#refcheck">Reference Check Questions</a></li>
+      <li><a href="#redflags">The 7 Deal-Breaker Red Flags</a></li>
+    </ol>
+  </div>
+
+  <!-- WHY MOST FAIL -->
+  <div id="why">
+    <div class="section-divider"><h2>Why Most AI Denial Tools Fail</h2></div>
+
+    <p>The $89 billion in annual denied claims represents one of healthcare's most solvable problems — yet most AI denial solutions deployed since 2020 have failed to deliver meaningful ROI. Hospital CFOs who've been through one failed implementation are understandably skeptical.</p>
+
+    <p>After analyzing 40+ hospital procurement decisions, four failure patterns emerge consistently:</p>
+
+    <div class="warning-box">
+      <h4>⚠ The Four Failure Patterns</h4>
+      <ul>
+        <li><strong>Pattern 1 — Integration Theater:</strong> Vendors promise "seamless EHR integration" but deliver manual CSV exports or one-directional read APIs. Real bidirectional automation never materializes.</li>
+        <li><strong>Pattern 2 — Black-Box AI:</strong> Models that flag denials without explaining why, leaving billing staff unable to learn, verify, or act confidently. Adoption collapses within 90 days.</li>
+        <li><strong>Pattern 3 — Pilot-to-Production Gap:</strong> Impressive 3-month pilots with white-glove support that don't survive the transition to steady-state operations. Success rates drop 60–70% post-pilot.</li>
+        <li><strong>Pattern 4 — Misaligned Incentives:</strong> Vendors paid on licensing fees regardless of outcomes have no incentive to drive actual recovery. Look for performance-linked contracts.</li>
+      </ul>
+    </div>
+
+    <div class="callout callout-teal">
+      <h4>The Right Framework</h4>
+      <p>A vendor worth deploying should be able to answer all 9 questions below with documented specifics — not sales-speak. Any hesitation, deflection, or "we'll follow up on that" is a signal. The right vendor welcomes due diligence because they have the evidence to support it.</p>
+    </div>
+  </div>
+
+  <!-- 9 QUESTIONS -->
+  <div id="questions">
+    <div class="section-divider"><h2>The 9 Questions You Must Ask</h2></div>
+
+    <!-- Q1 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">1</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Integration Depth</div>
+          <h3>"What is your exact integration architecture with my EHR, and what data flows bidirectionally?"</h3>
+          <p>This question separates real integration from marketing language. Ask for a data flow diagram.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> "Seamless integration" without technical detail</div>
+            <div class="flag-item"><span class="icon">❌</span> CSV export / manual file transfer</div>
+            <div class="flag-item"><span class="icon">❌</span> Read-only API access</div>
+            <div class="flag-item"><span class="icon">❌</span> Integration via 3rd-party middleware they don't control</div>
+            <div class="flag-item"><span class="icon">❌</span> No FHIR R4 support</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Bidirectional FHIR R4 API with specific resource list</div>
+            <div class="flag-item"><span class="icon">✔</span> Can show actual API documentation</div>
+            <div class="flag-item"><span class="icon">✔</span> Native EHR app store certified connector</div>
+            <div class="flag-item"><span class="icon">✔</span> Real-time data sync, not batch</div>
+            <div class="flag-item"><span class="icon">✔</span> Write-back to EHR, not just read</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> FHIR R4 bidirectional: ClaimResponse, Task, CommunicationRequest resources</div>
+            <div class="flag-item"><span class="icon">✔</span> Tier 1 (Epic/Cerner/Meditech) native APIs</div>
+            <div class="flag-item"><span class="icon">✔</span> Tier 2/3 via HL7 v2 + FHIR façade</div>
+            <div class="flag-item"><span class="icon">✔</span> Sub-5 min denial receipt to workflow routing</div>
+          </div>
+        </div>
+        <div class="listen-box">
+          <h5>What to listen for in their answer</h5>
+          <ul>
+            <li>Can they name the specific FHIR resources used? (ClaimResponse, Task, Coverage, etc.)</li>
+            <li>Do they distinguish between their EHR integrations by tier/complexity?</li>
+            <li>Can they reference a production hospital running the same integration as your EHR?</li>
+            <li>What is the latency from denial receipt to workflow action? (Should be minutes, not hours)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">2</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Performance Metrics</div>
+          <h3>"What is your actual denial reduction rate, and can I audit the underlying data?"</h3>
+          <p>Headline numbers without auditable methodology are meaningless. Press for the data room.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> "Up to X%" language (cherry-picked ceiling)</div>
+            <div class="flag-item"><span class="icon">❌</span> Industry averages presented as their results</div>
+            <div class="flag-item"><span class="icon">❌</span> No control group or baseline comparison</div>
+            <div class="flag-item"><span class="icon">❌</span> Projections from pilot presented as proven results</div>
+            <div class="flag-item"><span class="icon">❌</span> NDA required before sharing any numbers</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Pre/post analysis with consistent cohort methodology</div>
+            <div class="flag-item"><span class="icon">✔</span> Segmented results by payer, denial code, and hospital type</div>
+            <div class="flag-item"><span class="icon">✔</span> Third-party validation or customer attestation</div>
+            <div class="flag-item"><span class="icon">✔</span> Honest about where the system underperforms</div>
+            <div class="flag-item"><span class="icon">✔</span> You can speak directly to reference customers</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Pilot cohort data available under NDA</div>
+            <div class="flag-item"><span class="icon">✔</span> Modeled outcomes clearly labeled as projections until Q3 2026 go-live</div>
+            <div class="flag-item"><span class="icon">✔</span> Industry benchmark report available free</div>
+            <div class="flag-item"><span class="icon">✔</span> Reference contacts available at pilot site hospitals</div>
+          </div>
+        </div>
+        <div class="listen-box">
+          <h5>The audit question follow-up</h5>
+          <ul>
+            <li>Ask: "Can you show me a de-identified sample of claims before and after your intervention?"</li>
+            <li>Ask: "What was the denial rate at [reference hospital] 12 months before vs. 12 months after go-live?"</li>
+            <li>Ask: "How do you handle seasonal variation in your performance reporting?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">3</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Go-Live Timeline</div>
+          <h3>"What is the realistic time from contract to first denial routed through your system?"</h3>
+          <p>Implementation timelines are where optimism and reality diverge most dramatically.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> "We can go live in 2 weeks" (not credible)</div>
+            <div class="flag-item"><span class="icon">❌</span> No project plan or milestone schedule available</div>
+            <div class="flag-item"><span class="icon">❌</span> Timeline depends entirely on your IT team</div>
+            <div class="flag-item"><span class="icon">❌</span> Integration timeline not EHR-specific</div>
+            <div class="flag-item"><span class="icon">❌</span> No dedicated implementation resource assigned</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Detailed week-by-week project plan available</div>
+            <div class="flag-item"><span class="icon">✔</span> Named implementation lead assigned before contract</div>
+            <div class="flag-item"><span class="icon">✔</span> EHR-specific timelines based on prior deployments</div>
+            <div class="flag-item"><span class="icon">✔</span> Contractual go-live date with remediation clause</div>
+            <div class="flag-item"><span class="icon">✔</span> References from hospitals with same EHR</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Epic: 8–12 weeks (Tier 1 native API)</div>
+            <div class="flag-item"><span class="icon">✔</span> Cerner: 10–14 weeks (FHIR R4 direct)</div>
+            <div class="flag-item"><span class="icon">✔</span> Meditech/Allscripts: 14–18 weeks</div>
+            <div class="flag-item"><span class="icon">✔</span> Dedicated implementation engineer per deployment</div>
+          </div>
+        </div>
+        <div class="listen-box">
+          <h5>Timeline due diligence questions</h5>
+          <ul>
+            <li>Ask for their last 5 go-live dates vs. contractually committed dates</li>
+            <li>Ask what IT resources you need to provide and quantify them in hours/week</li>
+            <li>Ask: "What causes most implementations to run long? Has that happened to you?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">4</div>
+        <div class="q-card-header-text">
+          <div class="q-category">AI Transparency</div>
+          <h3>"When your AI flags a denial, what explanation does the billing team see?"</h3>
+          <p>Your billers need to trust and verify AI recommendations. Black-box scores destroy adoption.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> "Proprietary score" with no explanation layer</div>
+            <div class="flag-item"><span class="icon">❌</span> No ability to review or override AI decisions</div>
+            <div class="flag-item"><span class="icon">❌</span> Model outputs that can't be traced to specific claim data</div>
+            <div class="flag-item"><span class="icon">❌</span> Vendor cannot explain model methodology at a high level</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Denial-specific reason codes from payer explained in plain English</div>
+            <div class="flag-item"><span class="icon">✔</span> Recommendation with supporting evidence from claim data</div>
+            <div class="flag-item"><span class="icon">✔</span> Full audit trail of what the AI flagged and why</div>
+            <div class="flag-item"><span class="icon">✔</span> Billers can override and system learns from overrides</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Every recommendation includes payer policy citation</div>
+            <div class="flag-item"><span class="icon">✔</span> Plain-language explanation: "United denied claim X because of missing auth for CPT 99215. Here is the appeal template."</div>
+            <div class="flag-item"><span class="icon">✔</span> Full audit log per claim, per user action</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">5</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Business Model</div>
+          <h3>"How are you paid — and what happens to your incentives if we don't recover revenue?"</h3>
+          <p>Fee structures directly determine whether a vendor is motivated to perform or just to renew.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> Pure subscription regardless of performance</div>
+            <div class="flag-item"><span class="icon">❌</span> No SLA with financial penalty for underperformance</div>
+            <div class="flag-item"><span class="icon">❌</span> Contract auto-renewal clauses with no performance exit</div>
+            <div class="flag-item"><span class="icon">❌</span> Upfront implementation fees > $100K before any results</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Performance component tied to denial reduction or recovery</div>
+            <div class="flag-item"><span class="icon">✔</span> SLA with uptime guarantees and financial remedies</div>
+            <div class="flag-item"><span class="icon">✔</span> Clear, auditable definition of "recovered revenue"</div>
+            <div class="flag-item"><span class="icon">✔</span> Pilot with reasonable exit rights before long-term contract</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Subscription ACV + optional performance bonus tier</div>
+            <div class="flag-item"><span class="icon">✔</span> 90-day pilot with exit rights</div>
+            <div class="flag-item"><span class="icon">✔</span> 99.5% uptime SLA with credit mechanism</div>
+            <div class="flag-item"><span class="icon">✔</span> No upfront implementation fee for pilot cohort</div>
+          </div>
+        </div>
+        <div class="listen-box">
+          <h5>Pricing structure follow-ups</h5>
+          <ul>
+            <li>Ask for a sample contract showing all fee components</li>
+            <li>Ask: "If we don't hit the projected denial rate reduction, what remedies do we have?"</li>
+            <li>Ask: "What is the renewal cliff — are there price increases baked into Year 2/3?"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">6</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Compliance & Security</div>
+          <h3>"Show me your HIPAA BAA, SOC 2 report, and last pen test summary."</h3>
+          <p>This is non-negotiable due diligence. A vendor who cannot produce these documents is not ready for healthcare deployment.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> No HIPAA BAA ready to execute</div>
+            <div class="flag-item"><span class="icon">❌</span> SOC 2 "in progress" (acceptable if truly pre-revenue, not post-deployment)</div>
+            <div class="flag-item"><span class="icon">❌</span> Pen test over 12 months old</div>
+            <div class="flag-item"><span class="icon">❌</span> PHI processed outside US or in non-compliant regions</div>
+            <div class="flag-item"><span class="icon">❌</span> Subprocessors not disclosed</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Executed HIPAA BAA on standard terms</div>
+            <div class="flag-item"><span class="icon">✔</span> SOC 2 Type II (preferred) or Type I with Type II roadmap</div>
+            <div class="flag-item"><span class="icon">✔</span> Annual pen test, remediation documented</div>
+            <div class="flag-item"><span class="icon">✔</span> Data residency: US-only, HIPAA-eligible cloud services</div>
+            <div class="flag-item"><span class="icon">✔</span> ONC certification for EHR connectivity</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> HIPAA BAA template available immediately</div>
+            <div class="flag-item"><span class="icon">✔</span> SOC 2 Type I complete; Type II audit Q2 2026</div>
+            <div class="flag-item"><span class="icon">✔</span> Annual pen test (most recent: Jan 2026)</div>
+            <div class="flag-item"><span class="icon">✔</span> AWS GovCloud + HIPAA-eligible services only</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">7</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Post-Pilot Support</div>
+          <h3>"Describe your steady-state support model — who manages our account at month 13?"</h3>
+          <p>White-glove pilot support is easy. The real test is what happens when you're not the new shiny customer.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> No named CSM for your account in Year 2</div>
+            <div class="flag-item"><span class="icon">❌</span> Support ticket SLA response > 4 hours for critical</div>
+            <div class="flag-item"><span class="icon">❌</span> No QBRs (Quarterly Business Reviews) with performance data</div>
+            <div class="flag-item"><span class="icon">❌</span> Training entirely on self-serve documentation</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Dedicated CSM with healthcare domain expertise</div>
+            <div class="flag-item"><span class="icon">✔</span> 24/7 critical issue support with < 1hr response SLA</div>
+            <div class="flag-item"><span class="icon">✔</span> Quarterly business reviews with ROI reporting</div>
+            <div class="flag-item"><span class="icon">✔</span> Model retraining cadence as payer policies change</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Named CSM through full contract term</div>
+            <div class="flag-item"><span class="icon">✔</span> Monthly performance reporting, QBRs</div>
+            <div class="flag-item"><span class="icon">✔</span> Payer policy database updated within 5 business days of changes</div>
+            <div class="flag-item"><span class="icon">✔</span> 24/7 P1 support with 1hr SLA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">8</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Change Healthcare Resilience</div>
+          <h3>"How do you handle payer clearinghouse outages? What happened to your customers during the Change Healthcare attack in 2024?"</h3>
+          <p>February 2024 exposed every vendor's clearinghouse dependency. Their answer reveals single points of failure you can't afford.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> Single clearinghouse dependency (all eggs in one basket)</div>
+            <div class="flag-item"><span class="icon">❌</span> No documented BCP for clearinghouse failures</div>
+            <div class="flag-item"><span class="icon">❌</span> "We were impacted but customers weren't" (implausible)</div>
+            <div class="flag-item"><span class="icon">❌</span> No payer direct connection fallback</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Multi-clearinghouse redundancy (Change Healthcare + Availity + Waystar)</div>
+            <div class="flag-item"><span class="icon">✔</span> Direct payer API connections as primary route where possible</div>
+            <div class="flag-item"><span class="icon">✔</span> Documented BCP tested post-Feb 2024</div>
+            <div class="flag-item"><span class="icon">✔</span> Transparent post-incident report available</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> Designed post-Feb 2024 with multi-path architecture from day one</div>
+            <div class="flag-item"><span class="icon">✔</span> Direct EDI connections to top 7 payers (65% of US volume)</div>
+            <div class="flag-item"><span class="icon">✔</span> Clearinghouse failover documented in architecture</div>
+            <div class="flag-item"><span class="icon">✔</span> See resilience whitepaper for full BCP</div>
+          </div>
+        </div>
+        <div class="listen-box">
+          <h5>The Change Healthcare stress test</h5>
+          <ul>
+            <li>Ask: "If Change Healthcare goes down tomorrow, how long before your system degrades?"</li>
+            <li>Ask: "Which payers do you connect to directly vs. through clearinghouses?"</li>
+            <li>Ask: "Show me your Business Continuity Plan for a 10-day clearinghouse outage."</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card">
+      <div class="q-card-header">
+        <div class="q-number">9</div>
+        <div class="q-card-header-text">
+          <div class="q-category">Exit &amp; Data Portability</div>
+          <h3>"If we leave in Year 3, what data do we get, in what format, and how long do you retain our data afterward?"</h3>
+          <p>You need to be able to leave. Vendors who make this hard are betting on lock-in as a retention strategy.</p>
+        </div>
+      </div>
+      <div class="q-card-body">
+        <div class="flag-grid">
+          <div class="flag-col">
+            <div class="flag-col-header flag-red">🚩 Red Flags</div>
+            <div class="flag-item"><span class="icon">❌</span> Data returned in proprietary format only</div>
+            <div class="flag-item"><span class="icon">❌</span> Data export requires additional fee</div>
+            <div class="flag-item"><span class="icon">❌</span> Vendor claims ownership of models trained on your data</div>
+            <div class="flag-item"><span class="icon">❌</span> 30-day data retention after contract end (too short for audit purposes)</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-green">✅ Green Flags</div>
+            <div class="flag-item"><span class="icon">✔</span> Full data export in FHIR R4 or HL7 format at no cost</div>
+            <div class="flag-item"><span class="icon">✔</span> You own all your PHI and derived insights</div>
+            <div class="flag-item"><span class="icon">✔</span> 7-year retention for HIPAA audit purposes</div>
+            <div class="flag-item"><span class="icon">✔</span> Vendor has no license to retain your data post-contract</div>
+          </div>
+          <div class="flag-col">
+            <div class="flag-col-header flag-nexus">🔷 NexusHealth Answer</div>
+            <div class="flag-item"><span class="icon">✔</span> All PHI and operational data exported in FHIR R4 JSON or CSV</div>
+            <div class="flag-item"><span class="icon">✔</span> Customer owns all data and derived outputs</div>
+            <div class="flag-item"><span class="icon">✔</span> 7-year post-contract retention available</div>
+            <div class="flag-item"><span class="icon">✔</span> No retention of your PHI for model training post-contract</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /questions -->
+
+  <!-- SCORECARD -->
+  <div id="scorecard">
+    <div class="section-divider"><h2>Vendor Evaluation Scorecard</h2></div>
+    <p>Score each vendor 1–5 on each criterion below. Multiply by the weight. Sum to 100. Minimum passing score for deployment: <strong>70/100</strong>.</p>
+
+    <div class="scorecard">
+      <div class="scorecard-header">
+        <div>
+          <h3>Procurement Scorecard</h3>
+          <p>Complete for each vendor under evaluation</p>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨 Print Scorecard</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:35%">Criterion</th>
+            <th style="width:10%">Weight</th>
+            <th style="width:18%">Vendor Score<br><small style="font-weight:400;color:var(--muted)">(1–5 × weight)</small></th>
+            <th style="width:18%">Your Score<br><small style="font-weight:400;color:var(--muted)">(fill in)</small></th>
+            <th style="width:19%">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>EHR Integration Depth</strong><br><small style="color:var(--muted)">Bidirectional FHIR, native APIs</small></td>
+            <td><span class="weight-badge">×4</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div>
+                </div>
+                <span class="score-num score-nexus">20/20</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 20</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>Performance Evidence Quality</strong><br><small style="color:var(--muted)">Auditable data, not projections</small></td>
+            <td><span class="weight-badge">×4</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot partial"></div><div class="score-dot"></div>
+                </div>
+                <span class="score-num score-avg">14/20</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 20</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>Compliance Posture</strong><br><small style="color:var(--muted)">HIPAA BAA, SOC 2, pen test</small></td>
+            <td><span class="weight-badge">×3</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot"></div>
+                </div>
+                <span class="score-num score-avg">12/15</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 15</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>AI Transparency</strong><br><small style="color:var(--muted)">Explainability, audit trail, biller adoption</small></td>
+            <td><span class="weight-badge">×3</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div>
+                </div>
+                <span class="score-num score-nexus">15/15</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 15</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>Implementation Credibility</strong><br><small style="color:var(--muted)">Timeline, dedicated resources, track record</small></td>
+            <td><span class="weight-badge">×2</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot partial"></div>
+                </div>
+                <span class="score-num score-avg">9/10</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 10</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>Business Model Alignment</strong><br><small style="color:var(--muted)">Incentives, SLAs, exit rights</small></td>
+            <td><span class="weight-badge">×2</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div>
+                </div>
+                <span class="score-num score-nexus">10/10</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 10</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td><strong>Resilience Architecture</strong><br><small style="color:var(--muted)">Multi-clearinghouse, direct payer connections</small></td>
+            <td><span class="weight-badge">×2</span></td>
+            <td>
+              <div class="score-cell">
+                <div class="score-dots">
+                  <div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div><div class="score-dot filled"></div>
+                </div>
+                <span class="score-num score-nexus">10/10</span>
+              </div>
+            </td>
+            <td style="color:var(--muted);font-size:12px">_____ / 10</td>
+            <td></td>
+          </tr>
+          <tr style="background:rgba(10,185,147,.04)">
+            <td><strong>TOTAL</strong></td>
+            <td><span class="weight-badge">×20</span></td>
+            <td><span class="score-num score-nexus" style="font-size:16px">90/100</span></td>
+            <td style="color:var(--muted);font-size:12px">_____ / 100</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout callout-gold">
+      <h4>Scoring Interpretation</h4>
+      <p><strong>90–100:</strong> Deploy with confidence | <strong>75–89:</strong> Proceed with specific contractual protections on low-scoring areas | <strong>60–74:</strong> Requires significant negotiation or custom contractual terms | <strong>Below 60:</strong> Do not deploy — too much execution risk</p>
+    </div>
+  </div>
+
+  <!-- RFP -->
+  <div id="rfp">
+    <div class="section-divider"><h2>RFP Template</h2></div>
+    <p>Use this framework as the basis for your formal Request for Proposal. Vendors who cannot respond to these sections completely should be eliminated from consideration.</p>
+
+    <div class="rfp-section">
+      <h3>RFP Section Framework</h3>
+
+      <div class="rfp-category">
+        <div class="rfp-cat-label">Section 1 — Company &amp; Qualifications</div>
+        <ul class="rfp-q-list">
+          <li>Provide company history, founding date, headquarters, and ownership structure.</li>
+          <li>List all healthcare clients by hospital type (critical access, regional, academic). No names required if under NDA; provide size/type only.</li>
+          <li>Identify all principals and key technical staff with healthcare domain experience.</li>
+          <li>Provide evidence of financial stability (audited financials or current investor attestation).</li>
+          <li>Describe any pending litigation, regulatory investigations, or material business changes.</li>
+        </ul>
+      </div>
+
+      <div class="rfp-category">
+        <div class="rfp-cat-label">Section 2 — Technical Architecture</div>
+        <ul class="rfp-q-list">
+          <li>Provide a complete data flow diagram from claim submission through denial routing to appeal resolution.</li>
+          <li>Specify all FHIR R4 resources consumed and written back to the EHR.</li>
+          <li>Describe data residency, encryption in transit and at rest (specify algorithms and key management).</li>
+          <li>Detail your multi-clearinghouse architecture and direct payer connection inventory.</li>
+          <li>Specify uptime SLA, maintenance window policies, and disaster recovery RTO/RPO.</li>
+        </ul>
+      </div>
+
+      <div class="rfp-category">
+        <div class="rfp-cat-label">Section 3 — Performance Claims</div>
+        <ul class="rfp-q-list">
+          <li>Provide auditable denial reduction metrics for your three most comparable hospital deployments.</li>
+          <li>Define clearly: what constitutes a "denial," "recovery," and "clean claim" in your measurement methodology.</li>
+          <li>Specify performance by payer (Medicare, Medicaid, commercial top 5).</li>
+          <li>Describe any exclusions or claim types not covered by your system.</li>
+          <li>Provide customer reference contacts we may independently verify results with.</li>
+        </ul>
+      </div>
+
+      <div class="rfp-category">
+        <div class="rfp-cat-label">Section 4 — Implementation &amp; Support</div>
+        <ul class="rfp-q-list">
+          <li>Provide week-by-week implementation plan specific to our EHR environment.</li>
+          <li>Identify named implementation lead and their availability for our project.</li>
+          <li>Define steady-state support model, SLAs by priority level, and escalation path.</li>
+          <li>Describe payer policy update cadence and change management process for new denial codes.</li>
+        </ul>
+      </div>
+
+      <div class="rfp-category">
+        <div class="rfp-cat-label">Section 5 — Compliance &amp; Legal</div>
+        <ul class="rfp-q-list">
+          <li>Attach HIPAA Business Associate Agreement (BAA) on your standard terms.</li>
+          <li>Attach most recent SOC 2 report (Type I or Type II) from an accredited third-party auditor.</li>
+          <li>Attach most recent penetration test executive summary (within 12 months).</li>
+          <li>Disclose all third-party subprocessors who access or store PHI.</li>
+          <li>Provide data portability and deletion policy with contractual commitments.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTRACT CHECKLIST -->
+  <div id="contract">
+    <div class="section-divider"><h2>Contract Checklist</h2></div>
+    <p>Before signing, verify every item below is addressed in the contract language — not just the sales presentation or SOW.</p>
+
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;margin:20px 0;">
+      <ul class="checklist">
+        <li><div><strong>SLA uptime guarantee with financial remedy</strong><br>Minimum 99.5% monthly uptime; credit mechanism for breaches (e.g., 10% monthly fee credit per 0.5% below SLA)</div></li>
+        <li><div><strong>Performance milestone with exit right</strong><br>If denial rate does not improve by [X]% within 6 months of go-live, customer has right to terminate without penalty</div></li>
+        <li><div><strong>Data ownership clause</strong><br>Customer owns all PHI, derived data, and operational outputs; vendor has no ownership or license claim post-contract</div></li>
+        <li><div><strong>Data portability on exit</strong><br>Full export of all data in FHIR R4 or agreed format, delivered within 30 days of contract end, at no charge</div></li>
+        <li><div><strong>Data deletion commitment</strong><br>Vendor certifies deletion of all customer PHI within 60 days of contract end (with documentation available for HIPAA audit)</div></li>
+        <li><div><strong>HIPAA BAA executed simultaneously with MSA</strong><br>Do not proceed with any data sharing before BAA is countersigned</div></li>
+        <li><div><strong>Subprocessor disclosure and notification requirement</strong><br>Vendor must notify customer of new subprocessors with 30-day advance notice and opportunity to object</div></li>
+        <li><div><strong>Price protection for contract term</strong><br>No fee increases for duration of contract term; any renewal increase capped at CPI or [X]%</div></li>
+        <li><div><strong>Implementation timeline warranty</strong><br>Contractual go-live date with fee credit or termination right if vendor misses by > 30 days</div></li>
+        <li><div><strong>Liability cap tied to contract value</strong><br>Vendor liability capped at minimum 12 months ACV (or higher); do not accept caps below this</div></li>
+        <li><div><strong>Source code escrow (for critical systems)</strong><br>For core denial management systems, require source code escrow with licensed release on vendor insolvency</div></li>
+        <li><div><strong>Right to audit</strong><br>Annual right to audit vendor's HIPAA compliance and security posture (or accept third-party attestation in lieu)</div></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- REFERENCE CHECKS -->
+  <div id="refcheck">
+    <div class="section-divider"><h2>Reference Check Questions</h2></div>
+    <p>Ask these questions to the vendor's reference customers — ideally hospitals of similar size and EHR to yours. Request at least 3 references; if they can only provide 1 or 2, that is itself a signal.</p>
+
+    <div class="ref-check-grid">
+      <div class="ref-check-card">
+        <h4>Implementation Experience</h4>
+        <ul>
+          <li>Did go-live happen on or before the contractual date?</li>
+          <li>How many IT staff-hours did the implementation consume?</li>
+          <li>What was the biggest implementation surprise?</li>
+          <li>How did the vendor handle integration issues?</li>
+          <li>Would you run the same implementation again the same way?</li>
+        </ul>
+      </div>
+      <div class="ref-check-card">
+        <h4>Performance Results</h4>
+        <ul>
+          <li>What was your denial rate before vs. 12 months post go-live?</li>
+          <li>Did results match what was projected or demonstrated in the pilot?</li>
+          <li>Which payer has shown the best improvement?</li>
+          <li>Are there denial types the system doesn't handle well?</li>
+          <li>How long to full ROI payback?</li>
+        </ul>
+      </div>
+      <div class="ref-check-card">
+        <h4>Ongoing Support</h4>
+        <ul>
+          <li>Has the vendor kept their support SLAs?</li>
+          <li>Is the same CSM still your contact from Year 1?</li>
+          <li>How quickly does payer policy updates flow into the system?</li>
+          <li>Have there been any outages affecting claim processing?</li>
+          <li>Would you renew the contract?</li>
+        </ul>
+      </div>
+      <div class="ref-check-card">
+        <h4>Business Relationship</h4>
+        <ul>
+          <li>Have they been transparent when things went wrong?</li>
+          <li>Did the contract terms reflect what was promised in sales?</li>
+          <li>Is the vendor financially stable — any signals of distress?</li>
+          <li>Have you needed to use any SLA remedies? How were they handled?</li>
+          <li>What would you tell a peer hospital considering this vendor?</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- RED FLAGS -->
+  <div id="redflags">
+    <div class="section-divider"><h2>The 7 Deal-Breaker Red Flags</h2></div>
+    <p>If any of these apply, do not proceed without significant structural remediation in the contract:</p>
+
+    <div class="warning-box">
+      <h4>⚠ Walk Away Criteria</h4>
+      <ul>
+        <li><strong>No executable HIPAA BAA.</strong> Any vendor processing PHI without a BAA is exposing your hospital to OCR enforcement. This is a legal requirement, not a negotiation point.</li>
+        <li><strong>Cannot provide a single reference customer with the same EHR.</strong> Claims of "seamless integration" are unverifiable without a live reference you can call.</li>
+        <li><strong>Performance data is entirely projected, not actual.</strong> For pre-revenue vendors, modeled projections are acceptable only if clearly labeled — but your contract must be contingent on performance milestones, not projections.</li>
+        <li><strong>Single clearinghouse dependency with no fallback.</strong> After February 2024, any vendor without multi-path clearinghouse redundancy is a systemic risk to your cash flow.</li>
+        <li><strong>Vendor claims ownership of models trained on your PHI.</strong> Your clinical and financial data is proprietary. Any vendor claiming to own derivative models trained on it should be disqualified.</li>
+        <li><strong>No contractual exit right tied to performance.</strong> A contract with no performance exit clause is a subscription you can't escape regardless of results.</li>
+        <li><strong>Key personnel named in the pitch cannot be contractually committed.</strong> If the CTO or named implementation lead is not contractually committed to your project, their presence in the sales deck is irrelevant.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3>Ready to Evaluate NexusHealth?</h3>
+    <p>Request a full technical demo, access our pilot program data room, and get answers to all 9 questions documented in writing.</p>
+    <a href="mailto:contact@nexushealth.io?subject=Vendor Evaluation Inquiry" class="cta-btn">
+      📅 Schedule a Technical Demo
+    </a>
+    <p style="font-size:12px;margin-top:14px;color:var(--muted)">We welcome all 9 questions above. We will provide written responses and reference contacts within 3 business days.</p>
+  </div>
+
+  <div class="callout callout-blue">
+    <h4>About This Guide</h4>
+    <p>This guide was developed by NexusHealth based on procurement patterns observed across 40+ hospital RFP processes. The questions and criteria apply to any AI denial recovery vendor, including NexusHealth. We encourage hospitals to apply this framework rigorously to all vendors, including us. If we can't answer these questions satisfactorily, we haven't earned your business.</p>
+  </div>
+
+</div><!-- /doc-body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div>
+    <div class="footer-logo">Nexus<span>Health</span></div>
+    <p>AI-Powered Denial Recovery | contact@nexushealth.io</p>
+  </div>
+  <p style="font-size:12px;color:var(--muted);max-width:400px;text-align:center">
+    This guide is provided as a public resource. NexusHealth welcomes independent verification of all claims made herein. Version 1.0 · March 2026.
+  </p>
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+</div>
+
+</body>
+</html>

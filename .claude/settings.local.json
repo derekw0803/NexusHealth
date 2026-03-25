@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat /Users/dwilt24/NexusHealthApp/backend/middleware/*)",
+      "Bash(cat /Users/dwilt24/NexusHealthApp/backend/routes/*)"
+    ]
+  }
+}

@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HIPAA Business Associate Agreement — NexusHealth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0D1117;
+    --surface: #161B22;
+    --surface2: #1C2333;
+    --border: rgba(255,255,255,0.08);
+    --text: #E6EDF3;
+    --muted: #8B949E;
+    --teal: #0AB993;
+    --teal-dim: rgba(10,185,147,0.12);
+    --blue: #0EA5E9;
+    --gold: #F59E0B;
+    --red: #EF4444;
+    --green: #10B981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.70;
+    font-size: 14px;
+  }
+  a { color: var(--teal); }
+
+  /* HEADER */
+  .doc-header {
+    background: linear-gradient(135deg, #0f1320 0%, #161B22 100%);
+    border-bottom: 2px solid rgba(10,185,147,.3);
+    padding: 40px 60px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .doc-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    color: var(--teal);
+    letter-spacing: -.5px;
+  }
+  .doc-logo span { color: var(--text); }
+  .doc-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .doc-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--muted);
+  }
+  .legal-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legal-meta span strong { color: var(--text); }
+
+  /* WARNING BAR */
+  .warning-bar {
+    background: rgba(245,158,11,.08);
+    border-bottom: 1px solid rgba(245,158,11,.2);
+    padding: 12px 60px;
+    font-size: 12px;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* LEGAL BODY */
+  .legal-body {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  /* PARTY BLOCK */
+  .party-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0;
+  }
+  .party-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 16px;
+  }
+  .party-row {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+    align-items: baseline;
+  }
+  .party-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .party-value {
+    font-size: 14px;
+    color: var(--text);
+    border-bottom: 1px dotted var(--border);
+    padding-bottom: 4px;
+    min-height: 24px;
+  }
+  .party-value.fill { color: var(--muted); font-style: italic; }
+
+  /* LEGAL SECTIONS */
+  .legal-section { margin-bottom: 32px; }
+  .legal-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(10,185,147,.25);
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    flex-shrink: 0;
+  }
+
+  .legal-p {
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-size: 14px;
+  }
+  .legal-p:last-child { margin-bottom: 0; }
+
+  /* DEFINED TERMS */
+  .def-list { list-style: none; padding: 0; }
+  .def-item {
+    margin-bottom: 12px;
+    padding-left: 0;
+  }
+  .def-term {
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+  }
+  .def-def {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 2px;
+  }
+
+  /* OBLIGATIONS LIST */
+  .obligations { list-style: none; padding: 0; counter-reset: obl; }
+  .obligations li {
+    counter-increment: obl;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: var(--muted);
+    align-items: flex-start;
+  }
+  .obligations li::before {
+    content: counter(obl, lower-alpha) '.';
+    color: var(--teal);
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    min-width: 18px;
+    margin-top: 2px;
+  }
+
+  /* SIGNATURE BLOCK */
+  .sig-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 32px 0;
+  }
+  @media (max-width: 600px) { .sig-grid { grid-template-columns: 1fr; } }
+  .sig-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .sig-block h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 16px;
+  }
+  .sig-field {
+    margin-bottom: 16px;
+  }
+  .sig-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    margin-bottom: 4px;
+  }
+  .sig-line {
+    border-bottom: 1px solid rgba(255,255,255,.2);
+    min-height: 28px;
+    padding-bottom: 4px;
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+  }
+  .sig-line.name-prefill {
+    color: var(--text);
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  /* TOC */
+  .toc-compact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 24px;
+  }
+  @media (max-width: 580px) { .toc-compact { grid-template-columns: 1fr; } }
+  .toc-compact a {
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 3px 0;
+    display: block;
+  }
+  .toc-compact a:hover { color: var(--teal); }
+
+  /* NOTICE BOX */
+  .notice-box {
+    background: var(--teal-dim);
+    border: 1px solid rgba(10,185,147,.25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+  .notice-box h4 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .notice-box p { font-size: 13px; color: var(--muted); }
+
+  /* FOOTER */
+  .doc-footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 28px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .doc-footer .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--teal); }
+  .doc-footer .footer-logo span { color: var(--text); }
+  .doc-footer p { font-size: 11px; color: var(--muted); }
+  .print-btn {
+    background: var(--teal);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 18px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  strong { color: var(--text); }
+
+  @media print {
+    body { background: white; color: #111; font-size: 11pt; }
+    .doc-header { background: #f8f9fa; border-bottom: 2px solid #333; }
+    .warning-bar { background: #fffbeb; border-bottom: 1px solid #d97706; color: #92400e; }
+    .party-block, .sig-block, .notice-box, .toc-compact { background: #f8f9fa; border-color: #ccc; }
+    .legal-section h2 { border-bottom-color: #ccc; }
+    .legal-p, .def-def, .obligations li { color: #333; }
+    .print-btn { display: none; }
+    .section-num { background: #e5e7eb; border-color: #9ca3af; color: #111; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <div class="doc-logo">Nexus<span>Health</span></div>
+  <h1>HIPAA Business Associate Agreement</h1>
+  <h2>Standard Form — Hospital / Covered Entity Use</h2>
+  <div class="legal-meta">
+    <span><strong>Document:</strong> NH-BAA-001</span>
+    <span><strong>Version:</strong> 2.1</span>
+    <span><strong>Effective Basis:</strong> 45 C.F.R. §§ 164.504(e), 164.308(b), 164.502(e)</span>
+    <span><strong>Last Updated:</strong> March 2026</span>
+    <span><strong>Contact:</strong> legal@nexushealth.io</span>
+  </div>
+</div>
+
+<!-- WARNING -->
+<div class="warning-bar">
+  ⚠ This is a template Business Associate Agreement provided for evaluation purposes. Final executed agreements must be reviewed by qualified healthcare legal counsel before execution. This document does not constitute legal advice.
+</div>
+
+<div class="legal-body">
+
+  <div class="notice-box">
+    <h4>How to Use This Agreement</h4>
+    <p>This HIPAA BAA template is provided by NexusHealth for hospital procurement teams and legal counsel to review. To execute: (1) Complete the party information in Section 1, (2) Have your general counsel review all terms, (3) Sign in the Signature Block, and (4) Return a countersigned copy to legal@nexushealth.io. NexusHealth will countersign and return within 3 business days. This BAA becomes effective upon countersignature by both parties.</p>
+  </div>
+
+  <div class="toc-compact">
+    <a href="#s1">§1 — Parties &amp; Agreement Scope</a>
+    <a href="#s2">§2 — Definitions</a>
+    <a href="#s3">§3 — Obligations of Business Associate</a>
+    <a href="#s4">§4 — Permitted Uses and Disclosures</a>
+    <a href="#s5">§5 — Obligations of Covered Entity</a>
+    <a href="#s6">§6 — Security of Electronic PHI</a>
+    <a href="#s7">§7 — Breach Notification</a>
+    <a href="#s8">§8 — Subcontractors</a>
+    <a href="#s9">§9 — Individual Rights</a>
+    <a href="#s10">§10 — Term and Termination</a>
+    <a href="#s11">§11 — Return or Destruction of PHI</a>
+    <a href="#s12">§12 — General Provisions</a>
+    <a href="#sig">Signature Block</a>
+  </div>
+
+  <!-- PARTIES -->
+  <div id="s1" class="legal-section">
+    <h2><span class="section-num">§1</span> Parties &amp; Agreement Scope</h2>
+    <p class="legal-p">This Business Associate Agreement ("BAA" or "Agreement") is entered into between the parties identified below and is incorporated into, and forms part of, the Services Agreement or other written agreement between the parties governing NexusHealth's provision of revenue cycle management and AI-powered denial recovery services ("Services Agreement").</p>
+
+    <div class="party-block">
+      <h3>Covered Entity (Hospital / Health System)</h3>
+      <div class="party-row">
+        <span class="party-label">Legal Entity Name</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">D/B/A (if applicable)</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">State of Organization</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">NPI Number</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">Primary Address</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">HIPAA Privacy Officer</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">Privacy Officer Email</span>
+        <span class="party-value fill">___________________________</span>
+      </div>
+    </div>
+
+    <div class="party-block">
+      <h3>Business Associate</h3>
+      <div class="party-row">
+        <span class="party-label">Legal Entity Name</span>
+        <span class="party-value">NexusHealth, Inc.</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">State of Organization</span>
+        <span class="party-value">Delaware</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">Primary Address</span>
+        <span class="party-value">To be provided upon contract execution</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">HIPAA Privacy Officer</span>
+        <span class="party-value">Chief Privacy Officer, NexusHealth</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">Privacy Officer Email</span>
+        <span class="party-value">privacy@nexushealth.io</span>
+      </div>
+      <div class="party-row">
+        <span class="party-label">Legal Contact</span>
+        <span class="party-value">legal@nexushealth.io</span>
+      </div>
+    </div>
+
+    <p class="legal-p">In consideration of the mutual promises set forth herein and for other good and valuable consideration, the receipt and sufficiency of which are hereby acknowledged, the parties agree as follows:</p>
+  </div>
+
+  <!-- DEFINITIONS -->
+  <div id="s2" class="legal-section">
+    <h2><span class="section-num">§2</span> Definitions</h2>
+    <p class="legal-p">Unless otherwise defined herein, all capitalized terms used in this Agreement shall have the meanings ascribed to them under HIPAA, the HITECH Act, and their implementing regulations, including 45 C.F.R. Parts 160 and 164, as amended from time to time.</p>
+
+    <ul class="def-list">
+      <li class="def-item">
+        <div class="def-term">"Breach"</div>
+        <div class="def-def">Shall have the meaning set forth in 45 C.F.R. § 164.402, meaning the acquisition, access, use, or disclosure of Protected Health Information in a manner not permitted by HIPAA which compromises the security or privacy of such information.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Business Associate"</div>
+        <div class="def-def">NexusHealth, Inc., which creates, receives, maintains, or transmits Protected Health Information on behalf of the Covered Entity in connection with the provision of Services as described in the Services Agreement.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Covered Entity"</div>
+        <div class="def-def">The hospital or health system identified above, as a covered entity under HIPAA (45 C.F.R. § 160.103).</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Electronic Protected Health Information" or "ePHI"</div>
+        <div class="def-def">Protected Health Information that is created, received, maintained, or transmitted in electronic form, as defined in 45 C.F.R. § 160.103.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"HIPAA"</div>
+        <div class="def-def">The Health Insurance Portability and Accountability Act of 1996, Public Law 104-191, and the regulations promulgated thereunder, as amended by the Health Information Technology for Economic and Clinical Health (HITECH) Act, Title XIII of the American Recovery and Reinvestment Act of 2009, and all subsequent amendments and implementing regulations.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Protected Health Information" or "PHI"</div>
+        <div class="def-def">Shall have the meaning given to it at 45 C.F.R. § 160.103, limited to the PHI that Business Associate creates, receives, maintains, or transmits on behalf of Covered Entity in connection with the Services Agreement.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Required by Law"</div>
+        <div class="def-def">Shall have the meaning given to it at 45 C.F.R. § 164.103.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Security Incident"</div>
+        <div class="def-def">The attempted or successful unauthorized access, use, disclosure, modification, or destruction of information or interference with system operations in an information system, as defined in 45 C.F.R. § 164.304.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Services"</div>
+        <div class="def-def">The AI-powered denial recovery, revenue cycle management, FHIR integration, and related services provided by Business Associate to Covered Entity pursuant to the Services Agreement, which services require Business Associate to create, receive, maintain, or transmit PHI on behalf of Covered Entity.</div>
+      </li>
+      <li class="def-item">
+        <div class="def-term">"Subcontractor"</div>
+        <div class="def-def">Any person or entity that Business Associate delegates a function, activity, or service involving PHI to, other than in the capacity of a member of Business Associate's workforce.</div>
+      </li>
+    </ul>
+  </div>
+
+  <!-- OBLIGATIONS OF BA -->
+  <div id="s3" class="legal-section">
+    <h2><span class="section-num">§3</span> Obligations of Business Associate</h2>
+
+    <p class="legal-p"><strong>3.1 Permitted Use and Disclosure.</strong> Business Associate agrees not to use or disclose PHI other than as permitted or required by this Agreement or as Required by Law.</p>
+
+    <p class="legal-p"><strong>3.2 Appropriate Safeguards.</strong> Business Associate shall implement appropriate administrative, physical, and technical safeguards, in accordance with 45 C.F.R. §§ 164.308, 164.310, and 164.312, to protect the confidentiality, integrity, and availability of ePHI it creates, receives, maintains, or transmits on behalf of Covered Entity.</p>
+
+    <p class="legal-p"><strong>3.3 Specific Obligations.</strong> Business Associate agrees to:</p>
+    <ul class="obligations">
+      <li>Not use or further disclose PHI other than as permitted by this Agreement or Required by Law;</li>
+      <li>Use appropriate safeguards and comply with the HIPAA Security Rule with respect to ePHI, to prevent use or disclosure of PHI other than as provided for by this Agreement;</li>
+      <li>Report to the Covered Entity, in accordance with §7 of this Agreement, any Security Incident or Breach of which Business Associate becomes aware, including Breaches of Unsecured PHI as required by 45 C.F.R. § 164.410;</li>
+      <li>In accordance with 45 C.F.R. § 164.502(e)(1)(ii) and § 164.308(b)(2), ensure that any Subcontractors that create, receive, maintain, or transmit PHI on behalf of Business Associate agree to the same restrictions, conditions, and requirements that apply to Business Associate with respect to such information;</li>
+      <li>Make available PHI in a Designated Record Set to Covered Entity as necessary to satisfy Covered Entity's obligations under 45 C.F.R. § 164.524;</li>
+      <li>Make any amendment(s) to PHI in a Designated Record Set as directed or agreed to by the Covered Entity pursuant to 45 C.F.R. § 164.526, or take other measures as necessary to satisfy Covered Entity's obligations under 45 C.F.R. § 164.526;</li>
+      <li>Maintain and make available the information required to provide an accounting of disclosures to Covered Entity as necessary to satisfy Covered Entity's obligations under 45 C.F.R. § 164.528;</li>
+      <li>To the extent Business Associate is to carry out one or more of Covered Entity's obligation(s) under the Privacy Rule, comply with the requirements of the Privacy Rule that apply to the Covered Entity in the performance of such obligation(s);</li>
+      <li>Make its internal practices, books, and records available to the Secretary of the U.S. Department of Health and Human Services (HHS) for purposes of determining compliance with HIPAA as required by 45 C.F.R. § 164.504(e)(2)(ii)(I).</li>
+    </ul>
+  </div>
+
+  <!-- PERMITTED USES -->
+  <div id="s4" class="legal-section">
+    <h2><span class="section-num">§4</span> Permitted Uses and Disclosures</h2>
+
+    <p class="legal-p"><strong>4.1 Permitted Uses.</strong> Business Associate may use PHI as necessary to provide the Services set forth in the Services Agreement, including:</p>
+    <ul class="obligations">
+      <li>Processing, routing, and analyzing insurance claim denials on behalf of Covered Entity;</li>
+      <li>Generating, transmitting, and receiving HIPAA standard transactions (837, 835, 270/271, 276/277) on behalf of Covered Entity;</li>
+      <li>Communicating with payers, clearinghouses, and other covered entities in furtherance of the Services;</li>
+      <li>Training and improving Business Associate's AI and machine learning models, provided that such training uses de-identified data in accordance with 45 C.F.R. § 164.514(b), and no identifiable PHI is retained for model training purposes beyond what is necessary for the immediate provision of Services;</li>
+      <li>Using PHI for management, administration, and legal responsibilities of Business Associate, to the extent such uses are permitted by 45 C.F.R. § 164.504(e)(4).</li>
+    </ul>
+
+    <p class="legal-p"><strong>4.2 Minimum Necessary.</strong> Business Associate shall request, use, and disclose only the minimum necessary PHI to accomplish the purpose for which it is requested, used, or disclosed, consistent with 45 C.F.R. § 164.514(d).</p>
+
+    <p class="legal-p"><strong>4.3 Prohibited Uses.</strong> Business Associate shall not:</p>
+    <ul class="obligations">
+      <li>Use or disclose PHI in any manner that would violate the requirements of HIPAA if done by Covered Entity, except as otherwise specified in this Agreement;</li>
+      <li>Use PHI for Business Associate's own marketing or commercial purposes unrelated to the Services;</li>
+      <li>Sell PHI to any third party;</li>
+      <li>Use PHI to contact individuals for fundraising purposes without prior written authorization from Covered Entity;</li>
+      <li>Retain identifiable PHI after termination of this Agreement except as required by §11.</li>
+    </ul>
+  </div>
+
+  <!-- OBLIGATIONS OF CE -->
+  <div id="s5" class="legal-section">
+    <h2><span class="section-num">§5</span> Obligations of Covered Entity</h2>
+
+    <p class="legal-p">Covered Entity agrees to:</p>
+    <ul class="obligations">
+      <li>Notify Business Associate of any limitations in Covered Entity's Notice of Privacy Practices, to the extent that such limitations may affect Business Associate's use or disclosure of PHI;</li>
+      <li>Notify Business Associate of any changes in, or revocation of, permission by individuals to use or disclose PHI, to the extent that such changes may affect Business Associate's permitted or required uses and disclosures;</li>
+      <li>Notify Business Associate of any restriction on the use or disclosure of PHI that Covered Entity has agreed to or is required to abide by under 45 C.F.R. § 164.522, to the extent that such restriction may affect Business Associate's use or disclosure of PHI;</li>
+      <li>Not request Business Associate to use or disclose PHI in any manner that would not be permissible under HIPAA if done by Covered Entity;</li>
+      <li>Promptly notify Business Associate if Covered Entity becomes aware of a security incident or breach affecting PHI maintained by Business Associate;</li>
+      <li>Ensure that all PHI provided to Business Associate has been collected and is being disclosed in accordance with HIPAA and applicable state law.</li>
+    </ul>
+  </div>
+
+  <!-- SECURITY OF EPHI -->
+  <div id="s6" class="legal-section">
+    <h2><span class="section-num">§6</span> Security of Electronic Protected Health Information</h2>
+
+    <p class="legal-p"><strong>6.1 Security Rule Compliance.</strong> Business Associate shall implement and maintain a comprehensive information security program that includes administrative, physical, and technical safeguards that reasonably and appropriately protect the confidentiality, integrity, and availability of ePHI, in accordance with 45 C.F.R. §§ 164.308, 164.310, and 164.312.</p>
+
+    <p class="legal-p"><strong>6.2 Specific Technical Safeguards.</strong> Without limitation, Business Associate's security program shall include, as applicable:</p>
+    <ul class="obligations">
+      <li>Encryption of ePHI in transit using TLS 1.2 or higher and at rest using AES-256 encryption;</li>
+      <li>Multi-factor authentication for all workforce members accessing systems containing ePHI;</li>
+      <li>Role-based access controls with least-privilege principles;</li>
+      <li>Comprehensive audit logging of all access to and use of ePHI, with logs retained for a minimum of six (6) years;</li>
+      <li>Annual penetration testing by a qualified third-party security firm, with critical findings remediated within 30 days;</li>
+      <li>Incident response plan tested at least annually;</li>
+      <li>Background checks for all workforce members with access to ePHI;</li>
+      <li>Data residency limited to HIPAA-eligible cloud services within the United States.</li>
+    </ul>
+
+    <p class="legal-p"><strong>6.3 Compliance Documentation.</strong> Business Associate shall maintain documentation of its security policies and procedures in accordance with 45 C.F.R. § 164.316 for a minimum of six (6) years, and shall make such documentation available to Covered Entity upon reasonable written request, subject to appropriate confidentiality protections.</p>
+
+    <p class="legal-p"><strong>6.4 Third-Party Assessments.</strong> Business Associate shall obtain an annual SOC 2 Type II audit or equivalent third-party security assessment, and shall provide Covered Entity with the executive summary of such assessment upon written request. Business Associate's current security posture: SOC 2 Type I complete (2025); SOC 2 Type II audit in progress, expected completion Q2 2026.</p>
+  </div>
+
+  <!-- BREACH NOTIFICATION -->
+  <div id="s7" class="legal-section">
+    <h2><span class="section-num">§7</span> Breach Notification</h2>
+
+    <p class="legal-p"><strong>7.1 Notification Obligation.</strong> Business Associate shall notify Covered Entity of any Breach of Unsecured PHI as soon as reasonably practicable, but in no event later than <strong>60 calendar days</strong> after discovery of such Breach, in accordance with 45 C.F.R. § 164.410. Business Associate shall make reasonable efforts to notify Covered Entity within <strong>10 business days</strong> of discovery for material breaches affecting 500 or more individuals.</p>
+
+    <p class="legal-p"><strong>7.2 Breach Notification Contents.</strong> To the extent possible, notice shall include:</p>
+    <ul class="obligations">
+      <li>A description of the Breach, including the date of the Breach and date of discovery;</li>
+      <li>A description of the types of Unsecured PHI involved in the Breach;</li>
+      <li>Any steps individuals should take to protect themselves from potential harm;</li>
+      <li>A brief description of what Business Associate is doing to investigate the Breach, to mitigate harm, and to protect against further breaches;</li>
+      <li>Contact procedures for individuals to ask questions or learn additional information, including a toll-free number, email address, website, or postal address;</li>
+      <li>The number of individuals affected, or an estimate if exact count is not available at time of initial notice.</li>
+    </ul>
+
+    <p class="legal-p"><strong>7.3 Security Incidents.</strong> Business Associate shall report to Covered Entity's Privacy Officer any Security Incident of which Business Associate becomes aware. Security Incidents that do not constitute a Breach shall be reported in a monthly summary unless the parties mutually agree otherwise. Security Incidents that constitute a Breach shall be reported individually pursuant to §7.1.</p>
+
+    <p class="legal-p"><strong>7.4 Cooperation.</strong> Business Associate shall cooperate with Covered Entity's investigation of any Breach and shall provide Covered Entity with such information as Covered Entity may reasonably require to fulfill its own breach notification obligations under 45 C.F.R. §§ 164.400–414.</p>
+  </div>
+
+  <!-- SUBCONTRACTORS -->
+  <div id="s8" class="legal-section">
+    <h2><span class="section-num">§8</span> Subcontractors</h2>
+
+    <p class="legal-p"><strong>8.1 Subcontractor BAAs.</strong> In accordance with 45 C.F.R. § 164.502(e)(1)(ii) and § 164.308(b)(2), Business Associate shall obtain a written agreement with any Subcontractor that creates, receives, maintains, or transmits PHI on behalf of Business Associate, containing substantially the same protections, conditions, and requirements as this Agreement.</p>
+
+    <p class="legal-p"><strong>8.2 Disclosure of Subcontractors.</strong> Business Associate shall, upon written request from Covered Entity, provide a current list of Subcontractors that access or process PHI on behalf of Business Associate. As of the Effective Date, current PHI-processing subcontractors include:</p>
+    <ul class="obligations">
+      <li>Amazon Web Services, Inc. (cloud infrastructure — HIPAA BAA on file);</li>
+      <li>Clearinghouse partners (Availity, LLC; Waystar, Inc.) — for claims transmission only, as required by the Services;</li>
+      <li>Any additional subcontractors disclosed in writing to Covered Entity prior to engagement.</li>
+    </ul>
+
+    <p class="legal-p"><strong>8.3 Subcontractor Changes.</strong> Business Associate shall provide Covered Entity with at least <strong>30 days</strong> written notice before adding or replacing any Subcontractor that will access or process PHI, and Covered Entity shall have the right to object to such changes in writing within 15 days of notice. If Covered Entity objects and the parties cannot resolve the objection, Covered Entity may terminate this Agreement pursuant to §10.2.</p>
+  </div>
+
+  <!-- INDIVIDUAL RIGHTS -->
+  <div id="s9" class="legal-section">
+    <h2><span class="section-num">§9</span> Individual Rights</h2>
+
+    <p class="legal-p"><strong>9.1 Access to PHI.</strong> To the extent Business Associate maintains PHI in a Designated Record Set, Business Associate shall make available such PHI to Covered Entity in the time and manner designated by Covered Entity to satisfy Covered Entity's obligations to individuals under 45 C.F.R. § 164.524.</p>
+
+    <p class="legal-p"><strong>9.2 Amendment.</strong> To the extent Business Associate maintains PHI in a Designated Record Set, Business Associate shall make available PHI for amendment and shall incorporate any such amendments as directed by Covered Entity pursuant to 45 C.F.R. § 164.526.</p>
+
+    <p class="legal-p"><strong>9.3 Accounting of Disclosures.</strong> Business Associate shall document and make available to Covered Entity the information required for an accounting of disclosures as necessary for Covered Entity to respond to an individual's request under 45 C.F.R. § 164.528. Business Associate shall track disclosures of PHI for accounting purposes for a period of six (6) years.</p>
+  </div>
+
+  <!-- TERM AND TERMINATION -->
+  <div id="s10" class="legal-section">
+    <h2><span class="section-num">§10</span> Term and Termination</h2>
+
+    <p class="legal-p"><strong>10.1 Term.</strong> This Agreement shall be effective upon execution by both parties ("Effective Date") and shall continue in force until the termination of the Services Agreement, unless earlier terminated pursuant to this §10.</p>
+
+    <p class="legal-p"><strong>10.2 Termination for Breach.</strong> If either party determines in good faith that the other has breached a material term of this Agreement:</p>
+    <ul class="obligations">
+      <li>The non-breaching party shall notify the breaching party in writing of the breach, specifying the nature of the breach with reasonable particularity;</li>
+      <li>The breaching party shall have <strong>30 calendar days</strong> from receipt of such notice to cure the breach;</li>
+      <li>If the breach is not cured within such 30-day period, or if the breach is incapable of cure, the non-breaching party may terminate this Agreement upon 30 days written notice;</li>
+      <li>Notwithstanding the foregoing, if cure is not possible, Covered Entity may immediately terminate this Agreement upon written notice to Business Associate.</li>
+    </ul>
+
+    <p class="legal-p"><strong>10.3 Regulatory Action.</strong> Either party may immediately terminate this Agreement in the event of a material government finding, consent decree, or regulatory action against the other party that materially impairs that party's ability to fulfill its obligations under this Agreement or to process PHI in compliance with HIPAA.</p>
+
+    <p class="legal-p"><strong>10.4 Effect of Termination.</strong> Upon termination of this Agreement for any reason, the obligations of Business Associate under this Agreement shall survive termination with respect to PHI received or created by Business Associate prior to termination, until such time as Business Associate has returned or destroyed all PHI in its possession pursuant to §11.</p>
+  </div>
+
+  <!-- RETURN/DESTRUCTION -->
+  <div id="s11" class="legal-section">
+    <h2><span class="section-num">§11</span> Return or Destruction of PHI</h2>
+
+    <p class="legal-p"><strong>11.1 Return or Destruction.</strong> Upon termination of this Agreement, Business Associate shall, at Covered Entity's election, either:</p>
+    <ul class="obligations">
+      <li>Return to Covered Entity all PHI in its possession in a mutually agreed-upon format and timeline (not to exceed 30 calendar days from termination date), or</li>
+      <li>Destroy all PHI in its possession and provide Covered Entity with written certification of such destruction within 45 calendar days of termination.</li>
+    </ul>
+
+    <p class="legal-p"><strong>11.2 Retention Where Required.</strong> To the extent that it is not feasible to return or destroy PHI, Business Associate shall: (i) provide Covered Entity with written notice of the conditions that make return or destruction infeasible; (ii) extend the protections of this Agreement to such PHI; and (iii) limit further uses and disclosures of such PHI to those purposes that make the return or destruction infeasible, for so long as Business Associate maintains such PHI.</p>
+
+    <p class="legal-p"><strong>11.3 No Retention for Model Training.</strong> For the avoidance of doubt, Business Associate shall not retain identifiable PHI following termination for the purpose of training, improving, or commercializing AI or machine learning models. De-identified data derived from PHI prior to termination and certified as de-identified pursuant to 45 C.F.R. § 164.514(b) shall not be subject to this restriction.</p>
+
+    <p class="legal-p"><strong>11.4 Subcontractor Data.</strong> Business Associate shall flow down the return and destruction obligations of this §11 to all Subcontractors and shall certify to Covered Entity that all Subcontractor PHI has been returned or destroyed consistent with this §11.</p>
+  </div>
+
+  <!-- GENERAL PROVISIONS -->
+  <div id="s12" class="legal-section">
+    <h2><span class="section-num">§12</span> General Provisions</h2>
+
+    <p class="legal-p"><strong>12.1 Regulatory References.</strong> A reference in this Agreement to a section in the Privacy Rule or Security Rule means the section as in effect or as amended, and for which compliance is required.</p>
+
+    <p class="legal-p"><strong>12.2 Amendment.</strong> The parties agree to take such action as is necessary to amend this Agreement from time to time as is necessary for Business Associate and Covered Entity to comply with the requirements of HIPAA, the HITECH Act, and any applicable state law. Business Associate shall notify Covered Entity of any required amendments within 60 days of becoming aware of the regulatory change triggering such amendment requirement.</p>
+
+    <p class="legal-p"><strong>12.3 Interpretation.</strong> Any ambiguity in this Agreement shall be resolved in favor of a meaning that permits Covered Entity and Business Associate to comply with HIPAA. This Agreement shall be construed as broadly as necessary to implement and comply with HIPAA.</p>
+
+    <p class="legal-p"><strong>12.4 No Third-Party Beneficiaries.</strong> Nothing in this Agreement shall confer any rights or remedies upon any person or entity other than the parties and their respective successors and assigns. Individuals whose PHI is processed pursuant to this Agreement are not intended third-party beneficiaries hereof.</p>
+
+    <p class="legal-p"><strong>12.5 Governing Law.</strong> This Agreement shall be governed by and construed in accordance with applicable federal law (including HIPAA and the HITECH Act) and, to the extent not preempted by federal law, the laws of the State of Delaware, without regard to conflict of law principles.</p>
+
+    <p class="legal-p"><strong>12.6 Entire Agreement.</strong> This Agreement, together with the Services Agreement and any exhibits or amendments thereto, constitutes the entire agreement between the parties with respect to the subject matter hereof and supersedes all prior agreements and understandings, whether written or oral, relating to the use or disclosure of PHI by Business Associate.</p>
+
+    <p class="legal-p"><strong>12.7 Survival.</strong> The obligations of Business Associate under §§3 (Obligations), 6 (Security), 7 (Breach Notification), 9 (Individual Rights), 11 (Return/Destruction), and 12 (General) shall survive termination of this Agreement.</p>
+
+    <p class="legal-p"><strong>12.8 Severability.</strong> If any provision of this Agreement is held to be invalid, illegal, or unenforceable in any respect, such invalidity, illegality, or unenforceability shall not affect any other provision hereof, and this Agreement shall be construed as if such invalid, illegal, or unenforceable provision had never been contained herein, provided that the fundamental purposes of this Agreement can still be achieved.</p>
+
+    <p class="legal-p"><strong>12.9 Notices.</strong> All notices required or permitted under this Agreement shall be in writing and delivered to the parties at the addresses specified in §1. Notices shall be deemed received: (i) upon delivery if delivered by hand; (ii) upon confirmed receipt if sent by electronic mail to the designated Privacy Officer email; or (iii) three business days after mailing if sent by certified mail, return receipt requested.</p>
+  </div>
+
+  <!-- SIGNATURE BLOCK -->
+  <div id="sig">
+    <div class="section-divider" style="margin-top:48px;margin-bottom:28px">
+      <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:22px;white-space:nowrap">Signature Block</h2>
+      <div style="flex:1;height:1px;background:var(--border)"></div>
+    </div>
+
+    <p style="color:var(--muted);font-size:14px;margin-bottom:20px">IN WITNESS WHEREOF, the parties have executed this Agreement as of the date last signed below ("Effective Date").</p>
+
+    <div class="sig-grid">
+      <div class="sig-block">
+        <h3>Covered Entity</h3>
+        <div class="sig-field">
+          <div class="sig-label">Signature</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Printed Name</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Title</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Organization</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Date</div>
+          <div class="sig-line"></div>
+        </div>
+      </div>
+
+      <div class="sig-block">
+        <h3>Business Associate — NexusHealth</h3>
+        <div class="sig-field">
+          <div class="sig-label">Signature</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Printed Name</div>
+          <div class="sig-line name-prefill">Authorized Signatory, NexusHealth, Inc.</div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Title</div>
+          <div class="sig-line"></div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Organization</div>
+          <div class="sig-line name-prefill">NexusHealth, Inc.</div>
+        </div>
+        <div class="sig-field">
+          <div class="sig-label">Date</div>
+          <div class="sig-line"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice-box" style="margin-top:24px">
+      <h4>To Execute This Agreement</h4>
+      <p>Complete the Covered Entity sections, obtain signatures from your authorized representative and HIPAA Privacy Officer, and send the signed document to <strong>legal@nexushealth.io</strong>. NexusHealth will countersign within 3 business days. Both parties will receive a fully executed copy. Questions? Contact privacy@nexushealth.io.</p>
+    </div>
+  </div>
+
+</div><!-- /legal-body -->
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <div>
+    <div class="footer-logo">Nexus<span>Health</span></div>
+    <p>NH-BAA-001 · Version 2.1 · March 2026</p>
+    <p>legal@nexushealth.io | privacy@nexushealth.io</p>
+  </div>
+  <p style="font-size:11px;color:var(--muted);max-width:380px;text-align:center">
+    This template is provided for evaluation. It does not constitute legal advice. Covered entity should have this agreement reviewed by qualified healthcare legal counsel before execution.
+  </p>
+  <button class="print-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+</div>
+
+</body>
+</html>

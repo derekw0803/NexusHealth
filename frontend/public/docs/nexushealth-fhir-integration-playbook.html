@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FHIR R4 Integration Playbook — Hospital IT Implementation Guide | NexusHealth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D1117;
+      --bg-2: #161B22;
+      --bg-3: #1C2128;
+      --border: #30363D;
+      --accent: #0AB993;
+      --accent-dim: rgba(10, 185, 147, 0.12);
+      --accent-mid: rgba(10, 185, 147, 0.25);
+      --text: #E6EDF3;
+      --text-muted: #8B949E;
+      --text-dim: #656D76;
+      --warning: #F0883E;
+      --danger: #FF6B6B;
+      --info: #58A6FF;
+      --success: #0AB993;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-hex {
+      font-size: 26px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .logo-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .doc-badge {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid var(--accent-mid);
+      border-radius: 4px;
+      padding: 4px 10px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--bg-2) 0%, var(--bg-3) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 48px 60px;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+    }
+
+    .hero-label {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(28px, 4vw, 46px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 680px;
+      line-height: 1.6;
+      margin-bottom: 32px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 48px;
+      padding: 60px 0;
+    }
+
+    /* ── TOC SIDEBAR ── */
+    .toc {
+      position: sticky;
+      top: 80px;
+      height: fit-content;
+    }
+
+    .toc-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-list a {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 10px;
+      border-left: 2px solid transparent;
+      border-radius: 0 4px 4px 0;
+      transition: all 0.15s;
+      line-height: 1.4;
+    }
+
+    .toc-list a:hover {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-dim);
+    }
+
+    /* ── CONTENT ── */
+    .content section {
+      margin-bottom: 64px;
+    }
+
+    h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+      margin-top: 32px;
+    }
+
+    h4 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+      margin-top: 24px;
+    }
+
+    p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* ── CARDS & BOXES ── */
+    .card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-accent {
+      border-left: 3px solid var(--accent);
+    }
+
+    .callout {
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-mid);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .callout p {
+      color: var(--text);
+      margin-bottom: 0;
+    }
+
+    .callout-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* ── TIER GRID ── */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .tier-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .tier-number {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+    }
+
+    .tier-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tier-timeline {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .tier-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-list li {
+      font-size: 13px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .tier-list li::before {
+      content: '→';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 12px;
+    }
+
+    /* ── CHECKLIST ── */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .check-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 6px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-week {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .timeline-tasks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .timeline-tasks li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .timeline-tasks li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--text-dim);
+    }
+
+    /* ── TABLE ── */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th {
+      background: var(--bg-3);
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: var(--bg-3);
+    }
+
+    /* ── CODE ── */
+    .code-block {
+      background: #010409;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .code-header {
+      background: var(--bg-3);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .code-lang {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+    }
+
+    .code-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    pre {
+      padding: 20px;
+      overflow-x: auto;
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #c9d1d9;
+    }
+
+    .token-comment { color: #6e7681; }
+    .token-string { color: #a5d6ff; }
+    .token-keyword { color: #ff7b72; }
+    .token-value { color: #0AB993; }
+
+    /* ── FHIR RESOURCES ── */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .resource-chip {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px 16px;
+    }
+
+    .resource-name {
+      font-family: 'SF Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--info);
+      margin-bottom: 4px;
+    }
+
+    .resource-desc {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    /* ── SECURITY ── */
+    .security-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .security-item {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .security-icon {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .security-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .security-detail {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ── MATURITY TABLE ── */
+    .maturity-row-0 td:first-child { border-left: 3px solid #6e7681; }
+    .maturity-row-1 td:first-child { border-left: 3px solid var(--warning); }
+    .maturity-row-2 td:first-child { border-left: 3px solid #f0c040; }
+    .maturity-row-3 td:first-child { border-left: 3px solid var(--info); }
+    .maturity-row-4 td:first-child { border-left: 3px solid var(--accent); }
+
+    /* ── FAQ ── */
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-question {
+      background: var(--bg-2);
+      padding: 18px 24px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .faq-answer {
+      padding: 16px 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── GLOSSARY ── */
+    .glossary-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .glossary-term {
+      font-family: 'SF Mono', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .glossary-def {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    /* ── WORKLOAD BREAKDOWN ── */
+    .workload-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .workload-hours {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      min-width: 64px;
+      text-align: right;
+    }
+
+    .workload-task {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      padding: 40px 48px;
+      margin-top: 80px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--text-dim);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .toc { display: none; }
+      .tier-grid { grid-template-columns: 1fr; }
+      .security-grid { grid-template-columns: 1fr; }
+      .site-header { padding: 16px 24px; }
+      .hero { padding: 48px 24px 40px; }
+      .container { padding: 0 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="/" class="logo">
+    <span class="logo-hex">⬡</span>
+    <span class="logo-name">NexusHealth</span>
+  </a>
+  <span class="doc-badge">Technical Documentation</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Hospital IT Implementation Guide</div>
+    <h1>FHIR R4 Integration Playbook</h1>
+    <p class="hero-subtitle">
+      A step-by-step technical guide for CIOs and hospital IT teams integrating NexusHealth's AI-powered denial recovery platform with your existing EHR infrastructure. Covers all three integration tiers, week-by-week timelines, and everything your team actually needs to do.
+    </p>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Audience</span>
+        <span class="meta-value">Hospital CIOs &amp; IT Teams</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Standard</span>
+        <span class="meta-value">FHIR R4 / HL7 v2.x</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Document Version</span>
+        <span class="meta-value">2.4 — March 2026</span>
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Your IT Workload</span>
+        <span class="meta-value">8–12 hours total</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="content-grid">
+
+    <!-- TOC -->
+    <aside class="toc">
+      <div class="toc-title">Contents</div>
+      <ul class="toc-list">
+        <li><a href="#what-is-fhir">What FHIR R4 Is</a></li>
+        <li><a href="#architecture">3-Tier Architecture</a></li>
+        <li><a href="#assessment">Pre-Integration Assessment</a></li>
+        <li><a href="#timeline">Week-by-Week Timeline</a></li>
+        <li><a href="#workload">Your IT Team's Workload</a></li>
+        <li><a href="#resources">FHIR Resources Used</a></li>
+        <li><a href="#security">Security Requirements</a></li>
+        <li><a href="#identity">Patient Identity Matching</a></li>
+        <li><a href="#residency">Data Residency</a></li>
+        <li><a href="#audit">FHIR Audit Commands</a></li>
+        <li><a href="#monitoring">Post-Go-Live Monitoring</a></li>
+        <li><a href="#faq">FAQ for IT Teams</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+      </ul>
+    </aside>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+      <!-- SECTION 1: WHAT IS FHIR -->
+      <section id="what-is-fhir">
+        <h2>What FHIR R4 Is (Plain English)</h2>
+        <p>
+          Fast Healthcare Interoperability Resources (FHIR, pronounced "fire") is the modern standard for exchanging electronic health information. Version R4 — released in 2019 and mandated by the ONC under the 21st Century Cures Act — is now the required interoperability layer for any certified health IT system in the United States.
+        </p>
+        <div class="callout">
+          <div class="callout-label">ONC Mandate</div>
+          <p>The Office of the National Coordinator for Health IT (ONC) requires all EHR vendors to expose FHIR R4-compliant APIs as of December 31, 2022. If you're running Epic, Oracle Cerner, MEDITECH Expanse, or athenahealth, your system already has FHIR R4 endpoints — they may just need to be enabled and credentialed for external access.</p>
+        </div>
+
+        <h3>The Four Technical Pillars</h3>
+
+        <div class="card card-accent">
+          <h4>REST API Architecture</h4>
+          <p>FHIR communicates over standard HTTPS using RESTful conventions. Each clinical concept — a patient, a diagnosis, a claim — is a "resource" at a predictable URL endpoint. <code>GET /fhir/r4/Patient/12345</code> returns the demographic record for patient 12345. No proprietary middleware required.</p>
+        </div>
+
+        <div class="card card-accent">
+          <h4>JSON and XML Resources</h4>
+          <p>Resources are transmitted as structured JSON or XML. NexusHealth uses JSON exclusively. Each resource conforms to a defined schema — Patient resources always contain the same fields in the same structure, regardless of which EHR generated them. This standardization is what makes cross-system clinical data assembly possible.</p>
+        </div>
+
+        <div class="card card-accent">
+          <h4>SMART on FHIR Authorization</h4>
+          <p>SMART (Substitutable Medical Applications and Reusable Technologies) is the security framework layered on top of FHIR. It extends OAuth 2.0 with PKCE (Proof Key for Code Exchange) to allow third-party applications like NexusHealth to authenticate against your EHR's FHIR server without storing raw credentials. Your IT team registers NexusHealth as an approved SMART app — a one-time process that typically takes 30–45 minutes.</p>
+        </div>
+
+        <div class="card card-accent">
+          <h4>Clinical Data Profiles (US Core)</h4>
+          <p>US Core Implementation Guide is the American specification layered on FHIR R4 that defines exactly which data elements are required, recommended, or optional for each resource type. NexusHealth adheres to US Core 6.1.0, ensuring compatibility with all ONC-certified EHR systems.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ARCHITECTURE -->
+      <section id="architecture">
+        <h2>The 3-Tier NexusHealth Integration Architecture</h2>
+        <p>
+          NexusHealth supports three integration tiers depending on your EHR's FHIR maturity, your billing infrastructure, and your implementation timeline requirements. Every hospital starts by completing the Pre-Integration Assessment (Section 3) to determine the correct tier.
+        </p>
+
+        <div class="tier-grid">
+          <div class="tier-card" style="border-top: 3px solid var(--accent);">
+            <div class="tier-number">Tier 1</div>
+            <div class="tier-name">FHIR Native</div>
+            <div class="tier-timeline">6–9 weeks</div>
+            <ul class="tier-list">
+              <li>Full bidirectional FHIR R4</li>
+              <li>Real-time clinical data sync</li>
+              <li>Oracle Cerner Millennium</li>
+              <li>Epic Systems (MyChart/Cosmos)</li>
+              <li>MEDITECH Expanse</li>
+              <li>athenahealth athenaOne</li>
+              <li>Highest denial recovery rate</li>
+              <li>Recommended for 200+ bed facilities</li>
+            </ul>
+          </div>
+          <div class="tier-card" style="border-top: 3px solid var(--info);">
+            <div class="tier-number">Tier 2</div>
+            <div class="tier-name">EDI Hybrid</div>
+            <div class="tier-timeline">9–14 weeks</div>
+            <ul class="tier-list">
+              <li>FHIR for clinical records</li>
+              <li>EDI 835/837 for billing data</li>
+              <li>Legacy clearinghouse connections</li>
+              <li>Partial EHR FHIR support</li>
+              <li>Works with eClinicalWorks, Allscripts</li>
+              <li>Parallel billing stream validation</li>
+              <li>Good for hybrid billing environments</li>
+            </ul>
+          </div>
+          <div class="tier-card" style="border-top: 3px solid var(--warning);">
+            <div class="tier-number">Tier 3</div>
+            <div class="tier-name">SFTP Batch</div>
+            <div class="tier-timeline">12–18 weeks</div>
+            <ul class="tier-list">
+              <li>Any HL7 v2 system</li>
+              <li>Nightly batch processing</li>
+              <li>HL7 v2 ADT/DFT/ORU messages</li>
+              <li>Works with all legacy EHRs</li>
+              <li>SFTP to NexusHealth secure endpoint</li>
+              <li>T+1 processing (next-day data)</li>
+              <li>Path to Tier 1 upgrade</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">Tier Selection Note</div>
+          <p>85% of US hospitals with Epic or Oracle Cerner qualify for Tier 1. If you are unsure which tier applies, run the FHIR capability discovery command in Section 10 — the response will tell you exactly what your EHR supports today.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: ASSESSMENT -->
+      <section id="assessment">
+        <h2>Pre-Integration Assessment Checklist</h2>
+        <p>
+          Complete this assessment before your kickoff call with the NexusHealth integration team. Your FHIR Maturity Level determines your integration tier and implementation timeline.
+        </p>
+
+        <h3>FHIR Maturity Level Scoring</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Criteria</th>
+                <th>Score</th>
+                <th>Tier Qualification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="maturity-row-4">
+                <td><strong>Level 4 — FHIR Ready</strong></td>
+                <td>FHIR R4 endpoint live, SMART on FHIR enabled, US Core profiles implemented, external app registration process documented</td>
+                <td>90–100</td>
+                <td>Tier 1 (6–9 weeks)</td>
+              </tr>
+              <tr class="maturity-row-3">
+                <td><strong>Level 3 — FHIR Enabled</strong></td>
+                <td>FHIR R4 endpoint live, OAuth 2.0 supported, some US Core resources available, no external SMART app process yet</td>
+                <td>70–89</td>
+                <td>Tier 1 (8–10 weeks)</td>
+              </tr>
+              <tr class="maturity-row-2">
+                <td><strong>Level 2 — Partial FHIR</strong></td>
+                <td>FHIR DSTU2 or STU3 only, or R4 with limited resource coverage (&lt;60% of required resources)</td>
+                <td>50–69</td>
+                <td>Tier 2 (9–14 weeks)</td>
+              </tr>
+              <tr class="maturity-row-1">
+                <td><strong>Level 1 — HL7 v2 Only</strong></td>
+                <td>No FHIR support; HL7 v2 messages via interface engine (Mirth, Rhapsody, etc.), EDI 835/837 available</td>
+                <td>25–49</td>
+                <td>Tier 2/3 (12–18 weeks)</td>
+              </tr>
+              <tr class="maturity-row-0">
+                <td><strong>Level 0 — Manual</strong></td>
+                <td>No standard interfaces; proprietary file exports only, CSV/Excel billing extracts</td>
+                <td>0–24</td>
+                <td>Tier 3 (14–20 weeks)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Pre-Integration Checklist</h3>
+        <ul class="checklist">
+          <li><span class="check-box"></span><span>Confirm EHR vendor and version (e.g., Epic 2024 November release, Oracle Cerner Millennium 2023.01)</span></li>
+          <li><span class="check-box"></span><span>Identify your FHIR R4 base URL (ask your EHR vendor's technical support team or check your vendor's portal)</span></li>
+          <li><span class="check-box"></span><span>Confirm SMART on FHIR / OAuth 2.0 is enabled for external applications</span></li>
+          <li><span class="check-box"></span><span>Identify the internal owner of your organization's SMART app registration process (typically IT Security or the CISO's team)</span></li>
+          <li><span class="check-box"></span><span>Confirm whether your billing team uses a clearinghouse (Change Healthcare, Availity, Waystar, etc.) and obtain clearinghouse contact info</span></li>
+          <li><span class="check-box"></span><span>Pull a 24-month historical claims export (EDI 837 format) from your clearinghouse — NexusHealth uses this for AI model cold-start training</span></li>
+          <li><span class="check-box"></span><span>Identify your Master Patient Index (MPI) system and data steward</span></li>
+          <li><span class="check-box"></span><span>Confirm your organization's IP address ranges for allowlisting (NexusHealth provides our AWS GovCloud egress IPs)</span></li>
+          <li><span class="check-box"></span><span>Execute NexusHealth HIPAA Business Associate Agreement (BAA) before data transfer begins</span></li>
+          <li><span class="check-box"></span><span>Schedule kickoff call with NexusHealth integration engineer (provided upon contract execution)</span></li>
+        </ul>
+      </section>
+
+      <!-- SECTION 4: TIMELINE -->
+      <section id="timeline">
+        <h2>Week-by-Week Tier 1 Integration Timeline</h2>
+        <p>
+          The following timeline applies to Tier 1 (FHIR Native) integrations with Epic, Oracle Cerner, MEDITECH Expanse, or athenahealth. Your assigned NexusHealth integration engineer manages the technical work on our side — the tasks listed under "Your Team" reflect the actual hours required from your IT staff.
+        </p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-week">Weeks 1–2</div>
+            <div class="timeline-title">FHIR Endpoint Discovery, Credential Provisioning &amp; SMART App Registration</div>
+            <ul class="timeline-tasks">
+              <li><strong>Your team:</strong> Provide FHIR base URL and confirm SMART on FHIR is enabled (1–2 hours)</li>
+              <li><strong>Your team:</strong> Register NexusHealth as an approved SMART application through your EHR vendor portal (Epic App Orchard, Oracle App Market, or equivalent) — 2–3 hours, mostly form completion</li>
+              <li><strong>Your team:</strong> Issue OAuth 2.0 client credentials and share securely via NexusHealth's encrypted key exchange portal (30 minutes)</li>
+              <li><strong>NexusHealth:</strong> Runs FHIR capability statement audit, identifies available resource types, flags any missing resources</li>
+              <li><strong>NexusHealth:</strong> Provisions dedicated integration tenant in AWS GovCloud, configures TLS 1.3 mutual authentication</li>
+              <li><strong>Deliverable:</strong> FHIR connectivity confirmed, capability report delivered to your team</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-week">Weeks 3–4</div>
+            <div class="timeline-title">Patient Demographic Matching (MPI) &amp; FHIR Resource Mapping</div>
+            <ul class="timeline-tasks">
+              <li><strong>Your team:</strong> Provide Master Patient Index export or confirm MPI system (Verato, Rhapsody, or EHR-native) — 1 hour</li>
+              <li><strong>Your team:</strong> Approve NexusHealth's proposed 4-factor patient matching configuration (name/DOB/MRN/SSN last 4) — 30 minutes review</li>
+              <li><strong>NexusHealth:</strong> Maps your FHIR resources to NexusHealth's internal clinical data model (handles EHR-specific quirks and non-standard extensions)</li>
+              <li><strong>NexusHealth:</strong> Configures probabilistic matching thresholds, runs test patient set (synthetic data) through matching engine</li>
+              <li><strong>NexusHealth:</strong> Builds resource subscription profiles for Patient, Encounter, Condition, Observation, DiagnosticReport</li>
+              <li><strong>Deliverable:</strong> Patient matching validation report; resource mapping documentation</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-week">Weeks 5–6</div>
+            <div class="timeline-title">Clinical Data Validation &amp; ERA 835 Denial Feed Integration</div>
+            <ul class="timeline-tasks">
+              <li><strong>Your team:</strong> Provide clearinghouse ERA 835 feed credentials or SFTP access (30–60 minutes, usually done by your billing team)</li>
+              <li><strong>Your team:</strong> Validate a sample of 50–100 clinical records pulled via FHIR against your EHR's UI to confirm data fidelity (2–3 hours, clinical informatics staff)</li>
+              <li><strong>NexusHealth:</strong> Connects to your ERA 835 denial feed via clearinghouse API or SFTP, begins mapping CARCs/RARCs to denial categories</li>
+              <li><strong>NexusHealth:</strong> Cross-references denial codes against clinical records assembled via FHIR — this is the core NexusHealth function</li>
+              <li><strong>NexusHealth:</strong> Configures real-time denial alert pipeline and payer-specific rule engine</li>
+              <li><strong>Deliverable:</strong> First denial correlation report (sample of 100 recent denials with documentation gap analysis)</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-week">Weeks 7–8</div>
+            <div class="timeline-title">Denial AI Model Training on Historical Claims (24-Month Backfill)</div>
+            <ul class="timeline-tasks">
+              <li><strong>Your team:</strong> Transfer 24-month historical EDI 837/835 file set to NexusHealth secure S3 bucket (process is automated; your billing team sets up a one-time SFTP push — 1 hour)</li>
+              <li><strong>NexusHealth:</strong> Ingests historical claims data, de-identifies PHI for model training per HIPAA Safe Harbor method</li>
+              <li><strong>NexusHealth:</strong> Trains facility-specific AI denial prediction model on your payer mix, specialties, and denial patterns</li>
+              <li><strong>NexusHealth:</strong> Backtests model against last 6 months of denials — reports predicted vs. actual denial rate</li>
+              <li><strong>NexusHealth:</strong> Configures payer-specific appeal templates (CMS-1500, UB-04) pre-populated with your facility's NPI, tax ID</li>
+              <li><strong>Deliverable:</strong> AI model performance report; projected first-month denial recovery estimate</li>
+            </ul>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-week">Week 9</div>
+            <div class="timeline-title">UAT, Go-Live &amp; Monitoring Activation</div>
+            <ul class="timeline-tasks">
+              <li><strong>Your team:</strong> Revenue cycle staff complete 2-hour NexusHealth platform training (web-based, self-paced)</li>
+              <li><strong>Your team:</strong> Review and approve 10–20 AI-generated appeal letters before live submission (1–2 hours)</li>
+              <li><strong>Your team:</strong> Confirm go-live authorization with NexusHealth account team</li>
+              <li><strong>NexusHealth:</strong> Activates production FHIR subscriptions, live denial feed monitoring</li>
+              <li><strong>NexusHealth:</strong> Activates real-time dashboard — denial rate, appeal success rate, revenue at risk</li>
+              <li><strong>NexusHealth:</strong> 24/7 monitoring alert configuration for FHIR feed interruptions, data quality issues</li>
+              <li><strong>Deliverable:</strong> Live system; first denial recovery letters submitted within 24 hours of go-live</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: WORKLOAD -->
+      <section id="workload">
+        <h2>Your IT Team's Actual Workload</h2>
+        <p>
+          Hospitals consistently tell us that EHR integration projects require months of IT time. That's not the case here. NexusHealth handles the integration engineering. Here is the realistic breakdown of time required from your team across the full 9-week Tier 1 implementation:
+        </p>
+
+        <div style="margin-bottom: 24px;">
+          <div class="workload-item">
+            <div class="workload-hours">2–3 hrs</div>
+            <div class="workload-task">SMART on FHIR app registration through your EHR vendor portal (Epic App Orchard / Oracle App Market / MEDITECH App Store)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">30 min</div>
+            <div class="workload-task">Share OAuth 2.0 client credentials via NexusHealth encrypted key exchange (one-time)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">1 hr</div>
+            <div class="workload-task">MPI system identification and patient matching configuration review/approval</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">2–3 hrs</div>
+            <div class="workload-task">Clinical data validation — spot-checking 50–100 patient records for FHIR data fidelity (clinical informatics or HIM staff)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">1 hr</div>
+            <div class="workload-task">Clearinghouse ERA 835 credential provisioning (typically done by your billing team, not IT)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">1 hr</div>
+            <div class="workload-task">24-month historical claims file transfer setup (one-time SFTP configuration)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">2 hrs</div>
+            <div class="workload-task">Revenue cycle staff training — web-based, self-paced (not IT's time, but counted for completeness)</div>
+          </div>
+          <div class="workload-item">
+            <div class="workload-hours">1–2 hrs</div>
+            <div class="workload-task">UAT review of 10–20 AI-generated appeal letters before go-live approval</div>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-label">Total Estimate: 8–12 Hours</div>
+          <p>This is spread across 9 weeks and shared among 2–4 people (IT security, clinical informatics, and billing staff). There is no dedicated full-time resource requirement and no project requiring overtime. If your EHR's SMART app registration process is well-documented (as it is for Epic and Oracle Cerner), total time is closer to 8 hours.</p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: FHIR RESOURCES -->
+      <section id="resources">
+        <h2>FHIR Resources Used by NexusHealth</h2>
+        <p>
+          NexusHealth reads the following FHIR R4 resource types from your EHR. All access is read-only by default. Write-back capability (updating clinical records based on denial outcomes) is available as an optional feature requiring separate authorization during Week 2.
+        </p>
+
+        <div class="resource-grid">
+          <div class="resource-chip">
+            <div class="resource-name">Patient</div>
+            <div class="resource-desc">Demographics, identifiers, coverage linkage</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Encounter</div>
+            <div class="resource-desc">Visit dates, facility, care setting, DRG</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Condition</div>
+            <div class="resource-desc">Diagnoses (ICD-10-CM), problem list, onset dates</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Observation</div>
+            <div class="resource-desc">Lab results, vitals, clinical findings (LOINC coded)</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">DiagnosticReport</div>
+            <div class="resource-desc">Radiology, pathology, structured reports</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Claim</div>
+            <div class="resource-desc">Submitted claim data, line items, procedure codes</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">ClaimResponse</div>
+            <div class="resource-desc">Payer adjudication, denial codes, adjustments</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">ExplanationOfBenefit</div>
+            <div class="resource-desc">Full EOB with payment and denial detail</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Coverage</div>
+            <div class="resource-desc">Insurance plan, payer IDs, subscriber info</div>
+          </div>
+          <div class="resource-chip">
+            <div class="resource-name">Practitioner</div>
+            <div class="resource-desc">Rendering/referring provider, NPI, credentials</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Resource</th>
+                <th>Access Type</th>
+                <th>Purpose</th>
+                <th>Update Frequency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Patient</td>
+                <td>Read (search)</td>
+                <td>Identity matching for denial correlation</td>
+                <td>Real-time</td>
+              </tr>
+              <tr>
+                <td>Encounter</td>
+                <td>Read (search + subscription)</td>
+                <td>Trigger denial workflow on discharge</td>
+                <td>Real-time via subscription</td>
+              </tr>
+              <tr>
+                <td>Condition</td>
+                <td>Read (search)</td>
+                <td>Medical necessity documentation assembly</td>
+                <td>On demand during appeal generation</td>
+              </tr>
+              <tr>
+                <td>Observation</td>
+                <td>Read (search)</td>
+                <td>Clinical evidence for medical necessity appeals</td>
+                <td>On demand during appeal generation</td>
+              </tr>
+              <tr>
+                <td>DiagnosticReport</td>
+                <td>Read (search)</td>
+                <td>Radiology/pathology evidence for appeals</td>
+                <td>On demand during appeal generation</td>
+              </tr>
+              <tr>
+                <td>Claim / ClaimResponse</td>
+                <td>Read</td>
+                <td>Denial code mapping, appeal tracking</td>
+                <td>Daily via clearinghouse + FHIR</td>
+              </tr>
+              <tr>
+                <td>ExplanationOfBenefit</td>
+                <td>Read</td>
+                <td>Full payment/denial context for appeals</td>
+                <td>Daily via clearinghouse + FHIR</td>
+              </tr>
+              <tr>
+                <td>Coverage</td>
+                <td>Read</td>
+                <td>Payer routing for appeal submission</td>
+                <td>Real-time on encounter creation</td>
+              </tr>
+              <tr>
+                <td>Practitioner</td>
+                <td>Read</td>
+                <td>Rendering provider credentialing validation</td>
+                <td>Weekly sync</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 7: SECURITY -->
+      <section id="security">
+        <h2>Security Requirements</h2>
+        <p>
+          NexusHealth meets or exceeds HIPAA Security Rule requirements (45 CFR Part 164) and NIST SP 800-66 Rev. 2 guidelines. All integrations require the following security controls to be active before data transfer begins.
+        </p>
+
+        <div class="security-grid">
+          <div class="security-item">
+            <div class="security-icon">🔒</div>
+            <div class="security-title">TLS 1.3 in Transit</div>
+            <div class="security-detail">All FHIR API calls and data transfers occur over TLS 1.3. TLS 1.0 and 1.1 are rejected. TLS 1.2 accepted for legacy clearinghouse connections only with documented exception. Certificate pinning enforced for NexusHealth-to-EHR connections.</div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🔐</div>
+            <div class="security-title">AES-256 at Rest</div>
+            <div class="security-detail">All PHI stored in NexusHealth infrastructure is encrypted at rest using AES-256-GCM. AWS KMS with customer-managed keys (CMKs) are available upon request for enterprise customers. Keys rotate automatically on a 90-day cycle.</div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🛡️</div>
+            <div class="security-title">PKCE OAuth 2.0 Flow</div>
+            <div class="security-detail">NexusHealth uses the PKCE (Proof Key for Code Exchange) extension to OAuth 2.0 as required by SMART on FHIR. Client secrets are never transmitted over the network. Authorization codes are single-use. Refresh tokens expire after 8 hours of inactivity.</div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">🌐</div>
+            <div class="security-title">IP Allowlisting</div>
+            <div class="security-detail">NexusHealth provides a static list of AWS GovCloud egress IP ranges. Your firewall team can allowlist these ranges so that only NexusHealth infrastructure can query your FHIR endpoints. Current egress range list provided at contract execution.</div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">📋</div>
+            <div class="security-title">Audit Logging</div>
+            <div class="security-detail">Every FHIR API call is logged with timestamp, resource type, resource ID, requesting service, and result code. Logs are immutable, stored in AWS CloudTrail, retained for 7 years. Available to your security team on request via SOC 2 report or direct log export.</div>
+          </div>
+          <div class="security-item">
+            <div class="security-icon">✅</div>
+            <div class="security-title">SOC 2 Type II Certified</div>
+            <div class="security-detail">NexusHealth maintains annual SOC 2 Type II certification covering Security, Availability, and Confidentiality trust service criteria. Current report available under NDA for procurement review. Last audit completed Q4 2025.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 8: PATIENT IDENTITY -->
+      <section id="identity">
+        <h2>Patient Identity Matching</h2>
+        <p>
+          Accurate patient identity matching is the foundation of clinical data assembly for denial appeals. NexusHealth uses a probabilistic Master Patient Index (MPI) approach compliant with the ONC's Patient Matching Algorithm Challenge standards.
+        </p>
+
+        <h3>4-Factor Matching Algorithm</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Data Element</th>
+                <th>Weight</th>
+                <th>Matching Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Factor 1</td>
+                <td>Legal Name (First + Last)</td>
+                <td>30%</td>
+                <td>Jaro-Winkler similarity ≥0.92 (handles phonetic variants, nicknames)</td>
+              </tr>
+              <tr>
+                <td>Factor 2</td>
+                <td>Date of Birth</td>
+                <td>30%</td>
+                <td>Exact match required; transposition detection (month/day swap)</td>
+              </tr>
+              <tr>
+                <td>Factor 3</td>
+                <td>Medical Record Number (MRN)</td>
+                <td>25%</td>
+                <td>Exact match within facility; facility prefix normalization applied</td>
+              </tr>
+              <tr>
+                <td>Factor 4</td>
+                <td>SSN Last 4 Digits</td>
+                <td>15%</td>
+                <td>Exact match; available when included in FHIR Coverage resource</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Match Thresholds</h3>
+        <ul class="checklist" style="gap: 12px;">
+          <li><span style="display:inline-block; background:var(--accent); color:#000; font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; margin-right:4px; white-space:nowrap;">AUTO-MATCH</span><span>Composite score ≥0.90 — record linked automatically, no human review required</span></li>
+          <li><span style="display:inline-block; background:var(--warning); color:#000; font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; margin-right:4px; white-space:nowrap;">REVIEW</span><span>Composite score 0.75–0.89 — flagged for HIM staff review before linking; typically &lt;2% of records</span></li>
+          <li><span style="display:inline-block; background:var(--danger); color:#fff; font-size:11px; font-weight:700; padding:2px 8px; border-radius:3px; margin-right:4px; white-space:nowrap;">NO MATCH</span><span>Composite score &lt;0.75 — record isolated, denial flagged for manual processing</span></li>
+        </ul>
+      </section>
+
+      <!-- SECTION 9: DATA RESIDENCY -->
+      <section id="residency">
+        <h2>Data Residency</h2>
+
+        <div class="callout">
+          <div class="callout-label">US-Only Data Residency Guarantee</div>
+          <p>All NexusHealth PHI processing occurs exclusively within the United States. No patient data is transferred to, processed in, or replicated to any non-US jurisdiction. This is a contractual commitment in the NexusHealth BAA and MSA, not merely a policy statement.</p>
+        </div>
+
+        <h3>Infrastructure Regions</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Region</th>
+                <th>AWS Region ID</th>
+                <th>Purpose</th>
+                <th>PHI Stored</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Primary — US East</td>
+                <td><code>us-gov-east-1</code></td>
+                <td>Primary processing, FHIR ingestion, AI inference</td>
+                <td>Yes — AES-256 encrypted</td>
+              </tr>
+              <tr>
+                <td>Secondary — US West</td>
+                <td><code>us-gov-west-1</code></td>
+                <td>Active-active disaster recovery, read replicas</td>
+                <td>Yes — AES-256 encrypted</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>
+          Both regions run on AWS GovCloud, which is FedRAMP High authorized and physically restricted to US persons. Cross-region replication is encrypted in transit and at rest. In the event of a primary region failure, automatic failover to <code>us-gov-west-1</code> occurs within 4 minutes with no data loss (RPO = 0, RTO &lt; 4 minutes).
+        </p>
+        <p>
+          AI model inference for appeal letter generation uses Claude (Anthropic API) with <strong>zero PHI transmitted to the model</strong>. De-identified clinical summaries (meeting HIPAA Safe Harbor criteria) are used as prompts. See Exhibit B of the NexusHealth BAA for full subprocessor details.
+        </p>
+      </section>
+
+      <!-- SECTION 10: AUDIT COMMANDS -->
+      <section id="audit">
+        <h2>Pre-Integration FHIR Audit Commands</h2>
+        <p>
+          Run these commands from a terminal with network access to your EHR's FHIR endpoint before your Week 1 kickoff call. Results tell NexusHealth exactly what resources are available and what integration tier applies to your organization.
+        </p>
+
+        <h3>1. FHIR Capability Statement</h3>
+        <p>Returns the full list of supported resource types, search parameters, and operations. This is the single most important discovery step.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <span class="code-label">FHIR Capability Discovery</span>
+          </div>
+          <pre><span class="token-comment"># Replace YOUR_FHIR_BASE_URL with your EHR's FHIR endpoint
+# Epic example: https://fhir.epic.com/interconnect-fhir-oauth/api/FHIR/R4
+# Oracle Cerner: https://fhir-ehr.cerner.com/r4/{tenant_id}
+# MEDITECH: https://fhir.meditech.com/{org_id}/api/FHIR/R4
+
+</span>curl -s -H <span class="token-string">"Accept: application/fhir+json"</span> \
+  <span class="token-string">"https://YOUR_FHIR_BASE_URL/metadata"</span> | \
+  python3 -c <span class="token-string">"
+import json, sys
+cap = json.load(sys.stdin)
+print('FHIR Version:', cap.get('fhirVersion'))
+print('Resources supported:')
+for r in cap.get('rest', [{}])[0].get('resource', []):
+    print(' -', r['type'], '| interactions:', [i['code'] for i in r.get('interaction', [])])
+"</span></pre>
+        </div>
+
+        <h3>2. SMART on FHIR Discovery</h3>
+        <p>Checks whether your EHR supports SMART on FHIR authorization and which OAuth 2.0 scopes are available.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <span class="code-label">SMART Authorization Discovery</span>
+          </div>
+          <pre>curl -s <span class="token-string">"https://YOUR_FHIR_BASE_URL/.well-known/smart-configuration"</span> | \
+  python3 -c <span class="token-string">"
+import json, sys
+smart = json.load(sys.stdin)
+print('Authorization Endpoint:', smart.get('authorization_endpoint', 'NOT FOUND'))
+print('Token Endpoint:', smart.get('token_endpoint', 'NOT FOUND'))
+print('Capabilities:', smart.get('capabilities', []))
+print('Scopes Supported:', smart.get('scopes_supported', []))
+"</span></pre>
+        </div>
+
+        <h3>3. Patient Resource Test Read</h3>
+        <p>Validates that patient demographics are accessible. Replace the bearer token with a valid OAuth 2.0 token obtained from your EHR's authorization server.</p>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <span class="code-label">Patient Resource Test</span>
+          </div>
+          <pre><span class="token-comment"># First, obtain a bearer token from your EHR's OAuth endpoint
+# Then test Patient resource access (use a test patient MRN)</span>
+
+curl -s \
+  -H <span class="token-string">"Authorization: Bearer YOUR_ACCESS_TOKEN"</span> \
+  -H <span class="token-string">"Accept: application/fhir+json"</span> \
+  <span class="token-string">"https://YOUR_FHIR_BASE_URL/Patient?identifier=MRN|TEST_PATIENT_MRN"</span> | \
+  python3 -c <span class="token-string">"
+import json, sys
+bundle = json.load(sys.stdin)
+total = bundle.get('total', 0)
+print('Patients found:', total)
+if total > 0:
+    p = bundle['entry'][0]['resource']
+    print('Name:', p.get('name', [{}])[0].get('family'))
+    print('DOB:', p.get('birthDate'))
+    print('Identifiers:', [i.get('value') for i in p.get('identifier', [])])
+"</span></pre>
+        </div>
+
+        <h3>4. Encounter and Claim Resource Availability</h3>
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">bash</span>
+            <span class="code-label">Clinical Resource Availability Check</span>
+          </div>
+          <pre><span class="token-comment"># Test whether Encounter, Condition, Claim, and ExplanationOfBenefit
+# resources are available for a given patient</span>
+
+<span class="token-keyword">for</span> RESOURCE <span class="token-keyword">in</span> Encounter Condition Observation Claim ExplanationOfBenefit Coverage; <span class="token-keyword">do</span>
+  HTTP_CODE=$(curl -s -o /dev/null -w <span class="token-string">"%{http_code}"</span> \
+    -H <span class="token-string">"Authorization: Bearer YOUR_ACCESS_TOKEN"</span> \
+    -H <span class="token-string">"Accept: application/fhir+json"</span> \
+    <span class="token-string">"https://YOUR_FHIR_BASE_URL/${RESOURCE}?patient=TEST_PATIENT_ID"</span>)
+  echo <span class="token-string">"${RESOURCE}: HTTP ${HTTP_CODE}"</span>
+<span class="token-keyword">done</span>
+
+<span class="token-comment"># Expected output for Tier 1 qualification:
+# Encounter: HTTP 200
+# Condition: HTTP 200
+# Observation: HTTP 200
+# Claim: HTTP 200 or 404 (404 = use clearinghouse EDI instead)
+# ExplanationOfBenefit: HTTP 200 or 404
+# Coverage: HTTP 200</span></pre>
+        </div>
+
+        <p>Share the output of these four commands with your NexusHealth integration engineer during the Week 1 kickoff call. This eliminates guesswork and accelerates the integration tier determination from days to minutes.</p>
+      </section>
+
+      <!-- SECTION 11: MONITORING -->
+      <section id="monitoring">
+        <h2>Post-Go-Live Monitoring</h2>
+        <p>
+          Once NexusHealth is live, your revenue cycle team gets access to a real-time dashboard. Your IT team does not need to actively monitor the integration — NexusHealth's platform operations team monitors all FHIR connections 24/7 and alerts your designated technical contact if any issue is detected.
+        </p>
+
+        <h3>Real-Time Dashboard Metrics</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>What It Measures</th>
+                <th>Alert Threshold</th>
+                <th>Update Frequency</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>FHIR Feed Health</td>
+                <td>API response time, error rate, last successful sync</td>
+                <td>Error rate &gt;1% OR last sync &gt;15 min ago</td>
+                <td>60 seconds</td>
+              </tr>
+              <tr>
+                <td>Denial Ingestion Rate</td>
+                <td>ERA 835 denials received and processed per day</td>
+                <td>0 denials received in 24 hours (data gap)</td>
+                <td>Hourly</td>
+              </tr>
+              <tr>
+                <td>Appeal Submission Rate</td>
+                <td>AI-generated appeal letters submitted vs. denials received</td>
+                <td>Appeal rate &lt;80% of eligible denials</td>
+                <td>Daily</td>
+              </tr>
+              <tr>
+                <td>Appeal Success Rate</td>
+                <td>% of submitted appeals resulting in payment</td>
+                <td>Below baseline (facility-specific)</td>
+                <td>Weekly</td>
+              </tr>
+              <tr>
+                <td>Revenue Recovered</td>
+                <td>Cumulative dollar amount recovered via appeals</td>
+                <td>N/A (reporting metric)</td>
+                <td>Daily</td>
+              </tr>
+              <tr>
+                <td>Patient Match Rate</td>
+                <td>% of denials successfully matched to a clinical record</td>
+                <td>Match rate &lt;95%</td>
+                <td>Daily</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SECTION 12: FAQ -->
+      <section id="faq">
+        <h2>FAQ for IT Teams</h2>
+
+        <div class="faq-item">
+          <div class="faq-question">1. Does NexusHealth write any data back to our EHR?</div>
+          <div class="faq-answer">No, by default. NexusHealth is read-only from the FHIR perspective. Optional write-back features (e.g., updating claim status fields or appending appeal outcome notes to the encounter record) are available and require explicit authorization during implementation. This is an opt-in feature, never enabled by default.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">2. Our EHR vendor said FHIR access requires a vendor-approved contract. Is that true?</div>
+          <div class="faq-answer">Epic requires all third-party apps accessing Epic FHIR APIs to be registered in the Epic App Orchard marketplace. NexusHealth is a registered Epic App Orchard vendor. Oracle Cerner requires registration through the Oracle App Market. MEDITECH Expanse and athenahealth have similar processes. Your IT team initiates the registration; NexusHealth has pre-completed all vendor compliance reviews. The process typically takes 5–10 business days for vendor approval, which is why we begin in Week 1.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">3. What happens to our data if we terminate our NexusHealth contract?</div>
+          <div class="faq-answer">Upon contract termination, NexusHealth provides a full data export in standard FHIR R4 JSON format (or EDI format for billing data) within 30 days. Following confirmation of export receipt, all PHI is destroyed per NIST SP 800-88 guidelines, and a certificate of destruction is provided. There is no lock-in of your data. This is codified in Section 7 of the NexusHealth BAA.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">4. We are on Epic version 2021 (pre-FHIR R4). Can we still integrate?</div>
+          <div class="faq-answer">Epic has supported FHIR R4 since the 2020 release. If you are on 2021 or later, FHIR R4 is available. However, SMART on FHIR with PKCE was fully implemented in the 2022 November release. If you are on 2020–2021, we will use a Tier 2 configuration with legacy OAuth 2.0 (non-PKCE) during the integration period and recommend an upgrade discussion with Epic for full Tier 1 functionality. Epic upgrades typically take 6–12 months to schedule.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">5. What is the SLA for FHIR feed uptime?</div>
+          <div class="faq-answer">NexusHealth guarantees 99.9% uptime for our ingestion infrastructure (≤8.7 hours downtime/year). However, FHIR endpoint uptime depends on your EHR vendor — Epic and Oracle Cerner SLAs typically guarantee 99.5% uptime for FHIR APIs. NexusHealth implements automatic retry logic with exponential backoff for any EHR-side outages, and our Tier 3 SFTP fallback is available for critical data transfer continuity.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">6. Does NexusHealth access patient data for encounters outside our hospital (e.g., prior authorizations, external referrals)?</div>
+          <div class="faq-answer">NexusHealth only accesses data within your EHR's FHIR server and your clearinghouse's ERA 835 feed. We do not access external health information exchanges (HIEs), CommonWell, Carequality, or any other network unless explicitly configured and authorized by your organization. Scope of access is limited to the SMART on FHIR scopes approved during your app registration.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">7. How does NexusHealth handle HL7 v2 messages if we use an interface engine like Mirth Connect?</div>
+          <div class="faq-answer">For Tier 3 integrations, NexusHealth accepts standard HL7 v2.x messages (ADT A01/A08/A03, DFT P03, ORU R01) via SFTP to our secure endpoint. NexusHealth provides a Mirth Connect channel template that handles the SFTP push. If you use Rhapsody, Intersystems HealthShare, or Azure Health Data Services, we have pre-built adapters for each. Configuration typically takes 2–4 hours for your interface team.</div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">8. What is the impact on our EHR system performance? Will FHIR queries slow down our EHR?</div>
+          <div class="faq-answer">NexusHealth implements strict API rate limiting to prevent any impact on your EHR's performance. We use FHIR bulk data export (SMART Backend Services) for historical data loads rather than individual record requests, and FHIR subscriptions (server-sent events) for real-time updates rather than polling. Our queries are configured to execute during off-peak hours (11 PM–4 AM local time) for bulk operations. We have never had an EHR performance impact incident across all production integrations.</div>
+        </div>
+      </section>
+
+      <!-- SECTION 13: GLOSSARY -->
+      <section id="glossary">
+        <h2>Glossary</h2>
+
+        <div class="glossary-item">
+          <div class="glossary-term">FHIR R4</div>
+          <div class="glossary-def">Fast Healthcare Interoperability Resources, Release 4. The ONC-mandated standard (published January 2019) for exchanging healthcare data via REST APIs using JSON or XML resources.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">SMART on FHIR</div>
+          <div class="glossary-def">Substitutable Medical Applications and Reusable Technologies. A security framework that layers OAuth 2.0 + OpenID Connect on FHIR to enable secure, authorized access by third-party applications.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">PKCE</div>
+          <div class="glossary-def">Proof Key for Code Exchange. An OAuth 2.0 extension that prevents authorization code interception attacks by requiring a cryptographic challenge/verifier pair during the token exchange.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">MPI</div>
+          <div class="glossary-def">Master Patient Index. A database that maintains a single, authoritative record for each patient across multiple systems, resolving duplicates and linking records from different facilities.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">ERA 835</div>
+          <div class="glossary-def">Electronic Remittance Advice, ANSI X12 835 transaction set. The standard electronic format payers use to communicate payment details and denial reasons to providers.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">EDI 837</div>
+          <div class="glossary-def">ANSI X12 837 transaction set. The standard electronic format for submitting healthcare claims to payers. 837P for professional claims, 837I for institutional/hospital claims.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">CARC/RARC</div>
+          <div class="glossary-def">Claim Adjustment Reason Code / Remittance Advice Remark Code. Standardized codes on ERA 835 files that explain why a claim was denied, adjusted, or pended. CARCs are payer-neutral; RARCs are payer-specific remarks.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">US Core</div>
+          <div class="glossary-def">US Core Implementation Guide. An American FHIR profile published by HL7 that specifies mandatory data elements for each FHIR resource type to ensure consistent EHR interoperability across US systems.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">DRG</div>
+          <div class="glossary-def">Diagnosis Related Group. A hospital payment classification system that groups inpatient encounters by diagnosis and procedure into categories with fixed payment rates under Medicare and many commercial payers.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">ONC</div>
+          <div class="glossary-def">Office of the National Coordinator for Health Information Technology. The federal agency within HHS responsible for health IT policy and FHIR interoperability mandates under the 21st Century Cures Act.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">NPI</div>
+          <div class="glossary-def">National Provider Identifier. The unique 10-digit identifier assigned by CMS to healthcare providers (individuals and organizations) used on all HIPAA-covered transactions.</div>
+        </div>
+        <div class="glossary-item">
+          <div class="glossary-term">RTO / RPO</div>
+          <div class="glossary-def">Recovery Time Objective / Recovery Point Objective. RTO is the maximum acceptable time to restore service after a failure. RPO is the maximum acceptable amount of data loss measured in time. NexusHealth: RTO &lt;4 minutes, RPO = 0.</div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <a href="/" class="logo" style="text-decoration:none; display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+        <span class="logo-hex" style="font-size:18px;">⬡</span>
+        <span class="logo-name" style="font-size:16px;">NexusHealth</span>
+      </a>
+      <p class="footer-text">FHIR R4 Integration Playbook — Version 2.4 — March 2026</p>
+      <p class="footer-text" style="margin-top:4px;">For integration support: integrations@nexushealth.com | (888) 639-4783</p>
+    </div>
+    <div class="footer-links">
+      <a href="/docs">Documentation</a>
+      <a href="/security">Security</a>
+      <a href="/hipaa-baa">HIPAA BAA</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

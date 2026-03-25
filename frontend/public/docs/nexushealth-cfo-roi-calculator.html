@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHealth CFO ROI Calculator — Q1 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #0D1117;
+      --bg-card:    #161B22;
+      --bg-raised:  #1C2230;
+      --border:     #2A3340;
+      --border-mid: #3A4555;
+      --accent:     #0AB993;
+      --accent-dim: rgba(10,185,147,0.15);
+      --accent-glow:rgba(10,185,147,0.08);
+      --text-primary:   #E6EDF3;
+      --text-secondary: #8B95A1;
+      --text-muted:     #566370;
+      --red:        #F85149;
+      --yellow:     #E3B341;
+      --blue:       #58A6FF;
+      --font-sans:  'Instrument Sans', system-ui, sans-serif;
+      --font-head:  'Syne', system-ui, sans-serif;
+      --font-mono:  'JetBrains Mono', monospace;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────── */
+    .site-header {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-hex {
+      font-size: 28px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .logo-text {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text-primary);
+      letter-spacing: -0.3px;
+    }
+
+    .logo-text span {
+      color: var(--accent);
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-title {
+      font-family: var(--font-head);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .header-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(10,185,147,0.3);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-top: 4px;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────────── */
+    .main-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 32px 80px;
+    }
+
+    .page-intro {
+      margin-bottom: 36px;
+    }
+
+    .page-intro h1 {
+      font-family: var(--font-head);
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 10px;
+    }
+
+    .page-intro h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .page-intro p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 680px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .two-col { grid-template-columns: 1fr; }
+      .main-wrapper { padding: 24px 20px 60px; }
+      .site-header { padding: 16px 20px; }
+    }
+
+    /* ─── CARDS ──────────────────────────────────────── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    .card-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ─── INPUTS ─────────────────────────────────────── */
+    .input-group {
+      margin-bottom: 24px;
+    }
+
+    .input-group:last-child { margin-bottom: 0; }
+
+    .input-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .input-label-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .input-value {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(10,185,147,0.25);
+      border-radius: 6px;
+      padding: 2px 10px;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: var(--border-mid);
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+      cursor: pointer;
+      transition: box-shadow 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 6px var(--accent-dim);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+    }
+
+    .range-bounds {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 5px;
+    }
+
+    .range-bounds span {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* payer mix row */
+    .payer-mix-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .payer-mix-total {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .payer-mix-total.ok {
+      background: var(--accent-dim);
+      border: 1px solid rgba(10,185,147,0.3);
+      color: var(--accent);
+    }
+
+    .payer-mix-total.warn {
+      background: rgba(232,179,65,0.12);
+      border: 1px solid rgba(232,179,65,0.3);
+      color: var(--yellow);
+    }
+
+    /* ─── OUTPUTS ────────────────────────────────────── */
+    .outputs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-card {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      transition: border-color 0.2s;
+    }
+
+    .kpi-card:hover {
+      border-color: var(--border-mid);
+    }
+
+    .kpi-card.highlight {
+      background: linear-gradient(135deg, rgba(10,185,147,0.10), rgba(10,185,147,0.04));
+      border-color: rgba(10,185,147,0.35);
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1;
+    }
+
+    .kpi-value.green { color: var(--accent); }
+    .kpi-value.blue  { color: var(--blue); }
+    .kpi-value.yellow{ color: var(--yellow); }
+
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* ACV tier badge */
+    .acv-tier {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-top: 6px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(10,185,147,0.3);
+    }
+
+    /* ─── 5-YEAR TABLE ───────────────────────────────── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: var(--bg-raised);
+      padding: 12px 16px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th:first-child { text-align: left; }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+
+    tbody tr:hover { background: rgba(255,255,255,0.02); }
+
+    tbody td {
+      padding: 11px 16px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    tbody td:first-child {
+      text-align: left;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    tbody td.green { color: var(--accent); font-weight: 600; }
+    tbody td.yellow { color: var(--yellow); }
+
+    tfoot td {
+      padding: 12px 16px;
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      border-top: 2px solid var(--border-mid);
+      background: var(--bg-raised);
+    }
+
+    tfoot td:first-child { text-align: left; color: var(--text-primary); font-family: var(--font-sans); }
+
+    /* ─── COMPARISON ─────────────────────────────────── */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+
+    .comp-card {
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .comp-card.nexus {
+      background: linear-gradient(135deg, rgba(10,185,147,0.12), rgba(10,185,147,0.04));
+      border-color: rgba(10,185,147,0.4);
+    }
+
+    .comp-card.without {
+      background: var(--bg-raised);
+    }
+
+    .comp-card.fte {
+      background: var(--bg-raised);
+      border-color: rgba(88,166,255,0.3);
+    }
+
+    .comp-card-title {
+      font-family: var(--font-head);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-card.nexus .comp-card-title { color: var(--accent); }
+    .comp-card.without .comp-card-title { color: var(--text-secondary); }
+    .comp-card.fte .comp-card-title { color: var(--blue); }
+
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .comp-row:last-child { margin-bottom: 0; }
+
+    .comp-row-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .comp-row-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .comp-row-value.green { color: var(--accent); }
+    .comp-row-value.blue  { color: var(--blue); }
+    .comp-row-value.muted { color: var(--text-muted); }
+    .comp-row-value.red   { color: var(--red); }
+
+    /* ─── CTA ────────────────────────────────────────── */
+    .cta-bar {
+      background: linear-gradient(135deg, rgba(10,185,147,0.12), rgba(10,185,147,0.04));
+      border: 1px solid rgba(10,185,147,0.35);
+      border-radius: 12px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .cta-text h3 {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cta-text p {
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-family: var(--font-head);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0D1117;
+    }
+
+    .btn-primary:hover {
+      background: #0ccda7;
+      box-shadow: 0 4px 20px rgba(10,185,147,0.35);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid var(--border-mid);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── DISCLAIMER ─────────────────────────────────── */
+    .disclaimer {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .disclaimer strong {
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ─── SECTION SPACING ────────────────────────────── */
+    .section {
+      margin-bottom: 32px;
+    }
+
+    /* ─── PRINT ──────────────────────────────────────── */
+    @media print {
+      body { background: #fff; color: #111; }
+      .site-header { position: static; background: #fff; }
+      .btn { display: none; }
+      input[type="range"] { display: none; }
+      .card { border: 1px solid #ddd; break-inside: avoid; }
+      .kpi-card { break-inside: avoid; }
+      .cta-bar { display: none; }
+    }
+
+    /* ─── DIVIDER ────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 32px 0;
+    }
+
+    /* ─── ROI HEADLINE ───────────────────────────────── */
+    .roi-headline {
+      background: var(--bg-raised);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .roi-big {
+      font-family: var(--font-head);
+      font-size: 56px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .roi-label {
+      font-family: var(--font-head);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .roi-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .roi-divider-v {
+      width: 1px;
+      height: 60px;
+      background: var(--border-mid);
+    }
+
+    .roi-stat {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .roi-stat-value {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .roi-stat-value.blue  { color: var(--blue); }
+    .roi-stat-value.yellow{ color: var(--yellow); }
+    .roi-stat-value.green { color: var(--accent); }
+
+    .roi-stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 5px;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+<!-- ─── HEADER ─────────────────────────────────────────── -->
+<header class="site-header">
+  <div class="logo-lockup">
+    <div class="logo-hex">⬡</div>
+    <div class="logo-text">Nexus<span>Health</span></div>
+  </div>
+  <div class="header-meta">
+    <div class="header-title">CFO ROI Calculator</div>
+    <div class="header-badge">Q1 2026 — CONFIDENTIAL</div>
+  </div>
+</header>
+
+<!-- ─── MAIN ───────────────────────────────────────────── -->
+<main class="main-wrapper">
+
+  <div class="page-intro">
+    <h1>Your Hospital's Denial Recovery <em>ROI</em></h1>
+    <p>Adjust the inputs below to model your specific financial environment. All calculations update in real-time. Results are based on NexusHealth's aggregate client performance data as of Q4 2025.</p>
+  </div>
+
+  <!-- ROI HEADLINE BANNER -->
+  <div class="roi-headline section" id="roi-headline">
+    <div>
+      <div class="roi-big" id="hl-roi">0.0x</div>
+      <div class="roi-label">Return on Investment</div>
+      <div class="roi-sub">Year 1 net recovery ÷ NexusHealth ACV</div>
+    </div>
+    <div class="roi-divider-v"></div>
+    <div class="roi-stat">
+      <div class="roi-stat-value green" id="hl-net-recovery">$0</div>
+      <div class="roi-stat-label">Year 1 Net Recovery</div>
+    </div>
+    <div class="roi-divider-v"></div>
+    <div class="roi-stat">
+      <div class="roi-stat-value blue" id="hl-payback">0.0 mo</div>
+      <div class="roi-stat-label">Payback Period</div>
+    </div>
+    <div class="roi-divider-v"></div>
+    <div class="roi-stat">
+      <div class="roi-stat-value yellow" id="hl-npv">$0</div>
+      <div class="roi-stat-label">3-Year NPV (12% disc.)</div>
+    </div>
+  </div>
+
+  <!-- TWO-COLUMN: INPUTS + OUTPUTS -->
+  <div class="two-col section">
+
+    <!-- INPUTS -->
+    <div>
+
+      <!-- HOSPITAL PROFILE -->
+      <div class="card" style="margin-bottom:20px;">
+        <div class="card-title">Hospital Profile</div>
+
+        <div class="input-group">
+          <div class="input-label">
+            <span class="input-label-text">Net Patient Revenue (NPR)</span>
+            <span class="input-value" id="val-npr">$350M</span>
+          </div>
+          <input type="range" id="sl-npr" min="50" max="2000" step="10" value="350" />
+          <div class="range-bounds"><span>$50M</span><span>$2B</span></div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            <span class="input-label-text">Current Gross Denial Rate</span>
+            <span class="input-value" id="val-denial">11%</span>
+          </div>
+          <input type="range" id="sl-denial" min="4" max="22" step="0.5" value="11" />
+          <div class="range-bounds"><span>4%</span><span>22%</span></div>
+        </div>
+
+        <div class="input-group">
+          <div class="input-label">
+            <span class="input-label-text">Licensed Hospital Beds</span>
+            <span class="input-value" id="val-beds">280</span>
+          </div>
+          <input type="range" id="sl-beds" min="50" max="1200" step="10" value="280" />
+          <div class="range-bounds"><span>50</span><span>1,200</span></div>
+        </div>
+      </div>
+
+      <!-- PAYER MIX -->
+      <div class="card">
+        <div class="card-title">Payer Mix</div>
+        <div class="payer-mix-grid">
+          <div class="input-group" style="margin-bottom:0">
+            <div class="input-label">
+              <span class="input-label-text">Medicare</span>
+              <span class="input-value" id="val-medicare">45%</span>
+            </div>
+            <input type="range" id="sl-medicare" min="0" max="100" step="1" value="45" />
+          </div>
+          <div class="input-group" style="margin-bottom:0">
+            <div class="input-label">
+              <span class="input-label-text">Medicaid</span>
+              <span class="input-value" id="val-medicaid">25%</span>
+            </div>
+            <input type="range" id="sl-medicaid" min="0" max="100" step="1" value="25" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;margin-top:16px">
+            <div class="input-label">
+              <span class="input-label-text">Commercial</span>
+              <span class="input-value" id="val-commercial">22%</span>
+            </div>
+            <input type="range" id="sl-commercial" min="0" max="100" step="1" value="22" />
+          </div>
+          <div class="input-group" style="margin-bottom:0;margin-top:16px">
+            <div class="input-label">
+              <span class="input-label-text">Self-Pay</span>
+              <span class="input-value" id="val-selfpay">8%</span>
+            </div>
+            <input type="range" id="sl-selfpay" min="0" max="100" step="1" value="8" />
+          </div>
+        </div>
+        <div class="payer-mix-total ok" id="payer-total-bar">
+          <span>Payer Mix Total</span>
+          <span id="payer-total-pct">100%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- OUTPUTS -->
+    <div class="outputs-panel">
+
+      <!-- PRIMARY KPIs -->
+      <div class="card">
+        <div class="card-title">Recovery Analysis</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Denied Revenue</div>
+            <div class="kpi-value" id="out-denied">—</div>
+            <div class="kpi-sub">NPR × denial rate</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recoverable Revenue</div>
+            <div class="kpi-value" id="out-recoverable">—</div>
+            <div class="kpi-sub">55% of denied</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">NexusHealth Recovery Yield</div>
+            <div class="kpi-value green" id="out-yield">—</div>
+            <div class="kpi-sub">5.5% of denied revenue</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">Annual Gross Recovery</div>
+            <div class="kpi-value green" id="out-gross">—</div>
+            <div class="kpi-sub">NexusHealth delivers</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">NexusHealth ACV</div>
+            <div class="kpi-value blue" id="out-acv">—</div>
+            <div class="kpi-sub" id="out-acv-tier">Loading tier...</div>
+          </div>
+          <div class="kpi-card highlight">
+            <div class="kpi-label">Net Year-1 Recovery</div>
+            <div class="kpi-value green" id="out-net">—</div>
+            <div class="kpi-sub">Gross minus ACV</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROI METRICS -->
+      <div class="card">
+        <div class="card-title">ROI Metrics</div>
+        <div class="kpi-grid">
+          <div class="kpi-card highlight">
+            <div class="kpi-label">ROI Multiple</div>
+            <div class="kpi-value green" id="out-roi">—</div>
+            <div class="kpi-sub">Year 1 return</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Payback Period</div>
+            <div class="kpi-value blue" id="out-payback">—</div>
+            <div class="kpi-sub">Months to breakeven</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">3-Year NPV</div>
+            <div class="kpi-value yellow" id="out-npv">—</div>
+            <div class="kpi-sub">12% discount rate</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 5-YEAR PROJECTION TABLE -->
+  <div class="card section">
+    <div class="card-title">5-Year Financial Projection</div>
+    <div class="table-wrap">
+      <table id="projection-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Year 1</th>
+            <th>Year 2</th>
+            <th>Year 3</th>
+            <th>Year 4</th>
+            <th>Year 5</th>
+            <th>5-Yr Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Denied Revenue</td>
+            <td id="p-denied-1">—</td>
+            <td id="p-denied-2">—</td>
+            <td id="p-denied-3">—</td>
+            <td id="p-denied-4">—</td>
+            <td id="p-denied-5">—</td>
+            <td id="p-denied-t">—</td>
+          </tr>
+          <tr>
+            <td>Gross Recovery</td>
+            <td id="p-gross-1" class="green">—</td>
+            <td id="p-gross-2" class="green">—</td>
+            <td id="p-gross-3" class="green">—</td>
+            <td id="p-gross-4" class="green">—</td>
+            <td id="p-gross-5" class="green">—</td>
+            <td id="p-gross-t" class="green">—</td>
+          </tr>
+          <tr>
+            <td>NexusHealth ACV</td>
+            <td id="p-acv-1">—</td>
+            <td id="p-acv-2">—</td>
+            <td id="p-acv-3">—</td>
+            <td id="p-acv-4">—</td>
+            <td id="p-acv-5">—</td>
+            <td id="p-acv-t">—</td>
+          </tr>
+          <tr>
+            <td>Net Recovery</td>
+            <td id="p-net-1" class="green">—</td>
+            <td id="p-net-2" class="green">—</td>
+            <td id="p-net-3" class="green">—</td>
+            <td id="p-net-4" class="green">—</td>
+            <td id="p-net-5" class="green">—</td>
+            <td id="p-net-t" class="green">—</td>
+          </tr>
+          <tr>
+            <td>Cumulative Net Recovery</td>
+            <td id="p-cum-1">—</td>
+            <td id="p-cum-2">—</td>
+            <td id="p-cum-3">—</td>
+            <td id="p-cum-4">—</td>
+            <td id="p-cum-5">—</td>
+            <td id="p-cum-t" class="yellow">—</td>
+          </tr>
+          <tr>
+            <td>Discounted Cash Flow (12%)</td>
+            <td id="p-dcf-1">—</td>
+            <td id="p-dcf-2">—</td>
+            <td id="p-dcf-3">—</td>
+            <td id="p-dcf-4">—</td>
+            <td id="p-dcf-5">—</td>
+            <td id="p-dcf-t" class="yellow">—</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td>5-Year NPV (12%)</td>
+            <td colspan="5" style="text-align:center;color:var(--text-muted);font-family:var(--font-sans);font-weight:400;font-size:12px;">Sum of discounted annual net recoveries</td>
+            <td id="p-npv-total">—</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:12px;">Assumes 4% annual NPR growth. Recovery yield held constant. ACV reflects current contract tier and may step up at renewal based on contract terms.</p>
+  </div>
+
+  <!-- COMPARISON -->
+  <div class="card section">
+    <div class="card-title">Scenario Comparison: Year 1</div>
+    <div class="comparison-grid">
+
+      <!-- WITH NEXUSHEALTH -->
+      <div class="comp-card nexus">
+        <div class="comp-card-title">With NexusHealth</div>
+        <div class="comp-row">
+          <span class="comp-row-label">Gross Recovery</span>
+          <span class="comp-row-value green" id="cmp-nh-gross">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Annual Cost (ACV)</span>
+          <span class="comp-row-value muted" id="cmp-nh-cost">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Net Recovery</span>
+          <span class="comp-row-value green" id="cmp-nh-net">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">ROI</span>
+          <span class="comp-row-value green" id="cmp-nh-roi">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Implementation Time</span>
+          <span class="comp-row-value green">~6 weeks</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">FTE Required</span>
+          <span class="comp-row-value green">0</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Denial Rate Reduction</span>
+          <span class="comp-row-value green">3–5 pts avg</span>
+        </div>
+      </div>
+
+      <!-- WITHOUT NEXUSHEALTH -->
+      <div class="comp-card without">
+        <div class="comp-card-title">Status Quo (No Action)</div>
+        <div class="comp-row">
+          <span class="comp-row-label">Recovery via manual appeals</span>
+          <span class="comp-row-value muted" id="cmp-sq-recovery">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Annual Cost (internal)</span>
+          <span class="comp-row-value muted" id="cmp-sq-cost">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Net Recovery</span>
+          <span class="comp-row-value muted" id="cmp-sq-net">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">ROI</span>
+          <span class="comp-row-value muted">N/A</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Revenue Left on Table</span>
+          <span class="comp-row-value red" id="cmp-sq-left">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">FTE Required</span>
+          <span class="comp-row-value muted">2–3 existing staff</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Denial Rate Reduction</span>
+          <span class="comp-row-value muted">0.5–1 pt avg</span>
+        </div>
+      </div>
+
+      <!-- 2 FTE DENIAL STAFF -->
+      <div class="comp-card fte">
+        <div class="comp-card-title">Hire 2 FTE Denial Specialists</div>
+        <div class="comp-row">
+          <span class="comp-row-label">Estimated Recovery</span>
+          <span class="comp-row-value blue" id="cmp-fte-gross">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Annual Cost (fully loaded)</span>
+          <span class="comp-row-value muted">$280K</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Net Recovery</span>
+          <span class="comp-row-value blue" id="cmp-fte-net">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">ROI</span>
+          <span class="comp-row-value blue" id="cmp-fte-roi">—</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Time to Full Productivity</span>
+          <span class="comp-row-value muted">4–6 months</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">FTE Required</span>
+          <span class="comp-row-value muted">2 new hires</span>
+        </div>
+        <div class="comp-row">
+          <span class="comp-row-label">Denial Rate Reduction</span>
+          <span class="comp-row-value muted">1–2 pts avg</span>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:16px;">Status quo assumes 15% manual recovery of recoverable denied revenue via existing staff effort. 2 FTE assumes $140K fully-loaded annual cost per specialist and 60% recoverable yield at 2× human throughput vs. NexusHealth AI baseline. FTE scenario does not include ongoing benefits scaling, turnover, or ramp costs.</p>
+  </div>
+
+  <!-- PAYER MIX INSIGHT -->
+  <div class="card section" id="payer-insights-card">
+    <div class="card-title">Payer Mix Denial Risk Profile</div>
+    <div id="payer-insights-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Medicare Denied</div>
+        <div class="kpi-value" id="pi-medicare">—</div>
+        <div class="kpi-sub">Approx. at your denial rate</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Medicaid Denied</div>
+        <div class="kpi-value" id="pi-medicaid">—</div>
+        <div class="kpi-sub">Higher appeal complexity</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Commercial Denied</div>
+        <div class="kpi-value" id="pi-commercial">—</div>
+        <div class="kpi-sub">Highest recovery yield</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Self-Pay Denied</div>
+        <div class="kpi-value" id="pi-selfpay">—</div>
+        <div class="kpi-sub">Lowest recovery rate</div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--text-muted);margin-top:14px;">Commercial payers represent the highest denial recovery opportunity. NexusHealth's AI prioritizes commercial payer appeals due to higher average allowed amounts and shorter appeal windows.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-bar section">
+    <div class="cta-text">
+      <h3>Ready to see your custom analysis?</h3>
+      <p>Our team will model your specific payer contracts, EHR data, and denial root-cause patterns — typically completed within 5 business days.</p>
+    </div>
+    <div class="cta-actions">
+      <a href="mailto:contact@nexushealth.io?subject=CFO ROI Analysis Request&body=Hi NexusHealth team,%0A%0AI'd like to request a custom denial recovery ROI analysis for our organization.%0A%0AHospital:%0ANet Patient Revenue:%0ABed Count:%0ACurrent Denial Rate:%0A%0AThank you" class="btn btn-primary">Request Custom Analysis →</a>
+      <button class="btn btn-secondary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    <strong>Disclaimer</strong>
+    This calculator provides estimates based on NexusHealth's aggregate client performance benchmarks and publicly available healthcare industry data. Actual results will vary based on your organization's specific EHR configuration, payer contract terms, clinical documentation quality, coding practices, and appeal workflow. The 5.5% recovery yield represents median performance across NexusHealth's active client base as of Q4 2025. This document is intended for CFO-level financial planning purposes and does not constitute a guarantee of outcomes. NexusHealth, Inc. | contact@nexushealth.io | CONFIDENTIAL — Not for distribution.
+  </div>
+
+</main>
+
+<script>
+  // ─── HELPERS ──────────────────────────────────────────────────
+  const $ = id => document.getElementById(id);
+  const fmt = (n, decimals = 0) => {
+    if (n >= 1e9) return '$' + (n / 1e9).toFixed(1) + 'B';
+    if (n >= 1e6) return '$' + (n / 1e6).toFixed(1) + 'M';
+    if (n >= 1e3) return '$' + (n / 1e3).toFixed(0) + 'K';
+    return '$' + n.toFixed(decimals);
+  };
+  const fmtX = n => n.toFixed(1) + 'x';
+  const fmtMo = n => n.toFixed(1) + ' mo';
+
+  // ─── INPUTS ───────────────────────────────────────────────────
+  const inputs = {
+    npr:        { slider: 'sl-npr',        display: 'val-npr',        fmt: v => '$' + v + 'M' },
+    denial:     { slider: 'sl-denial',     display: 'val-denial',     fmt: v => v + '%' },
+    beds:       { slider: 'sl-beds',       display: 'val-beds',       fmt: v => parseInt(v).toLocaleString() },
+    medicare:   { slider: 'sl-medicare',   display: 'val-medicare',   fmt: v => v + '%' },
+    medicaid:   { slider: 'sl-medicaid',   display: 'val-medicaid',   fmt: v => v + '%' },
+    commercial: { slider: 'sl-commercial', display: 'val-commercial', fmt: v => v + '%' },
+    selfpay:    { slider: 'sl-selfpay',    display: 'val-selfpay',    fmt: v => v + '%' },
+  };
+
+  // Wire up display updates
+  Object.values(inputs).forEach(({ slider, display, fmt: f }) => {
+    const s = $(slider), d = $(display);
+    s.addEventListener('input', () => { d.textContent = f(s.value); calculate(); });
+  });
+
+  // ─── PAYER MIX TOTAL ──────────────────────────────────────────
+  function updatePayerTotal() {
+    const total = +$('sl-medicare').value + +$('sl-medicaid').value +
+                  +$('sl-commercial').value + +$('sl-selfpay').value;
+    const bar = $('payer-total-bar');
+    $('payer-total-pct').textContent = total + '%';
+    bar.className = 'payer-mix-total ' + (total === 100 ? 'ok' : 'warn');
+    return total;
+  }
+
+  ['sl-medicare', 'sl-medicaid', 'sl-commercial', 'sl-selfpay'].forEach(id => {
+    $(id).addEventListener('input', updatePayerTotal);
+  });
+
+  // ─── ACV TIER ────────────────────────────────────────────────
+  function getACV(beds) {
+    if (beds < 200) return { acv: 96000,  label: '<200 beds — Tier 1', tier: 1 };
+    if (beds <= 500) return { acv: 216000, label: '200–500 beds — Tier 2', tier: 2 };
+    return { acv: 420000, label: '500+ beds — Tier 3', tier: 3 };
+  }
+
+  // ─── NPV CALC ────────────────────────────────────────────────
+  function npv(cashflows, rate) {
+    return cashflows.reduce((sum, cf, i) => sum + cf / Math.pow(1 + rate, i + 1), 0);
+  }
+
+  // ─── MAIN CALCULATE ──────────────────────────────────────────
+  function calculate() {
+    const npr_m     = parseFloat($('sl-npr').value);
+    const denialPct = parseFloat($('sl-denial').value) / 100;
+    const beds      = parseInt($('sl-beds').value);
+    const medicarePct   = parseFloat($('sl-medicare').value) / 100;
+    const medicaidPct   = parseFloat($('sl-medicaid').value) / 100;
+    const commercialPct = parseFloat($('sl-commercial').value) / 100;
+    const selfpayPct    = parseFloat($('sl-selfpay').value) / 100;
+
+    const npr = npr_m * 1e6;
+    const denied = npr * denialPct;
+    const recoverable = denied * 0.55;
+    const yield_ = denied * 0.055;  // NexusHealth recovery yield
+    const gross = yield_;
+
+    const { acv, label: acvLabel } = getACV(beds);
+    const net = gross - acv;
+    const roi = acv > 0 ? gross / acv : 0;
+    const payback = gross > 0 ? (acv / gross) * 12 : 999;
+    const discountRate = 0.12;
+
+    // 3-yr NPV
+    const growthRate = 0.04;
+    const yr1net = net;
+    const yr2net = (npr * 1.04) * denialPct * 0.055 - acv;
+    const yr3net = (npr * Math.pow(1.04, 2)) * denialPct * 0.055 - acv;
+    const npv3 = npv([yr1net, yr2net, yr3net], discountRate);
+
+    // ─── UPDATE HEADLINE ──────────────────────────────────────
+    $('hl-roi').textContent    = fmtX(roi);
+    $('hl-net-recovery').textContent = fmt(net);
+    $('hl-payback').textContent = fmtMo(payback);
+    $('hl-npv').textContent     = fmt(npv3);
+
+    // ─── UPDATE KPIs ──────────────────────────────────────────
+    $('out-denied').textContent      = fmt(denied);
+    $('out-recoverable').textContent = fmt(recoverable);
+    $('out-yield').textContent       = fmt(yield_);
+    $('out-gross').textContent       = fmt(gross);
+    $('out-acv').textContent         = fmt(acv);
+    $('out-acv-tier').innerHTML      = `<span class="acv-tier">${acvLabel}</span>`;
+    $('out-net').textContent         = fmt(net);
+    $('out-roi').textContent         = fmtX(roi);
+    $('out-payback').textContent     = fmtMo(payback);
+    $('out-npv').textContent         = fmt(npv3);
+
+    // ─── 5-YEAR TABLE ─────────────────────────────────────────
+    let cumNet = 0;
+    const dcfs = [];
+    let totalDenied = 0, totalGross = 0, totalACV = 0, totalNet = 0, totalDCF = 0;
+
+    for (let y = 1; y <= 5; y++) {
+      const factor = Math.pow(1 + growthRate, y - 1);
+      const yDenied = npr * factor * denialPct;
+      const yGross  = yDenied * 0.055;
+      const yACV    = acv;
+      const yNet    = yGross - yACV;
+      const yDCF    = yNet / Math.pow(1 + discountRate, y);
+      cumNet += yNet;
+      dcfs.push(yNet);
+      totalDenied += yDenied;
+      totalGross  += yGross;
+      totalACV    += yACV;
+      totalNet    += yNet;
+      totalDCF    += yDCF;
+
+      $(`p-denied-${y}`).textContent = fmt(yDenied);
+      $(`p-gross-${y}`).textContent  = fmt(yGross);
+      $(`p-acv-${y}`).textContent    = fmt(yACV);
+      $(`p-net-${y}`).textContent    = fmt(yNet);
+      $(`p-cum-${y}`).textContent    = fmt(cumNet);
+      $(`p-dcf-${y}`).textContent    = fmt(yDCF);
+    }
+
+    $('p-denied-t').textContent = fmt(totalDenied);
+    $('p-gross-t').textContent  = fmt(totalGross);
+    $('p-acv-t').textContent    = fmt(totalACV);
+    $('p-net-t').textContent    = fmt(totalNet);
+    $('p-cum-t').textContent    = fmt(cumNet);
+    $('p-dcf-t').textContent    = fmt(totalDCF);
+    $('p-npv-total').textContent = fmt(npv(dcfs, discountRate));
+
+    // ─── COMPARISON ────────────────────────────────────────────
+    // NexusHealth
+    $('cmp-nh-gross').textContent = fmt(gross);
+    $('cmp-nh-cost').textContent  = '(' + fmt(acv) + ')';
+    $('cmp-nh-net').textContent   = fmt(net);
+    $('cmp-nh-roi').textContent   = fmtX(roi);
+
+    // Status quo: 15% of recoverable via manual effort, $0 incremental cost assumed
+    const sqRecovery = recoverable * 0.15;
+    const sqCost     = 0; // existing staff
+    const sqNet      = sqRecovery - sqCost;
+    $('cmp-sq-recovery').textContent = fmt(sqRecovery);
+    $('cmp-sq-cost').textContent     = '$0 incr.';
+    $('cmp-sq-net').textContent      = fmt(sqNet);
+    $('cmp-sq-left').textContent     = fmt(gross - sqRecovery) + ' gap';
+
+    // 2 FTE: $280K cost, 2× human throughput at 40% recovery yield on recoverable
+    const fteCost     = 280000;
+    const fteRecovery = recoverable * 0.40;
+    const fteNet      = fteRecovery - fteCost;
+    const fteROI      = fteCost > 0 ? fteRecovery / fteCost : 0;
+    $('cmp-fte-gross').textContent = fmt(fteRecovery);
+    $('cmp-fte-net').textContent   = fmt(fteNet);
+    $('cmp-fte-roi').textContent   = fmtX(fteROI);
+
+    // ─── PAYER MIX INSIGHTS ───────────────────────────────────
+    $('pi-medicare').textContent   = fmt(npr * medicarePct   * denialPct);
+    $('pi-medicaid').textContent   = fmt(npr * medicaidPct   * denialPct);
+    $('pi-commercial').textContent = fmt(npr * commercialPct * denialPct);
+    $('pi-selfpay').textContent    = fmt(npr * selfpayPct    * denialPct);
+
+    // ─── PAYER TOTAL ──────────────────────────────────────────
+    updatePayerTotal();
+  }
+
+  // ─── INIT ─────────────────────────────────────────────────────
+  calculate();
+</script>
+</body>
+</html>
