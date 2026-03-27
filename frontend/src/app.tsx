@@ -26,7 +26,7 @@ const EHRhub           = lazy(() => import('./pages/EHRhub/EHRhub'));
 
 /** Full-page loading fallback shown while a lazy chunk is loading. */
 function PageLoader(): React.ReactElement {
-  return <div className="loading" aria-label="Loading…" />;
+  return <div className="loading" />;
 }
 
 /**
@@ -34,7 +34,7 @@ function PageLoader(): React.ReactElement {
  *
  * Architecture:
  *   BrowserRouter
- *   └── Providers (AppShell — navbar, modal, cursor, toasts, floating CTA)
+ *   └── Providers (AppShell — navbar, modal, toasts, floating CTA)
  *       └── Suspense
  *           └── Routes
  *               ├── /                    → Home (hero, ROI calc, outreach, FHIR demo, search, investors)

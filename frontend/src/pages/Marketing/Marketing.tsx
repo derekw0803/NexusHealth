@@ -73,18 +73,22 @@ export default function Marketing(): React.ReactElement {
       <div className="ctr">
         <div className="lbl rv">Marketing</div>
         <h2 className="rv">The NexusHealth<br /><span className="teal-t">brand &amp; messaging system</span></h2>
-        <p className="sub rv" style={{ marginTop: '12px', marginBottom: '40px' }}>
+        <p className="sub rv mt-3 mb-10">
           Brand guidelines, messaging frameworks, and outreach templates for every stakeholder.
         </p>
 
         {/* Tabs */}
-        <div className="mkt-tabs rv" style={{ display: 'flex', gap: '4px', marginBottom: '32px', flexWrap: 'wrap' }}>
+        <div className="rv mb-8 flex flex-wrap gap-1">
           {TABS.map((t) => (
             <button
               key={t.id}
-              className={`ptab${tab === t.id ? ' a' : ''}`}
+              className={[
+                'rounded-[var(--r2)] px-[18px] py-[7px] font-body text-[0.82rem] font-medium transition',
+                tab === t.id
+                  ? 'bg-bg-4 text-text'
+                  : 'bg-transparent text-text-2 hover:bg-bg-4 hover:text-text',
+              ].join(' ')}
               onClick={() => setTab(t.id)}
-              style={{ borderRadius: 'var(--r2)' }}
             >
               {t.label}
             </button>

@@ -1,122 +1,210 @@
-/**
- * AppShell — NexusHealth persistent UI chrome.
- *
- * Contains everything that wraps every page:
- *  - Custom cursor (#cur / #curR)
- *  - Canvas hero background (#hero-cv)
- *  - Toast notification container (#toast-ct)
- *  - Modal overlay + box (#modal-ov / #modal-box)
- *  - Floating "Book a Demo" CTA (#float-cta)
- *  - Desktop nav (#nav) with logo, section pills, auth buttons, theme toggle
- *  - Mobile nav backdrop + slide-in drawer (#mobile-nav)
- *
- * All window._* globals that drive the shell (toast, modal, theme toggle,
- * mobile menu, section switcher, cursor) are registered in a single useEffect
- * so they are available to every child component and every standalone route.
- *
- * Usage:
- *   <AppShell>
- *     <PageContent />
- *   </AppShell>
- *
- * Or — when wrapping the full landing page:
- *   <AppShell>
- *     <LandingPage />
- *   </AppShell>
- */
-
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { LandingFooter } from '../LandingFooter/LandingFooter';
 import { Navbar } from '../Navbar/Navbar';
-import { Modal } from '../../ui/modal';
+import { Modal } from '../../ui/Modal/Modal';
 
-// ── Modal HTML content ───────────────────────────────────────────────────────
-// Kept as HTML strings because they are injected into the modal box via
-// innerHTML — which is intentional and safe (no user-supplied content).
-const MODALS: Record<string, string> = {
-  signup: `
-    <h2 style="margin-bottom:8px">Get Your Health Records</h2>
-    <p style="color:var(--text2);font-size:.875rem;margin-bottom:24px">Free forever via hospital referral. Connect all your providers in minutes.</p>
-    <div class="form-grp"><label class="form-lbl">Full Name</label><input id="su-name" class="inp" placeholder="Sarah Chen"></div>
-    <div class="form-grp"><label class="form-lbl">Email Address</label><input id="su-email" class="inp" type="email" placeholder="you@email.com"></div>
-    <div class="form-grp"><label class="form-lbl">Date of Birth</label><input class="inp" type="date"></div>
-    <div class="form-grp"><label class="form-lbl">Primary Hospital</label>
-      <select id="su-hospital" class="inp">
-        <option>Select your hospital...</option>
-        <option>Fisher-Titus Medical Center</option>
-        <option>Luminis Health DCCMC</option>
-        <option>Pioneers Memorial Healthcare</option>
-        <option>OSS Health</option>
-        <option>Uintah Basin Healthcare</option>
-        <option>Other</option>
-      </select>
-    </div>
-    <button id="su-btn" class="form-sub-btn btn-teal"
-      onclick="window._submitContact({name:document.getElementById('su-name').value,email:document.getElementById('su-email').value,hospital:document.getElementById('su-hospital').value,source:'signup',message:'Patient signup request'},document.getElementById('su-btn'))">
-      Create Free Account →
-    </button>
-    <p style="font-size:.68rem;color:var(--text3);text-align:center;margin-top:10px">HIPAA-compliant · Your data is never sold · Cancel anytime</p>`,
+const SIGNUP_HOSPITAL_OPTIONS = [
+  'Fisher-Titus Medical Center',
+  'Luminis Health DCCMC',
+  'Pioneers Memorial Healthcare',
+  'OSS Health',
+  'Uintah Basin Healthcare',
+  'Other',
+] as const;
 
-  'demo-request': `
-    <h2 style="margin-bottom:8px">Request Pilot / Demo</h2>
-    <p style="color:var(--text2);font-size:.875rem;margin-bottom:16px">We'll build a custom denial recovery ROI model for your hospital before you sign anything.</p>
-    <div class="form-grp"><label class="form-lbl">Hospital Name</label><input id="dr-hospital" class="inp" placeholder="Your Hospital / Health System"></div>
-    <div class="form-grp"><label class="form-lbl">Your Role</label>
-      <select id="dr-role" class="inp">
-        <option>CFO</option><option>CIO / CDIO</option><option>CMO</option>
-        <option>Revenue Cycle Director</option><option>IT Director</option><option>CEO</option>
-      </select>
-    </div>
-    <div class="form-grp"><label class="form-lbl">EHR System</label>
-      <select id="dr-ehr" class="inp">
-        <option>Oracle Cerner Millennium</option><option>Oracle Cerner CommunityWorks</option>
-        <option>Epic</option><option>athenahealth</option><option>MEDITECH Expanse</option><option>Other</option>
-      </select>
-    </div>
-    <div class="form-grp"><label class="form-lbl">Work Email</label><input id="dr-email" class="inp" type="email" placeholder="you@hospital.org"></div>
-    <button id="dr-btn" class="form-sub-btn btn-teal"
-      onclick="window._submitContact({hospital:document.getElementById('dr-hospital').value,role:document.getElementById('dr-role').value,email:document.getElementById('dr-email').value,message:'EHR: '+document.getElementById('dr-ehr').value,source:'demo-request'},document.getElementById('dr-btn'))">
-      Get My Custom ROI Model →
-    </button>`,
+const HOS_OPTIONS = [
+  'Fisher-Titus Medical Center',
+  'Luminis Health DCCMC',
+  'Pioneers Memorial Healthcare',
+  'OSS Health',
+  'Uintah Basin Healthcare',
+] as const;
 
-  'patient-login': `
-    <h2 style="margin-bottom:8px;color:var(--patient2)">Patient Portal</h2>
-    <p style="color:var(--text2);font-size:.875rem;margin-bottom:24px">Access your unified health records.</p>
-    <div class="form-grp"><label class="form-lbl">Email</label><input class="inp" type="email" placeholder="you@email.com"></div>
-    <div class="form-grp"><label class="form-lbl">Password</label><input class="inp" type="password" placeholder="••••••••••"></div>
-    <button class="form-sub-btn" style="background:var(--patient);color:#fff"
-      onclick="window._closeModal();window._toast('success','Welcome back!','Loading your health records...')">
-      Sign In →
-    </button>`,
+const DEMO_ROLES = ['CFO', 'CIO / CDIO', 'CMO', 'Revenue Cycle Director', 'IT Director', 'CEO'] as const;
+const DEMO_EHRS = [
+  'Oracle Cerner Millennium',
+  'Oracle Cerner CommunityWorks',
+  'Epic',
+  'athenahealth',
+  'MEDITECH Expanse',
+  'Other',
+] as const;
 
-  'hospital-login': `
-    <h2 style="margin-bottom:8px;color:var(--hospital2)">Hospital Portal</h2>
-    <p style="color:var(--text2);font-size:.875rem;margin-bottom:24px">Access your denial management dashboard.</p>
-    <div class="form-grp"><label class="form-lbl">Hospital</label>
-      <select class="inp">
-        <option>Fisher-Titus Medical Center</option><option>Luminis Health DCCMC</option>
-        <option>Pioneers Memorial Healthcare</option><option>OSS Health</option><option>Uintah Basin Healthcare</option>
-      </select>
-    </div>
-    <div class="form-grp"><label class="form-lbl">Work Email</label><input class="inp" type="email" placeholder="you@hospital.org"></div>
-    <div class="form-grp"><label class="form-lbl">Password</label><input class="inp" type="password" placeholder="••••••••••"></div>
-    <button class="form-sub-btn" style="background:var(--hospital);color:#fff" onclick="window._closeModal()">Access Dashboard →</button>`,
+const formGroupClass = 'mb-4';
+const formLabelClass =
+  'mb-[7px] block font-mono-ui text-[0.75rem] font-medium tracking-[0.04em] text-text-2';
+const inputClass =
+  'w-full rounded-soft border border-border-2 bg-bg-3 px-[15px] py-[11px] text-[0.88rem] text-text outline-none transition placeholder:text-text-3 focus:border-teal focus:ring-4 focus:ring-teal/10';
+const submitBaseClass =
+  'w-full rounded-soft px-[13px] py-[13px] font-heading text-[0.95rem] font-bold text-white transition';
 
-  demo: `
-    <div style="position:relative;padding-bottom:56.25%;height:0">
-      <iframe style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:8px"
-        src="about:blank" title="NexusHealth Demo Video"></iframe>
-    </div>`,
-};
+function SignupModalBody(): React.ReactElement {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [hospital, setHospital] = useState('');
+  const submitRef = useRef<HTMLButtonElement>(null);
 
-// ── Component ────────────────────────────────────────────────────────────────
-
-interface AppShellProps {
-  /** Page content rendered inside the shell. */
-  children?: React.ReactNode;
+  return (
+    <>
+      <h2 className="mb-2">Get Your Health Records</h2>
+      <p className="mb-6 text-sm text-text-2">
+        Free forever via hospital referral. Connect all your providers in minutes.
+      </p>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Full Name</label>
+        <input className={inputClass} placeholder="Sarah Chen" value={name} onChange={(e) => setName(e.target.value)} />
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Email Address</label>
+        <input
+          className={inputClass}
+          type="email"
+          placeholder="you@email.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Date of Birth</label>
+        <input className={inputClass} type="date" />
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Primary Hospital</label>
+        <select className={inputClass} value={hospital} onChange={(e) => setHospital(e.target.value)}>
+          <option value="">Select your hospital...</option>
+          {SIGNUP_HOSPITAL_OPTIONS.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </div>
+      <button
+        ref={submitRef}
+        type="button"
+        className={`${submitBaseClass} bg-teal hover:bg-teal-2`}
+        onClick={() =>
+          window._submitContact?.(
+            {
+              name,
+              email,
+              hospital,
+              source: 'signup',
+              message: 'Patient signup request',
+            },
+            submitRef.current
+          )
+        }
+      >
+        Create Free Account →
+      </button>
+      <p className="mt-2.5 text-center text-[0.68rem] text-text-3">
+        HIPAA-compliant · Your data is never sold · Cancel anytime
+      </p>
+    </>
+  );
 }
 
-export function AppShell({ children }: AppShellProps): React.ReactElement {
+function DemoRequestModalBody(): React.ReactElement {
+  const [hospitalName, setHospitalName] = useState('');
+  const [role, setRole] = useState<(typeof DEMO_ROLES)[number]>(DEMO_ROLES[0]);
+  const [ehr, setEhr] = useState<(typeof DEMO_EHRS)[number]>(DEMO_EHRS[0]);
+  const [email, setEmail] = useState('');
+  const submitRef = useRef<HTMLButtonElement>(null);
+
+  return (
+    <>
+      <h2 className="mb-2">Request Pilot / Demo</h2>
+      <p className="mb-4 text-sm text-text-2">
+        We&apos;ll build a custom denial recovery ROI model for your hospital before you sign anything.
+      </p>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Hospital Name</label>
+        <input
+          className={inputClass}
+          placeholder="Your Hospital / Health System"
+          value={hospitalName}
+          onChange={(e) => setHospitalName(e.target.value)}
+        />
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Your Role</label>
+        <select className={inputClass} value={role} onChange={(e) => setRole(e.target.value as (typeof DEMO_ROLES)[number])}>
+          {DEMO_ROLES.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>EHR System</label>
+        <select className={inputClass} value={ehr} onChange={(e) => setEhr(e.target.value as (typeof DEMO_EHRS)[number])}>
+          {DEMO_EHRS.map((item) => (
+            <option key={item} value={item}>
+              {item}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className={formGroupClass}>
+        <label className={formLabelClass}>Work Email</label>
+        <input
+          className={inputClass}
+          type="email"
+          placeholder="you@hospital.org"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+      </div>
+      <button
+        ref={submitRef}
+        type="button"
+        className={`${submitBaseClass} bg-teal hover:bg-teal-2`}
+        onClick={() =>
+          window._submitContact?.(
+            {
+              hospital: hospitalName,
+              role,
+              email,
+              message: `EHR: ${ehr}`,
+              source: 'demo-request',
+            },
+            submitRef.current
+          )
+        }
+      >
+        Get My Custom ROI Model →
+      </button>
+    </>
+  );
+}
+
+function DemoVideoModalBody(): React.ReactElement {
+  return (
+    <div className="relative h-0 pb-[56.25%]">
+      <iframe
+        className="absolute inset-0 h-full w-full rounded-lg border-0"
+        src="about:blank"
+        title="NexusHealth Demo Video"
+      />
+    </div>
+  );
+}
+
+export type AppShellModalId =
+  | 'signup'
+  | 'demo-request'
+  | 'demo'
+  | 'patient-login'
+  | 'hospital-login';
+
+export interface AppShellProps {
+  children?: React.ReactNode;
+  modals?: Partial<Record<AppShellModalId, React.ReactNode>>;
+}
+
+export function AppShell({ children, modals }: AppShellProps): React.ReactElement {
   const [activeModalId, setActiveModalId] = useState<string | null>(null);
 
   const closeModal = () => setActiveModalId(null);
@@ -124,24 +212,25 @@ export function AppShell({ children }: AppShellProps): React.ReactElement {
   const renderModalContent = (): React.ReactNode => {
     if (!activeModalId) return null;
 
+    const id = activeModalId as AppShellModalId;
+    const custom = modals?.[id];
+    if (custom !== undefined) return custom;
+
     if (activeModalId === 'patient-login') {
       return (
         <>
-          <h2 style={{ marginBottom: '8px', color: 'var(--patient2)' }}>Patient Portal</h2>
-          <p style={{ color: 'var(--text2)', fontSize: '.875rem', marginBottom: '24px' }}>
-            Access your unified health records.
-          </p>
-          <div className="form-grp">
-            <label className="form-lbl">Email</label>
-            <input className="inp" type="email" placeholder="you@email.com" />
+          <h2 className="mb-2 text-patient-2">Patient Portal</h2>
+          <p className="mb-6 text-sm text-text-2">Access your unified health records.</p>
+          <div className={formGroupClass}>
+            <label className={formLabelClass}>Email</label>
+            <input className={inputClass} type="email" placeholder="you@email.com" />
           </div>
-          <div className="form-grp">
-            <label className="form-lbl">Password</label>
-            <input className="inp" type="password" placeholder="••••••••••" />
+          <div className={formGroupClass}>
+            <label className={formLabelClass}>Password</label>
+            <input className={inputClass} type="password" placeholder="••••••••••" />
           </div>
           <button
-            className="form-sub-btn"
-            style={{ background: 'var(--patient)', color: '#fff' }}
+            className={`${submitBaseClass} bg-patient hover:bg-patient-2`}
             onClick={() => {
               closeModal();
               window._toast?.('success', 'Welcome back!', 'Loading your health records...');
@@ -156,131 +245,155 @@ export function AppShell({ children }: AppShellProps): React.ReactElement {
     if (activeModalId === 'hospital-login') {
       return (
         <>
-          <h2 style={{ marginBottom: '8px', color: 'var(--hospital2)' }}>Hospital Portal</h2>
-          <p style={{ color: 'var(--text2)', fontSize: '.875rem', marginBottom: '24px' }}>
-            Access your denial management dashboard.
-          </p>
-          <div className="form-grp">
-            <label className="form-lbl">Hospital</label>
-            <select className="inp">
-              <option>Fisher-Titus Medical Center</option>
-              <option>Luminis Health DCCMC</option>
-              <option>Pioneers Memorial Healthcare</option>
-              <option>OSS Health</option>
-              <option>Uintah Basin Healthcare</option>
+          <h2 className="mb-2 text-hospital-2">Hospital Portal</h2>
+          <p className="mb-6 text-sm text-text-2">Access your denial management dashboard.</p>
+          <div className={formGroupClass}>
+            <label className={formLabelClass}>Hospital</label>
+            <select className={inputClass} defaultValue={HOS_OPTIONS[0]}>
+              {HOS_OPTIONS.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
             </select>
           </div>
-          <div className="form-grp">
-            <label className="form-lbl">Work Email</label>
-            <input className="inp" type="email" placeholder="you@hospital.org" />
+          <div className={formGroupClass}>
+            <label className={formLabelClass}>Work Email</label>
+            <input className={inputClass} type="email" placeholder="you@hospital.org" />
           </div>
-          <div className="form-grp">
-            <label className="form-lbl">Password</label>
-            <input className="inp" type="password" placeholder="••••••••••" />
+          <div className={formGroupClass}>
+            <label className={formLabelClass}>Password</label>
+            <input className={inputClass} type="password" placeholder="••••••••••" />
           </div>
-          <button
-            className="form-sub-btn"
-            style={{ background: 'var(--hospital)', color: '#fff' }}
-            onClick={closeModal}
-          >
+          <button className={`${submitBaseClass} bg-hospital hover:bg-hospital-2`} onClick={closeModal}>
             Access Dashboard →
           </button>
         </>
       );
     }
 
-    return <div dangerouslySetInnerHTML={{ __html: MODALS[activeModalId] ?? `<p>Content for ${activeModalId}</p>` }} />;
+    switch (activeModalId) {
+      case 'signup':
+        return <SignupModalBody />;
+      case 'demo-request':
+        return <DemoRequestModalBody />;
+      case 'demo':
+        return <DemoVideoModalBody />;
+      default:
+        return <p>Content for {activeModalId}</p>;
+    }
   };
 
-    // ── Theme ──
-    window._toggleTheme = () => {
-      const h = document.documentElement;
-      h.setAttribute('data-theme', h.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  window._toggleTheme = () => {
+    const root = document.documentElement;
+    root.setAttribute('data-theme', root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  };
+
+  window._toast = (type: string, title: string, message: string) => {
+    const icons: Record<string, string> = { success: '✓', error: '✕', warn: '!', info: 'i' };
+    const container = document.getElementById('toast-ct');
+    if (!container) return;
+
+    const toast = document.createElement('button');
+    toast.type = 'button';
+    toast.className =
+      'pointer-events-auto flex min-w-[270px] translate-x-0 items-start gap-3 rounded-soft border border-border-2 bg-bg-2 px-4 py-3 text-left text-[0.85rem] shadow-[0_8px_40px_rgba(0,0,0,0.5)] backdrop-blur-xl transition duration-300 max-md:min-w-0';
+    toast.innerHTML = `
+      <span class="mt-0.5 shrink-0 text-[1.1rem]">${icons[type] || '+'}</span>
+      <span class="flex-1">
+        <span class="block text-[0.85rem] font-semibold text-text">${title}</span>
+        <span class="mt-0.5 block text-[0.72rem] text-text-2">${message}</span>
+      </span>
+    `;
+
+    const dismiss = () => {
+      toast.classList.add('translate-x-9', 'opacity-0');
+      window.setTimeout(() => toast.remove(), 300);
     };
 
-    // ── Toast ──
-    window._toast = (type: string, title: string, msg: string) => {
-      const icons: Record<string, string> = { success: '✅', error: '❌', warn: '⚠️', info: 'ℹ️' };
-      const tc = document.getElementById('toast-ct');
-      if (!tc) return;
-      const t = document.createElement('div');
-      t.className = 'toast';
-      t.innerHTML = `<div class="toast-i">${icons[type] || '📢'}</div><div class="toast-body"><div class="toast-title">${title}</div><div class="toast-msg">${msg}</div></div>`;
-      t.addEventListener('click', () => { t.classList.add('out'); setTimeout(() => t.remove(), 300); });
-      tc.appendChild(t);
-      setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 300); }, 3800);
-    };
+    toast.addEventListener('click', dismiss);
+    container.appendChild(toast);
+    window.setTimeout(dismiss, 3800);
+  };
 
-    // ── Section switcher ──
-    window._show = (sec: string, btn?: Element | null) => {
-      document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById('sec-' + sec);
-      if (target) target.classList.add('active');
-      document.querySelectorAll('.npill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.querySelectorAll('.mnav-pill').forEach(p => p.classList.remove('mnav-active'));
-    };
+  window._show = (section: string, button?: Element | null) => {
+    document.querySelectorAll('.sec').forEach((node) => node.classList.remove('active'));
+    const target = document.getElementById('sec-' + section);
+    if (target) target.classList.add('active');
 
-    // ── Modal ──
-    window._openModal = (id: string) => {
-      setActiveModalId(id);
-      document.body.style.overflow = 'hidden';
-    };
+    document.querySelectorAll('[data-nav-pill]').forEach((node) => {
+      node.classList.remove('bg-[var(--teal-dim)]', 'text-teal-2');
+    });
 
-    window._closeModal = () => {
-      setActiveModalId(null);
-      document.body.style.overflow = '';
-    };
+    if (button instanceof HTMLElement && button.dataset.navPill !== undefined) {
+      button.classList.add('bg-[var(--teal-dim)]', 'text-teal-2');
+    }
 
-    // ── Mobile nav ──
-    window._toggleMobileMenu = () => {
-      const mnav = document.getElementById('mobile-nav');
-      const bd   = document.getElementById('mnav-backdrop');
-      if (!mnav || !bd) return;
-      const isOpen = mnav.classList.contains('open');
-      mnav.classList.toggle('open', !isOpen);
-      bd.classList.toggle('open', !isOpen);
-      document.body.style.overflow = isOpen ? '' : 'hidden';
-    };
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-    window._closeMobileMenu = () => {
-      const mnav = document.getElementById('mobile-nav');
-      const bd   = document.getElementById('mnav-backdrop');
-      if (!mnav || !bd) return;
-      mnav.classList.remove('open');
-      bd.classList.remove('open');
-      document.body.style.overflow = '';
-    };
+  window._openModal = (id: string) => {
+    setActiveModalId(id);
+    document.body.style.overflow = 'hidden';
+  };
+
+  window._closeModal = () => {
+    setActiveModalId(null);
+    document.body.style.overflow = '';
+  };
+
+  window._toggleMobileMenu = () => {
+    const menu = document.getElementById('mobile-nav');
+    const backdrop = document.getElementById('mnav-backdrop');
+    if (!menu || !backdrop) return;
+
+    const isOpen = menu.classList.contains('translate-x-0');
+    menu.classList.toggle('translate-x-full', isOpen);
+    menu.classList.toggle('translate-x-0', !isOpen);
+    backdrop.classList.toggle('pointer-events-none', isOpen);
+    backdrop.classList.toggle('opacity-0', isOpen);
+    backdrop.classList.toggle('pointer-events-auto', !isOpen);
+    backdrop.classList.toggle('opacity-100', !isOpen);
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+  };
+
+  window._closeMobileMenu = () => {
+    const menu = document.getElementById('mobile-nav');
+    const backdrop = document.getElementById('mnav-backdrop');
+    if (!menu || !backdrop) return;
+
+    menu.classList.remove('translate-x-0');
+    menu.classList.add('translate-x-full');
+    backdrop.classList.remove('pointer-events-auto', 'opacity-100');
+    backdrop.classList.add('pointer-events-none', 'opacity-0');
+    document.body.style.overflow = '';
+  };
 
   return (
     <>
+      <div
+        id="toast-ct"
+        className="pointer-events-none fixed bottom-[88px] left-7 z-[9000] flex flex-col gap-[9px] max-md:left-3 max-md:right-3 max-md:bottom-20"
+      />
 
-      {/* ── Toast container ───────────────────────────────── */}
-      <div id="toast-ct" />
-
-      {/* ── Floating "Book a Demo" CTA ────────────────────── */}
-      <div id="float-cta" className="float-cta">
+      <div id="float-cta" className="fixed bottom-7 left-7 z-[500] max-[480px]:bottom-3.5 max-[480px]:left-3">
         <button
-          className="float-cta-btn"
+          className="relative flex h-12 items-center gap-2 rounded-full bg-teal pl-[18px] pr-[22px] font-heading text-[15px] font-bold text-white shadow-[0_4px_24px_rgba(10,185,147,0.4)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(10,185,147,0.55)]"
           onClick={() => window._openModal?.('demo-request')}
         >
-          <span className="float-cta-pulse" />
-          📅 Book a Demo
+          <span className="absolute -right-[3px] -top-[3px] h-3 w-3 rounded-full bg-green">
+            <span className="absolute inset-[-4px] animate-ping rounded-full border-2 border-green" />
+          </span>
+          Book a Demo
         </button>
       </div>
 
-      {/* ── Modal overlay ─────────────────────────────────── */}
       <Modal open={Boolean(activeModalId)} onClose={() => window._closeModal?.()}>
         {renderModalContent()}
       </Modal>
 
       <Navbar />
-
-      {/* ── Page content ──────────────────────────────────── */}
       {children}
-
-      {/* ── Footer (migrated from legacy landing page) ────── */}
       <LandingFooter />
     </>
   );

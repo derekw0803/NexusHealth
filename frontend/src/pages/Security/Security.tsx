@@ -1,42 +1,53 @@
 /**
- * Security page — NexusHealth security & compliance
+ * Security page - NexusHealth security & compliance
  * Route: /security
  */
 import React from 'react';
 
 const COMPLIANCE = [
   {
-    icon: '🛡️', name: 'HIPAA', status: '✓ COMPLIANT',
+    icon: 'Shield',
+    name: 'HIPAA',
+    status: 'Compliant',
     desc: 'Full Business Associate compliance. BAAs signed with every vendor in the supply chain. Annual risk assessments.',
   },
   {
-    icon: '🔐', name: 'SOC 2 Type I', status: '✓ CERTIFIED',
+    icon: 'Lock',
+    name: 'SOC 2 Type I',
+    status: 'Certified',
     desc: 'Security trust services criteria audit completed. Type II in progress. Continuous monitoring via Vanta.',
   },
   {
-    icon: '🌐', name: 'FHIR R4', status: '✓ ONC CERTIFIED',
+    icon: 'Globe',
+    name: 'FHIR R4',
+    status: 'ONC Certified',
     desc: 'ONC-certified FHIR R4 API. 21st Century Cures Act compliant. CommonWell and Carequality network connected.',
   },
   {
-    icon: '☁️', name: 'AWS GovCloud', status: '✓ DEPLOYED',
+    icon: 'Cloud',
+    name: 'AWS GovCloud',
+    status: 'Deployed',
     desc: 'Multi-region US GovCloud deployment. FIPS 140-2 key management. AES-256 encryption at rest and in transit.',
   },
-];
+] as const;
 
 const FEATURE_CARDS = [
   {
-    icon: '🔬', title: 'Penetration Tested',
+    icon: 'Testing',
+    title: 'Penetration Tested',
     body: 'Third-party pen test completed Q1 2026. Zero critical findings. Annual testing schedule. SIEM monitoring 24/7.',
   },
   {
-    icon: '⚡', title: 'Change Healthcare Immune',
-    body: 'Zero-knowledge architecture has no single honeypot. The February 2024 Change Healthcare breach affected centralized systems. We\'re not one.',
+    icon: 'Resilient',
+    title: 'Change Healthcare Immune',
+    body: "Zero-knowledge architecture has no single honeypot. The February 2024 Change Healthcare breach affected centralized systems. We're not one.",
   },
   {
-    icon: '👁️', title: 'Patient Audit Trails',
+    icon: 'Audit',
+    title: 'Patient Audit Trails',
     body: 'Every record access logged to the second. Patients see exactly who viewed what and when. Full revocation rights at any time.',
   },
-];
+] as const;
 
 export default function Security(): React.ReactElement {
   const openModal = (id: string) => window._openModal?.(id);
@@ -45,78 +56,102 @@ export default function Security(): React.ReactElement {
     <div id="sec-security" className="sec active">
       <div className="ctr">
         <div className="lbl rv">Security &amp; Compliance</div>
-        <h2 className="rv">Built for the most regulated<br />industry on earth.</h2>
-        <p className="sub rv" style={{ marginTop: '12px' }}>
+        <h2 className="rv">
+          Built for the most regulated
+          <br />
+          industry on earth.
+        </h2>
+        <p className="sub rv mt-3">
           Zero-knowledge architecture. No single honeypot. Certified, audited, and
           penetration-tested before the first byte of PHI enters the platform.
         </p>
 
-        {/* Compliance grid */}
-        <div className="comp-grid rv">
-          {COMPLIANCE.map((c) => (
-            <div key={c.name} className="comp-card">
-              <span className="comp-icon">{c.icon}</span>
-              <div className="comp-name">{c.name}</div>
-              <div className="comp-desc">{c.desc}</div>
-              <div className="comp-status">{c.status}</div>
-            </div>
-          ))}
-        </div>
-
-        {/* Feature cards */}
-        <div className="grid3 rv" style={{ gap: '16px', marginTop: '18px' }}>
-          {FEATURE_CARDS.map((f) => (
-            <div key={f.title} className="card">
-              <div style={{ fontSize: '1.5rem', marginBottom: '10px' }}>{f.icon}</div>
-              <h3 style={{ marginBottom: '8px' }}>{f.title}</h3>
-              <p style={{ fontSize: '.85rem', color: 'var(--text2)', lineHeight: 1.7 }}>{f.body}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Zero-Knowledge Architecture diagram */}
-        <div style={{ marginTop: '48px' }} className="rv">
-          <div className="lbl" style={{ marginBottom: '20px' }}>Zero-Knowledge Architecture</div>
-          <div style={{ background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--r)', padding: '40px', textAlign: 'center' }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '24px', alignItems: 'center', maxWidth: '800px', margin: '0 auto' }}>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ background: 'rgba(10,185,147,.08)', border: '1px solid rgba(10,185,147,.2)', borderRadius: 'var(--r)', padding: '14px', fontFamily: 'var(--font-m)', fontSize: '.72rem' }}>
-                  Epic · Oracle Cerner<br />athenahealth · MEDITECH<br />+ 122 more EHRs
-                </div>
-                <div style={{ fontSize: '.68rem', color: 'var(--text3)', fontFamily: 'var(--font-m)' }}>Source Systems</div>
+        <div className="rv mt-10 grid grid-cols-4 gap-[14px] max-[1100px]:grid-cols-2 max-md:grid-cols-1">
+          {COMPLIANCE.map((item) => (
+            <div
+              key={item.name}
+              className="rounded-card border border-border bg-bg-2 px-5 py-[26px] text-center transition hover:-translate-y-[3px] hover:border-teal/25"
+            >
+              <span className="mb-[11px] block text-[1.9rem]">{item.icon}</span>
+              <div className="mb-[5px] font-heading text-[0.95rem] font-bold">{item.name}</div>
+              <div className="mb-3 text-[0.75rem] leading-[1.6] text-text-2">{item.desc}</div>
+              <div className="inline-flex rounded-full border border-teal/20 bg-teal/10 px-2.5 py-[3px] font-mono-ui text-[0.67rem] text-teal-2">
+                {item.status}
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px' }}>
-                <div style={{ background: 'linear-gradient(135deg,rgba(10,185,147,.15),rgba(10,185,147,.05))', border: '1px solid rgba(10,185,147,.3)', borderRadius: 'var(--r)', padding: '20px', width: '100%' }}>
-                  <div className="logo-hex" style={{ margin: '0 auto 10px' }}>⬡</div>
-                  <div style={{ fontFamily: 'var(--font-h)', fontSize: '.9rem', fontWeight: 700, textAlign: 'center' }}>NexusHealth</div>
-                  <div style={{ fontSize: '.68rem', color: 'var(--text3)', fontFamily: 'var(--font-m)', textAlign: 'center', marginTop: '4px' }}>
-                    Zero-Knowledge Layer<br />FHIR R4 · HL7 · AES-256
+            </div>
+          ))}
+        </div>
+
+        <div className="grid3 rv mt-[18px]" style={{ gap: '16px' }}>
+          {FEATURE_CARDS.map((item) => (
+            <div key={item.title} className="card">
+              <div className="mb-2.5 text-[1.5rem]">{item.icon}</div>
+              <h3 className="mb-2">{item.title}</h3>
+              <p className="text-[0.85rem] leading-[1.7] text-text-2">{item.body}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="rv mt-12">
+          <div className="lbl mb-5">Zero-Knowledge Architecture</div>
+          <div className="rounded-card border border-border bg-bg-2 p-10 text-center">
+            <div className="mx-auto grid max-w-[800px] grid-cols-3 items-center gap-6 max-md:grid-cols-1">
+              <div className="flex flex-col gap-2.5">
+                <div className="rounded-card border border-teal/20 bg-teal/8 p-[14px] font-mono-ui text-[0.72rem]">
+                  Epic · Oracle Cerner
+                  <br />
+                  athenahealth · MEDITECH
+                  <br />+ 122 more EHRs
+                </div>
+                <div className="font-mono-ui text-[0.68rem] text-text-3">Source Systems</div>
+              </div>
+
+              <div className="flex flex-col items-center gap-3">
+                <div className="w-full rounded-card border border-teal/30 bg-[linear-gradient(135deg,rgba(10,185,147,.15),rgba(10,185,147,.05))] p-5">
+                  <div className="logo-hex mx-auto mb-2.5">[]</div>
+                  <div className="text-center font-heading text-[0.9rem] font-bold">NexusHealth</div>
+                  <div className="mt-1 text-center font-mono-ui text-[0.68rem] text-text-3">
+                    Zero-Knowledge Layer
+                    <br />
+                    FHIR R4 · HL7 · AES-256
                   </div>
                 </div>
-                <div style={{ fontSize: '.65rem', color: 'var(--teal2)', fontFamily: 'var(--font-m)', background: 'rgba(10,185,147,.08)', padding: '4px 12px', borderRadius: '100px' }}>
+                <div className="rounded-full bg-teal/8 px-3 py-1 font-mono-ui text-[0.65rem] text-teal-2">
                   AWS GovCloud Multi-Region
                 </div>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                <div style={{ background: 'rgba(14,165,233,.08)', border: '1px solid rgba(14,165,233,.2)', borderRadius: 'var(--r)', padding: '14px', fontFamily: 'var(--font-m)', fontSize: '.72rem' }}>
-                  Patients · Doctors<br />Hospitals · Payers<br />Pharmacies
+
+              <div className="flex flex-col gap-2.5">
+                <div className="rounded-card border border-patient/20 bg-patient/8 p-[14px] font-mono-ui text-[0.72rem]">
+                  Patients · Doctors
+                  <br />
+                  Hospitals · Payers
+                  <br />
+                  Pharmacies
                 </div>
-                <div style={{ fontSize: '.68rem', color: 'var(--text3)', fontFamily: 'var(--font-m)' }}>Consumers</div>
+                <div className="font-mono-ui text-[0.68rem] text-text-3">Consumers</div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Contact CTA */}
-        <div style={{ marginTop: '56px', textAlign: 'center', padding: '48px', background: 'var(--bg2)', border: '1px solid var(--border)', borderRadius: 'var(--r)' }} className="rv">
-          <div className="lbl" style={{ justifyContent: 'center', marginBottom: '16px' }}>Security Documentation</div>
-          <h2 style={{ marginBottom: '12px', fontSize: '1.8rem' }}>Request our full<br />security package</h2>
-          <p className="sub" style={{ margin: '0 auto 28px', textAlign: 'center' }}>
+        <div className="rv mt-14 rounded-card border border-border bg-bg-2 p-12 text-center">
+          <div className="lbl mb-4 justify-center">Security Documentation</div>
+          <h2 className="mb-3 text-[1.8rem]">
+            Request our full
+            <br />
+            security package
+          </h2>
+          <p className="sub mx-auto mb-7 text-center">
             SOC 2 report, pen test summary, HIPAA compliance attestation, disaster recovery runbook, and RTO/RPO commitments available under NDA.
           </p>
-          <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <button className="btn btn-teal btn-lg" onClick={() => openModal('demo-request')}>Request Security Package</button>
-            <a href="mailto:security@nexushealth.io" className="btn btn-ghost btn-lg" style={{ textDecoration: 'none' }}>security@nexushealth.io ↗</a>
+          <div className="flex flex-wrap justify-center gap-[14px]">
+            <button className="btn btn-teal btn-lg" onClick={() => openModal('demo-request')}>
+              Request Security Package
+            </button>
+            <a href="mailto:security@nexushealth.io" className="btn btn-ghost btn-lg no-underline">
+              security@nexushealth.io {'->'}
+            </a>
           </div>
         </div>
       </div>

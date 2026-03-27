@@ -47,10 +47,38 @@ const MEDS = [
 ];
 
 const PA_ITEMS = [
-  { drug: 'Metoprolol succinate 25mg', payer: 'Humana', status: 'DENIED', dot: '#EF4444', sub: 'CO-50 · AI appeal assembled · 79% win probability', ai: true },
-  { drug: 'Cardiac MRI w/ contrast', payer: 'BlueCross BlueShield', status: 'APPROVED', dot: '#10B981', sub: 'PA-24819274 · Valid 90 days · UCSF Medical Center', ai: false },
-  { drug: 'Home blood pressure monitoring kit', payer: 'Medicare Part B', status: 'IN REVIEW', dot: '#F59E0B', sub: 'Submitted Feb 22 · Expected decision Mar 24', ai: false },
+  {
+    drug: 'Metoprolol succinate 25mg',
+    payer: 'Humana',
+    status: 'DENIED',
+    dot: '#EF4444',
+    sub: 'CO-50 · AI appeal assembled · 79% win probability',
+    ai: true,
+  },
+  {
+    drug: 'Cardiac MRI w/ contrast',
+    payer: 'BlueCross BlueShield',
+    status: 'APPROVED',
+    dot: '#10B981',
+    sub: 'PA-24819274 · Valid 90 days · UCSF Medical Center',
+    ai: false,
+  },
+  {
+    drug: 'Home blood pressure monitoring kit',
+    payer: 'Medicare Part B',
+    status: 'IN REVIEW',
+    dot: '#F59E0B',
+    sub: 'Submitted Feb 22 · Expected decision Mar 24',
+    ai: false,
+  },
 ];
+
+const timelineCardClass =
+  'flex cursor-pointer items-center gap-3.5 rounded-soft border border-border bg-bg-3 px-4 py-[13px] transition hover:bg-bg-4';
+const timelineTitleClass = 'text-[0.85rem] font-medium';
+const timelineMetaClass = 'mt-0.5 font-mono-ui text-[0.72rem] text-text-3';
+const tabClass =
+  'rounded-soft px-[18px] py-[7px] text-[0.82rem] font-medium text-text-2 transition hover:bg-bg-4 hover:text-text max-[480px]:min-h-10 max-[480px]:px-[11px] max-[480px]:py-1.5 max-[480px]:text-[0.75rem]';
 
 export default function Patients(): React.ReactElement {
   const [tab, setTab] = useState<PortalTab>('overview');
@@ -61,56 +89,75 @@ export default function Patients(): React.ReactElement {
     <div id="sec-patient" className="sec active">
       <div className="ctr">
         <div className="lbl rv">For Patients</div>
-        <h2 className="rv">Your health, complete.<br /><span className="teal-t">Every record. Every result. Yours.</span></h2>
-        <p className="sub rv" style={{ marginTop: '12px' }}>
+        <h2 className="rv">
+          Your health, complete.
+          <br />
+          <span className="teal-t">Every record. Every result. Yours.</span>
+        </h2>
+        <p className="sub rv mt-3">
           See everything your doctors see. Get real-time lab results. Track prior authorizations.
           Share records with one tap. Free, through your hospital.
         </p>
 
-        {/* Portal shell */}
-        <div className="portal-shell rv">
-          <div className="portal-topbar">
-            <div className="portal-tabs">
-              {TABS.map((t) => (
+        <div className="rv mt-10 overflow-hidden rounded-card border border-border bg-bg-2">
+          <div className="flex items-start justify-between gap-2 border-b border-border bg-bg-3 px-7 py-[18px] max-md:flex-col max-md:gap-2.5 max-md:px-4 max-md:py-[14px]">
+            <div className="flex gap-[3px] overflow-x-auto whitespace-nowrap pb-0.5 [scrollbar-width:none] max-md:w-full [&::-webkit-scrollbar]:hidden">
+              {TABS.map((item) => (
                 <button
-                  key={t.id}
-                  className={`ptab${tab === t.id ? ' a' : ''}`}
-                  onClick={() => setTab(t.id)}
+                  key={item.id}
+                  className={`${tabClass} ${tab === item.id ? 'bg-bg-4 text-text' : ''}`}
+                  onClick={() => setTab(item.id)}
                 >
-                  {t.label}
+                  {item.label}
                 </button>
               ))}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-              <span style={{ fontFamily: 'var(--font-m)', fontSize: '.72rem', color: 'var(--text3)' }}>Sarah M. · MRN 449-2819</span>
+            <div className="flex items-center gap-2.5">
+              <span className="font-mono-ui text-[0.72rem] text-text-3">Sarah M. · MRN 449-2819</span>
               <span className="badge b-teal">● Live</span>
             </div>
           </div>
 
-          <div className="portal-body">
-
-            {/* OVERVIEW */}
+          <div className="p-7 max-[640px]:p-4">
             {tab === 'overview' && (
               <>
-                <div className="health-kpis">
-                  {HEALTH_KPIS.map((k) => (
-                    <div key={k.lbl} className={`hkpi${k.cls ? ' ' + k.cls : ''}`}>
-                      <div className="hkpi-lbl">{k.lbl}</div>
-                      <div className="hkpi-val">{k.val}</div>
-                      <div className="hkpi-sub">{k.sub}</div>
+                <div className="mb-6 grid grid-cols-4 gap-3 max-md:grid-cols-2 max-[480px]:grid-cols-1">
+                  {HEALTH_KPIS.map((item) => (
+                    <div
+                      key={item.lbl}
+                      className={`rounded-soft border bg-bg-3 p-4 ${
+                        item.cls === 'warn'
+                          ? 'border-red/30'
+                          : item.cls === 'ok'
+                            ? 'border-teal/30'
+                            : 'border-border'
+                      }`}
+                    >
+                      <div className="mb-[7px] font-mono-ui text-[0.67rem] uppercase tracking-[0.09em] text-text-3">
+                        {item.lbl}
+                      </div>
+                      <div
+                        className={`font-heading text-2xl font-extrabold ${
+                          item.cls === 'warn' ? 'text-[#FCA5A5]' : item.cls === 'ok' ? 'text-teal-3' : ''
+                        }`}
+                      >
+                        {item.val}
+                      </div>
+                      <div className="mt-0.5 text-[0.7rem] text-text-3">{item.sub}</div>
                     </div>
                   ))}
                 </div>
-                <div style={{ fontFamily: 'var(--font-m)', fontSize: '.68rem', color: 'var(--text3)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: '12px' }}>
+
+                <div className="mb-3 font-mono-ui text-[0.68rem] uppercase tracking-[0.08em] text-text-3">
                   Recent Timeline
                 </div>
-                <div className="timeline">
+                <div className="flex flex-col gap-[9px]">
                   {TIMELINE.map((item) => (
-                    <div key={item.title} className="tl-item" onClick={() => toast('info', item.title, item.meta)}>
-                      <div className="tl-dot" style={{ background: item.dot }} />
-                      <div className="tl-info">
-                        <div className="tl-title">{item.title}</div>
-                        <div className="tl-meta">{item.meta}</div>
+                    <div key={item.title} className={timelineCardClass} onClick={() => toast('info', item.title, item.meta)}>
+                      <div className="h-[9px] w-[9px] shrink-0 rounded-full" style={{ background: item.dot }} />
+                      <div className="flex-1">
+                        <div className={timelineTitleClass}>{item.title}</div>
+                        <div className={timelineMetaClass}>{item.meta}</div>
                       </div>
                     </div>
                   ))}
@@ -118,27 +165,36 @@ export default function Patients(): React.ReactElement {
               </>
             )}
 
-            {/* RECORDS */}
             {tab === 'records' && (
               <div>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <div style={{ fontFamily: 'var(--font-m)', fontSize: '.68rem', color: 'var(--text3)', letterSpacing: '.08em', textTransform: 'uppercase' }}>
+                <div className="mb-4 flex items-center justify-between gap-4">
+                  <div className="font-mono-ui text-[0.68rem] uppercase tracking-[0.08em] text-text-3">
                     Connected Sources (4)
                   </div>
-                  <button className="btn btn-teal btn-sm" onClick={() => openModal('connect-ehr')}>+ Connect EHR</button>
+                  <button className="btn btn-teal btn-sm" onClick={() => openModal('connect-ehr')}>
+                    + Connect EHR
+                  </button>
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div className="flex flex-col gap-2.5">
                   {[
                     { sys: 'UCSF Medical Center', ehr: 'Epic MyChart', records: '847 records', last: 'Synced 2 min ago', dot: '#10B981' },
                     { sys: 'Stanford Health Care', ehr: 'Epic MyChart', records: '312 records', last: 'Synced 8 min ago', dot: '#10B981' },
                     { sys: 'Quest Diagnostics', ehr: 'Quest Patient Portal', records: '42 lab reports', last: 'Synced 4 hr ago', dot: '#10B981' },
                     { sys: 'CVS Pharmacy', ehr: 'CVS Caremark', records: '18 Rx fills', last: 'Synced 1 hr ago', dot: '#F59E0B' },
-                  ].map((s) => (
-                    <div key={s.sys} className="tl-item" onClick={() => toast('info', s.sys, s.records + ' · ' + s.last)}>
-                      <div className="tl-dot" style={{ background: s.dot }} />
-                      <div className="tl-info">
-                        <div className="tl-title">{s.sys} <span style={{ color: 'var(--text3)', fontWeight: 400, fontSize: '.75rem' }}>via {s.ehr}</span></div>
-                        <div className="tl-meta">{s.records} · {s.last}</div>
+                  ].map((item) => (
+                    <div
+                      key={item.sys}
+                      className={timelineCardClass}
+                      onClick={() => toast('info', item.sys, item.records + ' · ' + item.last)}
+                    >
+                      <div className="h-[9px] w-[9px] shrink-0 rounded-full" style={{ background: item.dot }} />
+                      <div className="flex-1">
+                        <div className={timelineTitleClass}>
+                          {item.sys} <span className="text-[0.75rem] font-normal text-text-3">via {item.ehr}</span>
+                        </div>
+                        <div className={timelineMetaClass}>
+                          {item.records} · {item.last}
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -146,24 +202,27 @@ export default function Patients(): React.ReactElement {
               </div>
             )}
 
-            {/* LABS */}
             {tab === 'labs' && (
               <div>
-                <div style={{ fontFamily: 'var(--font-m)', fontSize: '.68rem', color: 'var(--text3)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: '16px' }}>
+                <div className="mb-4 font-mono-ui text-[0.68rem] uppercase tracking-[0.08em] text-text-3">
                   Latest Results
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                  {LABS.map((l) => (
-                    <div key={l.name} className="tl-item" onClick={() => toast('info', l.name, `${l.val} · Ref: ${l.ref} · ${l.date}`)}>
-                      <div className="tl-dot" style={{ background: l.status === 'ok' ? '#10B981' : '#EF4444' }} />
-                      <div className="tl-info" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div className="flex flex-col gap-2">
+                  {LABS.map((item) => (
+                    <div
+                      key={item.name}
+                      className={timelineCardClass}
+                      onClick={() => toast('info', item.name, `${item.val} · Ref: ${item.ref} · ${item.date}`)}
+                    >
+                      <div className="h-[9px] w-[9px] shrink-0 rounded-full" style={{ background: item.status === 'ok' ? '#10B981' : '#EF4444' }} />
+                      <div className="flex flex-1 items-center justify-between gap-4">
                         <div>
-                          <div className="tl-title">{l.name}</div>
-                          <div className="tl-meta">Ref: {l.ref} · {l.date}</div>
+                          <div className={timelineTitleClass}>{item.name}</div>
+                          <div className={timelineMetaClass}>Ref: {item.ref} · {item.date}</div>
                         </div>
-                        <div style={{ textAlign: 'right' }}>
-                          <div style={{ fontFamily: 'var(--font-h)', fontWeight: 700, fontSize: '1rem' }}>{l.val}</div>
-                          <span className={`badge ${l.status === 'ok' ? 'b-green' : 'b-red'}`}>{l.lbl}</span>
+                        <div className="text-right">
+                          <div className="font-heading text-base font-bold">{item.val}</div>
+                          <span className={`badge ${item.status === 'ok' ? 'b-green' : 'b-red'}`}>{item.lbl}</span>
                         </div>
                       </div>
                     </div>
@@ -172,46 +231,64 @@ export default function Patients(): React.ReactElement {
               </div>
             )}
 
-            {/* MEDICATIONS */}
             {tab === 'medications' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-                {MEDS.map((m) => (
-                  <div key={m.name} className="tl-item" style={{ justifyContent: 'space-between', alignItems: 'center' }}
-                    onClick={() => m.status === 'AUTH REQUIRED' ? setTab('priorauth') : toast('info', m.name, m.filled)}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                      <div className="tl-dot" style={{ background: m.dot }} />
+              <div className="flex flex-col gap-2.5">
+                {MEDS.map((item) => (
+                  <div
+                    key={item.name}
+                    className="flex cursor-pointer items-center justify-between gap-4 rounded-soft border border-border bg-bg-3 px-4 py-[13px] transition hover:bg-bg-4"
+                    onClick={() => (item.status === 'AUTH REQUIRED' ? setTab('priorauth') : toast('info', item.name, item.filled))}
+                  >
+                    <div className="flex items-center gap-3.5">
+                      <div className="h-[9px] w-[9px] shrink-0 rounded-full" style={{ background: item.dot }} />
                       <div>
-                        <div className="tl-title">{m.name}</div>
-                        <div className="tl-meta">{m.schedule} · {m.filled}</div>
+                        <div className={timelineTitleClass}>{item.name}</div>
+                        <div className={timelineMetaClass}>
+                          {item.schedule} · {item.filled}
+                        </div>
                       </div>
                     </div>
-                    <span className={`badge ${m.status === 'ACTIVE' ? 'b-green' : m.status === 'AUTH REQUIRED' ? 'b-amber' : 'b-teal'}`}>
-                      {m.status}
+                    <span className={`badge ${item.status === 'ACTIVE' ? 'b-green' : item.status === 'AUTH REQUIRED' ? 'b-amber' : 'b-teal'}`}>
+                      {item.status}
                     </span>
                   </div>
                 ))}
               </div>
             )}
 
-            {/* PRIOR AUTH */}
             {tab === 'priorauth' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                {PA_ITEMS.map((pa) => (
-                  <div key={pa.drug} style={{ background: 'var(--bg3)', border: `1px solid ${pa.dot}33`, borderRadius: 'var(--r2)', padding: '16px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+              <div className="flex flex-col gap-3">
+                {PA_ITEMS.map((item) => (
+                  <div
+                    key={item.drug}
+                    className="rounded-soft border bg-bg-3 p-4"
+                    style={{ borderColor: `${item.dot}33` }}
+                  >
+                    <div className="mb-2 flex items-start justify-between gap-4">
                       <div>
-                        <div style={{ fontWeight: 600, fontSize: '.88rem', marginBottom: '2px' }}>{pa.drug}</div>
-                        <div style={{ fontSize: '.72rem', color: 'var(--text3)', fontFamily: 'var(--font-m)' }}>{pa.payer}</div>
+                        <div className="mb-0.5 text-[0.88rem] font-semibold">{item.drug}</div>
+                        <div className="font-mono-ui text-[0.72rem] text-text-3">{item.payer}</div>
                       </div>
-                      <span className="badge" style={{ background: pa.dot + '22', color: pa.dot, border: `1px solid ${pa.dot}44` }}>
-                        {pa.status}
+                      <span
+                        className="badge"
+                        style={{ background: `${item.dot}22`, color: item.dot, border: `1px solid ${item.dot}44` }}
+                      >
+                        {item.status}
                       </span>
                     </div>
-                    <div style={{ fontSize: '.78rem', color: 'var(--text2)' }}>{pa.sub}</div>
-                    {pa.ai && (
-                      <button className="btn btn-teal btn-sm" style={{ marginTop: '12px' }}
-                        onClick={() => toast('success', 'AI Appeal Ready', 'NexusHealth has assembled a complete cross-system appeal package. 79% predicted win rate.')}>
-                        🤖 View AI Appeal →
+                    <div className="text-[0.78rem] text-text-2">{item.sub}</div>
+                    {item.ai && (
+                      <button
+                        className="btn btn-teal btn-sm mt-3"
+                        onClick={() =>
+                          toast(
+                            'success',
+                            'AI Appeal Ready',
+                            'NexusHealth has assembled a complete cross-system appeal package. 79% predicted win rate.'
+                          )
+                        }
+                      >
+                        View AI Appeal →
                       </button>
                     )}
                   </div>
@@ -219,50 +296,53 @@ export default function Patients(): React.ReactElement {
               </div>
             )}
 
-            {/* SHARE ACCESS */}
             {tab === 'share' && (
               <div>
-                <div style={{ fontFamily: 'var(--font-m)', fontSize: '.68rem', color: 'var(--text3)', letterSpacing: '.08em', textTransform: 'uppercase', marginBottom: '16px' }}>
+                <div className="mb-4 font-mono-ui text-[0.68rem] uppercase tracking-[0.08em] text-text-3">
                   Authorized Access
                 </div>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '24px' }}>
+                <div className="mb-6 flex flex-col gap-2.5">
                   {[
                     { name: 'Dr. Michael Reynolds', role: 'Cardiologist · UCSF', access: 'Full records', revokable: true },
                     { name: 'Dr. Sarah Chen', role: 'Primary Care · Stanford', access: 'Full records', revokable: true },
                     { name: 'Humana Insurance', role: 'Payer · appeal review', access: 'Claims only', revokable: true },
-                  ].map((a) => (
-                    <div key={a.name} className="tl-item" style={{ justifyContent: 'space-between' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <div style={{ width: '36px', height: '36px', background: 'var(--teal-dim)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--teal3)', fontWeight: 700, fontSize: '.85rem' }}>
-                          {a.name[0]}
+                  ].map((item) => (
+                    <div key={item.name} className="flex items-center justify-between gap-4 rounded-soft border border-border bg-bg-3 px-4 py-[13px]">
+                      <div className="flex items-center gap-3">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--teal-dim)] text-[0.85rem] font-bold text-teal-3">
+                          {item.name[0]}
                         </div>
                         <div>
-                          <div className="tl-title">{a.name}</div>
-                          <div className="tl-meta">{a.role} · {a.access}</div>
+                          <div className={timelineTitleClass}>{item.name}</div>
+                          <div className={timelineMetaClass}>
+                            {item.role} · {item.access}
+                          </div>
                         </div>
                       </div>
-                      {a.revokable && (
-                        <button className="btn btn-ghost btn-sm"
-                          onClick={() => toast('info', 'Access Revoked', `${a.name} can no longer access your records.`)}>
+                      {item.revokable && (
+                        <button
+                          className="btn btn-ghost btn-sm"
+                          onClick={() => toast('info', 'Access Revoked', `${item.name} can no longer access your records.`)}
+                        >
                           Revoke
                         </button>
                       )}
                     </div>
                   ))}
                 </div>
-                <button className="btn btn-teal" onClick={() => openModal('share-records')}>+ Share with New Provider</button>
+                <button className="btn btn-teal" onClick={() => openModal('share-records')}>
+                  + Share with New Provider
+                </button>
               </div>
             )}
-
           </div>
         </div>
 
-        {/* CTA for patients */}
-        <div style={{ marginTop: '56px', textAlign: 'center' }}>
+        <div className="mt-14 text-center">
           <button className="btn btn-patient btn-lg" onClick={() => openModal('signup')}>
             Get Your Records Free →
           </button>
-          <p style={{ fontSize: '.75rem', color: 'var(--text3)', marginTop: '12px' }}>
+          <p className="mt-3 text-[0.75rem] text-text-3">
             Free via your hospital · No credit card · Available on iOS and Android
           </p>
         </div>

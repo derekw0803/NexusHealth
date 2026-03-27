@@ -1,22 +1,12 @@
-/**
- * ChatWidget — NexusAI floating chat panel.
- *
- * Direct TypeScript migration of the NexusAIChat component from page.js
- * (lines 4130–4389). Calls the Express backend via useChat hook instead
- * of the old internal fetch('/api/chat').
- */
-
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useChat } from '../../hooks/useChat';
 import type { UserContext } from '../../types';
 
-/** Tool result rendered inside a message bubble. */
 interface ToolResult {
   tool: string;
   result: Record<string, unknown>;
 }
 
-/** Extended message with optional tool results. */
 interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -29,7 +19,7 @@ const CHAT_WELCOME: ChatMessage[] = [
     id: '0',
     role: 'assistant',
     content:
-      "Hi! I'm NexusAI — your 24/7 AI assistant. I can answer any question about NexusHealth, insurance claims, healthcare, or really anything else.\n\nI learn from our conversation to give you better, personalized answers. How can I help?",
+      "Hi! I'm NexusAI, your 24/7 AI assistant. I can answer questions about NexusHealth, insurance claims, healthcare, or anything else.\n\nI learn from our conversation to give you better, personalized answers. How can I help?",
   },
 ];
 
@@ -40,129 +30,149 @@ const INITIAL_PROMPTS = [
   'Calculate my denial recovery ROI',
 ];
 
-/**
- * Floating AI chat widget.
- *
- * Renders a floating action button that expands into a full chat panel.
- * Maintains conversation history and suggested prompts per session.
- */
+const toolCardClass = 'mt-1 rounded-[10px] border border-[#1e2d3d] bg-[#0a0f1a] px-3 py-2.5 text-xs';
+const toolHeaderClass = 'mb-2 text-[11px] font-bold tracking-[0.03em] text-teal-2';
+const toolRowClass = 'flex items-center justify-between border-b border-[#1e2d3d] py-1 text-[11px] text-slate-400';
+
 export function ChatWidget(): React.ReactElement {
-  const [open,        setOpen]        = useState(false);
-  const [messages,    setMessages]    = useState<ChatMessage[]>(CHAT_WELCOME);
-  const [inputText,   setInputText]   = useState('');
-  const [prompts,     setPrompts]     = useState<string[]>(INITIAL_PROMPTS);
-  const [unread,      setUnread]      = useState(0);
-  const [memory,      setMemory]      = useState<Record<string, string>>({});
+  const [open, setOpen] = useState(false);
+  const [messages, setMessages] = useState<ChatMessage[]>(CHAT_WELCOME);
+  const [inputText, setInputText] = useState('');
+  const [prompts, setPrompts] = useState<string[]>(INITIAL_PROMPTS);
+  const [unread, setUnread] = useState(0);
+  const [memory, setMemory] = useState<Record<string, string>>({});
   const [userContext, setUserContext] = useState<UserContext>({});
 
   const scrollRef = useRef<HTMLDivElement>(null);
-  const inputRef  = useRef<HTMLTextAreaElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
 
-  const { loading, sendMessage: sendToApi } = useChat();
+  const { loading } = useChat();
 
-  // Load memory from localStorage on mount
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('nexusai_memory');
-      if (saved) setMemory(JSON.parse(saved) as Record<string, string>);
-      const ctx = localStorage.getItem('nexusai_context');
-      if (ctx) setUserContext(JSON.parse(ctx) as UserContext);
-    } catch { /* ignore */ }
+      const savedMemory = localStorage.getItem('nexusai_memory');
+      if (savedMemory) setMemory(JSON.parse(savedMemory) as Record<string, string>);
+
+      const savedContext = localStorage.getItem('nexusai_context');
+      if (savedContext) setUserContext(JSON.parse(savedContext) as UserContext);
+    } catch {
+      // Ignore invalid persisted state.
+    }
   }, []);
 
-  // Persist memory
   useEffect(() => {
     try {
-      if (Object.keys(memory).length > 0) localStorage.setItem('nexusai_memory', JSON.stringify(memory));
-      if (Object.keys(userContext).length > 0) localStorage.setItem('nexusai_context', JSON.stringify(userContext));
-    } catch { /* ignore */ }
+      if (Object.keys(memory).length > 0) {
+        localStorage.setItem('nexusai_memory', JSON.stringify(memory));
+      }
+      if (Object.keys(userContext).length > 0) {
+        localStorage.setItem('nexusai_context', JSON.stringify(userContext));
+      }
+    } catch {
+      // Ignore persistence failures.
+    }
   }, [memory, userContext]);
 
-  // Scroll to bottom when messages change
   useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
   }, [messages, loading]);
 
   const handleOpen = useCallback(() => {
-    setOpen(o => !o);
+    setOpen((value) => !value);
     setUnread(0);
-    setTimeout(() => inputRef.current?.focus(), 200);
+    window.setTimeout(() => inputRef.current?.focus(), 200);
   }, []);
 
-  const sendMessage = useCallback(async (text?: string): Promise<void> => {
-    const trimmed = (text || inputText).trim();
-    if (!trimmed || loading) return;
+  const sendMessage = useCallback(
+    async (text?: string): Promise<void> => {
+      const trimmed = (text || inputText).trim();
+      if (!trimmed || loading) return;
 
-    const userMsg: ChatMessage = { id: Date.now().toString(), role: 'user', content: trimmed };
-    setMessages(prev => [...prev, userMsg]);
-    setInputText('');
-    setPrompts([]);
+      const userMessage: ChatMessage = { id: Date.now().toString(), role: 'user', content: trimmed };
+      setMessages((prev) => [...prev, userMessage]);
+      setInputText('');
+      setPrompts([]);
 
-    try {
-      // Build history for the API (last 20 messages, excluding the one we just added)
-      const history = messages.slice(-20).map(m => ({ role: m.role, content: m.content }));
+      try {
+        const history = messages.slice(-20).map((message) => ({ role: message.role, content: message.content }));
 
-      const res = await fetch(
-        `${(import.meta.env['VITE_API_BASE_URL'] as string | undefined) || 'http://localhost:3001'}/api/chat`,
-        {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body:    JSON.stringify({ messages: [...history, { role: 'user', content: trimmed }], userContext, memory }),
-        },
-      );
+        const response = await fetch(
+          `${(import.meta.env['VITE_API_BASE_URL'] as string | undefined) || 'http://localhost:3001'}/api/chat`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              messages: [...history, { role: 'user', content: trimmed }],
+              userContext,
+              memory,
+            }),
+          }
+        );
 
-      if (!res.ok) throw new Error('API error');
-      const data = await res.json() as {
-        ok: boolean;
-        reply: string;
-        toolResults?: ToolResult[];
-        updatedContext?: UserContext;
-        updatedMemory?: Record<string, string>;
-        suggestedPrompts?: string[];
-        error?: string;
-      };
+        if (!response.ok) throw new Error('API error');
 
-      if (data.ok) {
-        const aiMsg: ChatMessage = {
-          id:          (Date.now() + 1).toString(),
-          role:        'assistant',
-          content:     data.reply,
-          toolResults: (data.toolResults || []).filter(tr => tr.tool !== 'remember_context'),
+        const data = (await response.json()) as {
+          ok: boolean;
+          reply: string;
+          toolResults?: ToolResult[];
+          updatedContext?: UserContext;
+          updatedMemory?: Record<string, string>;
+          suggestedPrompts?: string[];
+          error?: string;
         };
-        setMessages(prev => [...prev, aiMsg]);
-        if (data.updatedContext) setUserContext(data.updatedContext);
-        if (data.updatedMemory)  setMemory(data.updatedMemory);
-        if (data.suggestedPrompts?.length) setPrompts(data.suggestedPrompts.slice(0, 4));
-        if (!open) setUnread(prev => prev + 1);
-      } else {
-        throw new Error(data.error || 'Unknown error');
-      }
-    } catch {
-      setMessages(prev => [
-        ...prev,
-        {
-          id:      (Date.now() + 1).toString(),
-          role:    'assistant',
-          content: "Sorry, I'm having trouble connecting. Try again or email support@nexushealth.io.",
-        },
-      ]);
-    }
-  }, [inputText, loading, messages, memory, userContext, open]);
 
-  const handleKey = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
-    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void sendMessage(); }
-  }, [sendMessage]);
+        if (!data.ok) throw new Error(data.error || 'Unknown error');
+
+        const assistantMessage: ChatMessage = {
+          id: (Date.now() + 1).toString(),
+          role: 'assistant',
+          content: data.reply,
+          toolResults: (data.toolResults || []).filter((result) => result.tool !== 'remember_context'),
+        };
+
+        setMessages((prev) => [...prev, assistantMessage]);
+        if (data.updatedContext) setUserContext(data.updatedContext);
+        if (data.updatedMemory) setMemory(data.updatedMemory);
+        if (data.suggestedPrompts?.length) setPrompts(data.suggestedPrompts.slice(0, 4));
+        if (!open) setUnread((count) => count + 1);
+      } catch {
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: (Date.now() + 1).toString(),
+            role: 'assistant',
+            content: "Sorry, I'm having trouble connecting. Try again or email support@nexushealth.io.",
+          },
+        ]);
+      }
+    },
+    [inputText, loading, memory, messages, open, userContext]
+  );
+
+  const handleKey = useCallback(
+    (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+      if (event.key === 'Enter' && !event.shiftKey) {
+        event.preventDefault();
+        void sendMessage();
+      }
+    },
+    [sendMessage]
+  );
 
   const clearMemory = useCallback(() => {
     setMemory({});
     setUserContext({});
     localStorage.removeItem('nexusai_memory');
     localStorage.removeItem('nexusai_context');
-    setMessages([{
-      id:      Date.now().toString(),
-      role:    'assistant',
-      content: "Memory cleared! Let's start fresh — what can I help you with?",
-    }]);
+    setMessages([
+      {
+        id: Date.now().toString(),
+        role: 'assistant',
+        content: "Memory cleared! Let's start fresh. What can I help you with?",
+      },
+    ]);
     setPrompts(INITIAL_PROMPTS);
   }, []);
 
@@ -170,113 +180,206 @@ export function ChatWidget(): React.ReactElement {
 
   return (
     <>
-      {/* Floating Action Button */}
       <button
-        className={`nai-fab${open ? ' nai-fab--open' : ''}`}
+        className={`nai-fab fixed z-[9999] flex h-12 items-center gap-2 rounded-full bg-teal-2 text-white shadow-[0_4px_24px_rgba(10,185,147,0.4)] transition hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(10,185,147,0.5)] max-[480px]:bottom-3.5 max-[480px]:right-3 ${
+          open ? 'bottom-7 right-7 w-12 justify-center px-4' : 'bottom-7 right-7 pl-4 pr-5'
+        }`}
         onClick={handleOpen}
         aria-label="Open NexusAI Chat"
       >
-        <span className="nai-fab-icon">{open ? '✕' : '✦'}</span>
-        {!open && <span className="nai-fab-label">NexusAI</span>}
-        {!open && unread > 0 && <span className="nai-fab-badge">{unread}</span>}
-        {!open && <span className="nai-fab-pulse" />}
+        <span className="text-lg leading-none">{open ? '✕' : '✦'}</span>
+        {!open && <span className="text-sm font-bold tracking-[0.01em]">NexusAI</span>}
+        {!open && unread > 0 && (
+          <span className="absolute -right-1.5 -top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full bg-red text-[10px] font-extrabold text-white">
+            {unread}
+          </span>
+        )}
+        {!open && <span className="absolute -right-1 -top-1 h-3 w-3 animate-ping rounded-full bg-teal-2 opacity-70" />}
       </button>
 
-      {/* Chat Panel */}
       {open && (
-        <div className="nai-panel">
-          {/* Header */}
-          <div className="nai-header">
-            <div className="nai-header-left">
-              <div className="nai-avatar">N</div>
+        <div className="fixed bottom-[92px] right-7 z-[9998] flex h-[600px] max-h-[calc(100vh-120px)] w-[400px] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-[20px] border border-[#1e2d3d] bg-[#0f1725] shadow-[0_24px_80px_rgba(0,0,0,0.6),0_0_0_1px_rgba(10,185,147,0.1)] max-[480px]:bottom-[76px] max-[480px]:left-2 max-[480px]:right-2 max-[480px]:w-auto">
+          <div className="flex items-center justify-between border-b border-[#1e2d3d] px-4 py-3.5">
+            <div className="flex items-center gap-2.5">
+              <div className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-2 text-base font-extrabold text-black">
+                N
+              </div>
               <div>
-                <div className="nai-header-title">NexusAI</div>
-                <div className="nai-header-sub">
-                  <span className="nai-online-dot" />
+                <div className="text-sm font-bold text-slate-200">NexusAI</div>
+                <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-green" />
                   24/7 · Learns from you
                 </div>
               </div>
             </div>
-            <div className="nai-header-right">
+
+            <div className="flex items-center gap-2">
               {memoryCount > 0 && (
                 <button
-                  className="nai-mem-btn"
+                  className="flex items-center gap-1 rounded-full border border-[#1e2d3d] bg-[#141e2e] px-2.5 py-1 text-xs text-teal-2 transition hover:border-teal/40"
                   title={`Remembering ${memoryCount} things about you`}
                   onClick={clearMemory}
                 >
-                  🧠 <span className="nai-mem-count">{memoryCount}</span>
+                  <span>🧠</span>
+                  <span className="font-bold">{memoryCount}</span>
                 </button>
               )}
-              <button className="nai-close-btn" onClick={() => setOpen(false)}>✕</button>
+              <button className="p-1 text-base leading-none text-slate-500 transition hover:text-slate-200" onClick={() => setOpen(false)}>
+                ✕
+              </button>
             </div>
           </div>
 
-          {/* Memory bar */}
           {memoryCount > 0 && (
-            <div className="nai-mem-bar">
+            <div className="flex items-center justify-between border-b border-teal/20 bg-teal/8 px-4 py-1.5 text-[11px] text-teal-2">
               <span>
-                🧠 Personalizing for you
+                Personalizing for you
                 {memory['name'] ? ` · Hi, ${memory['name']}` : ''}
                 {memory['role'] ? ` · ${memory['role']}` : ''}
               </span>
-              <button onClick={clearMemory}>Clear</button>
+              <button className="underline" onClick={clearMemory}>
+                Clear
+              </button>
             </div>
           )}
 
-          {/* Messages */}
-          <div className="nai-messages" ref={scrollRef}>
-            {messages.map(msg => (
-              <div key={msg.id} className={`nai-msg nai-msg--${msg.role}`}>
-                {msg.role === 'assistant' && <div className="nai-msg-avatar">N</div>}
-                <div className="nai-msg-body">
-                  {msg.role === 'assistant' && <div className="nai-msg-name">NexusAI</div>}
-                  <div className={`nai-bubble nai-bubble--${msg.role}`}>{msg.content}</div>
-                  {msg.toolResults?.map((tr, i) => (
-                    <div key={i} className="nai-tool-card">
-                      {tr.tool === 'calculate_roi' && (tr.result['results'] as object) && (
+          <div
+            className="flex flex-1 flex-col gap-3.5 overflow-y-auto px-4 py-4 [scrollbar-color:#1e2d3d_transparent] [scrollbar-width:thin]"
+            ref={scrollRef}
+          >
+            {messages.map((message) => (
+              <div
+                key={message.id}
+                className={`flex gap-2 ${message.role === 'user' ? 'max-w-[85%] self-end flex-row-reverse' : 'max-w-[92%] self-start'}`}
+              >
+                {message.role === 'assistant' && (
+                  <div className="mt-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-2 text-xs font-extrabold text-black">
+                    N
+                  </div>
+                )}
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  {message.role === 'assistant' && <div className="text-[10px] text-slate-500">NexusAI</div>}
+                  <div
+                    className={`whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2.5 text-[13px] leading-[1.65] ${
+                      message.role === 'user'
+                        ? 'rounded-br-[4px] bg-teal-2 font-medium text-black'
+                        : 'rounded-bl-[4px] border border-[#1e2d3d] bg-[#141e2e] text-slate-200'
+                    }`}
+                  >
+                    {message.content}
+                  </div>
+
+                  {message.toolResults?.map((result, index) => (
+                    <div key={index} className={toolCardClass}>
+                      {result.tool === 'calculate_roi' && (result.result['results'] as object) && (
                         <>
-                          <div className="nai-tool-header">📊 ROI Calculation</div>
-                          {Object.entries(tr.result['results'] as Record<string, string>).map(([k, v]) => (
-                            <div key={k} className="nai-tool-row">
-                              <span>{k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase())}</span>
-                              <span className={k.includes('roi') || k.includes('recovery') ? 'nai-teal' : ''}>{v}</span>
+                          <div className={toolHeaderClass}>ROI Calculation</div>
+                          {Object.entries(result.result['results'] as Record<string, string>).map(([key, value]) => (
+                            <div key={key} className={toolRowClass}>
+                              <span>{key.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase())}</span>
+                              <span className={key.includes('roi') || key.includes('recovery') ? 'font-semibold text-teal-2' : 'text-slate-200'}>
+                                {value}
+                              </span>
                             </div>
                           ))}
-                          {tr.result['note'] && <div className="nai-tool-note">{tr.result['note'] as string}</div>}
+                          {result.result['note'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-slate-500">{result.result['note'] as string}</div>
+                          )}
                         </>
                       )}
-                      {tr.tool === 'escalate_to_support' && tr.result['ticket_id'] && (
+
+                      {result.tool === 'escalate_to_support' && result.result['ticket_id'] && (
                         <>
-                          <div className="nai-tool-header nai-tool-header--success">✅ Support Ticket Created</div>
-                          <div className="nai-tool-row"><span>Ticket ID</span><span className="nai-teal nai-mono">{tr.result['ticket_id'] as string}</span></div>
-                          <div className="nai-tool-row"><span>Routed To</span><span>{tr.result['routed_to'] as string}</span></div>
+                          <div className="mb-2 text-[11px] font-bold tracking-[0.03em] text-green">Support Ticket Created</div>
+                          <div className={toolRowClass}>
+                            <span>Ticket ID</span>
+                            <span className="font-mono-ui text-[10px] font-semibold text-teal-2">
+                              {result.result['ticket_id'] as string}
+                            </span>
+                          </div>
+                          <div className={toolRowClass}>
+                            <span>Routed To</span>
+                            <span className="text-slate-200">{result.result['routed_to'] as string}</span>
+                          </div>
                         </>
                       )}
-                      {tr.tool === 'request_demo' && tr.result['demo_id'] && (
+
+                      {result.tool === 'request_demo' && result.result['demo_id'] && (
                         <>
-                          <div className="nai-tool-header">🗓 Demo Requested</div>
-                          <div className="nai-tool-row"><span>Confirmation</span><span className="nai-teal nai-mono">{tr.result['demo_id'] as string}</span></div>
-                          {tr.result['what_to_expect'] && <div className="nai-tool-note">{tr.result['what_to_expect'] as string}</div>}
+                          <div className={toolHeaderClass}>Demo Requested</div>
+                          <div className={toolRowClass}>
+                            <span>Confirmation</span>
+                            <span className="font-mono-ui text-[10px] font-semibold text-teal-2">
+                              {result.result['demo_id'] as string}
+                            </span>
+                          </div>
+                          {result.result['what_to_expect'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                              {result.result['what_to_expect'] as string}
+                            </div>
+                          )}
                         </>
                       )}
-                      {tr.tool === 'check_ehr_compatibility' && (
+
+                      {result.tool === 'check_ehr_compatibility' && (
                         <>
-                          <div className="nai-tool-header">🔗 EHR Compatibility</div>
-                          <div className="nai-tool-row"><span>EHR</span><span>{tr.result['ehr_system'] as string}</span></div>
-                          <div className="nai-tool-row"><span>Tier</span><span className="nai-teal">{tr.result['compatibility_tier'] as string}</span></div>
-                          <div className="nai-tool-row"><span>Setup Time</span><span>{tr.result['setup_time'] as string}</span></div>
-                          {tr.result['note'] && <div className="nai-tool-note">{tr.result['note'] as string}</div>}
+                          <div className={toolHeaderClass}>EHR Compatibility</div>
+                          <div className={toolRowClass}>
+                            <span>EHR</span>
+                            <span className="text-slate-200">{result.result['ehr_system'] as string}</span>
+                          </div>
+                          <div className={toolRowClass}>
+                            <span>Tier</span>
+                            <span className="font-semibold text-teal-2">{result.result['compatibility_tier'] as string}</span>
+                          </div>
+                          <div className={toolRowClass}>
+                            <span>Setup Time</span>
+                            <span className="text-slate-200">{result.result['setup_time'] as string}</span>
+                          </div>
+                          {result.result['note'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-slate-500">{result.result['note'] as string}</div>
+                          )}
                         </>
                       )}
-                      {tr.tool === 'get_medical_info' && (
+
+                      {result.tool === 'get_medical_info' && (
                         <>
-                          <div className="nai-tool-header">🏥 Medical Info</div>
-                          {tr.result['code'] && <div className="nai-tool-row"><span>Code</span><span className="nai-teal nai-mono">{tr.result['code'] as string}</span></div>}
-                          {tr.result['meaning'] && <div className="nai-tool-row"><span>Meaning</span><span>{tr.result['meaning'] as string}</span></div>}
-                          {tr.result['category'] && <div className="nai-tool-row"><span>Category</span><span>{tr.result['category'] as string}</span></div>}
-                          {tr.result['tip'] && <div className="nai-tool-note">💡 {tr.result['tip'] as string}</div>}
-                          {tr.result['nexus_tip'] && <div className="nai-tool-note nai-teal">⚡ {tr.result['nexus_tip'] as string}</div>}
-                          {tr.result['definition'] && <div className="nai-tool-note">{tr.result['definition'] as string}</div>}
+                          <div className={toolHeaderClass}>Medical Info</div>
+                          {result.result['code'] && (
+                            <div className={toolRowClass}>
+                              <span>Code</span>
+                              <span className="font-mono-ui text-[10px] font-semibold text-teal-2">
+                                {result.result['code'] as string}
+                              </span>
+                            </div>
+                          )}
+                          {result.result['meaning'] && (
+                            <div className={toolRowClass}>
+                              <span>Meaning</span>
+                              <span className="text-slate-200">{result.result['meaning'] as string}</span>
+                            </div>
+                          )}
+                          {result.result['category'] && (
+                            <div className={toolRowClass}>
+                              <span>Category</span>
+                              <span className="text-slate-200">{result.result['category'] as string}</span>
+                            </div>
+                          )}
+                          {result.result['tip'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                              Tip: {result.result['tip'] as string}
+                            </div>
+                          )}
+                          {result.result['nexus_tip'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-teal-2">
+                              Nexus tip: {result.result['nexus_tip'] as string}
+                            </div>
+                          )}
+                          {result.result['definition'] && (
+                            <div className="mt-1.5 text-[10px] leading-relaxed text-slate-500">
+                              {result.result['definition'] as string}
+                            </div>
+                          )}
                         </>
                       )}
                     </div>
@@ -284,51 +387,63 @@ export function ChatWidget(): React.ReactElement {
                 </div>
               </div>
             ))}
+
             {loading && (
-              <div className="nai-msg nai-msg--assistant">
-                <div className="nai-msg-avatar">N</div>
-                <div className="nai-msg-body">
-                  <div className="nai-msg-name">NexusAI</div>
-                  <div className="nai-bubble nai-bubble--assistant nai-typing">
-                    <span /><span /><span />
+              <div className="flex max-w-[92%] self-start gap-2">
+                <div className="mt-4 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-teal-2 text-xs font-extrabold text-black">
+                  N
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col gap-1">
+                  <div className="text-[10px] text-slate-500">NexusAI</div>
+                  <div className="flex items-center gap-1.5 rounded-2xl rounded-bl-[4px] border border-[#1e2d3d] bg-[#141e2e] px-4 py-3">
+                    <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-slate-500 [animation-delay:0ms]" />
+                    <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-slate-500 [animation-delay:150ms]" />
+                    <span className="h-[7px] w-[7px] animate-bounce rounded-full bg-slate-500 [animation-delay:300ms]" />
                   </div>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Suggested prompts */}
           {prompts.length > 0 && !loading && (
-            <div className="nai-prompts">
-              {prompts.map(p => (
-                <button key={p} className="nai-prompt-chip" onClick={() => void sendMessage(p)}>
-                  {p}
+            <div className="flex gap-1.5 overflow-x-auto border-t border-[#1e2d3d] px-3.5 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {prompts.map((prompt) => (
+                <button
+                  key={prompt}
+                  className="shrink-0 rounded-full border border-teal/25 bg-[#141e2e] px-3 py-1.5 text-[11px] font-semibold text-teal-2 transition hover:bg-teal/10"
+                  onClick={() => void sendMessage(prompt)}
+                >
+                  {prompt}
                 </button>
               ))}
             </div>
           )}
 
-          {/* Input */}
-          <div className="nai-input-row">
+          <div className="flex items-end gap-2 border-t border-[#1e2d3d] px-3.5 py-2.5">
             <textarea
               ref={inputRef}
-              className="nai-input"
+              className="max-h-[100px] flex-1 resize-none rounded-[14px] border border-[#1e2d3d] bg-[#141e2e] px-3.5 py-2.5 text-[13px] leading-6 text-slate-200 outline-none transition placeholder:text-slate-500 focus:border-teal/40"
               value={inputText}
-              onChange={e => setInputText(e.target.value)}
+              onChange={(event) => setInputText(event.target.value)}
               onKeyDown={handleKey}
               placeholder="Ask me anything..."
               rows={1}
               maxLength={2000}
             />
             <button
-              className={`nai-send${(!inputText.trim() || loading) ? ' nai-send--disabled' : ''}`}
+              className={`flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-teal-2 text-lg font-extrabold text-black transition ${
+                !inputText.trim() || loading ? 'cursor-default opacity-35' : ''
+              }`}
               onClick={() => void sendMessage()}
               disabled={!inputText.trim() || loading}
             >
-              {loading ? <span className="nai-spinner" /> : '↑'}
+              {loading ? <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" /> : '↑'}
             </button>
           </div>
-          <div className="nai-footer-note">NexusAI · Powered by Claude · Learns from you</div>
+
+          <div className="px-4 pb-2.5 text-center text-[10px] text-slate-700">
+            NexusAI · Powered by Claude · Learns from you
+          </div>
         </div>
       )}
     </>

@@ -3,7 +3,7 @@
  *
  * Route: /
  *
- * AppShell (navbar, mobile nav, modal, cursor, toasts, floating CTA) is
+ * AppShell (navbar, mobile nav, modal, toasts, floating CTA) is
  * provided by the Providers wrapper in layout/providers/index.tsx.
  *
  * This component owns:
@@ -117,7 +117,7 @@ export default function Home(): React.ReactElement {
             </div>
           ))}
 
-          <div style={{ maxWidth: '860px' }}>
+          <div className="max-w-[860px]">
             <div className="hero-badge">
               <div className="blink-dot" />
               LIVE PILOT — 5 ORACLE CERNER HOSPITALS IN INTEGRATION
@@ -127,7 +127,7 @@ export default function Home(): React.ReactElement {
               <span className="l2">One intelligent platform.</span>
               <span className="l3">Real denied revenue, recovered.</span>
             </h1>
-            <p className="sub h-sub" style={{ marginBottom: '40px' }}>
+            <p className="sub h-sub mb-10">
               NexusHealth is the AI layer connecting patient records across every EHR — and the
               denial recovery engine that reduces hospital claim rejection rates from 22% to 9%,
               recovering millions in lost revenue.
@@ -162,7 +162,7 @@ export default function Home(): React.ReactElement {
               <div className="hs-num">22→9%</div>
               <div className="hs-lbl">
                 Projected denial rate reduction<br />with NexusHealth AI
-                <sup style={{ fontSize: '.5em', color: 'var(--text3)' }}>¹</sup>
+                <sup className="text-[.5em] text-text-3">¹</sup>
               </div>
             </div>
             <div>
@@ -177,11 +177,11 @@ export default function Home(): React.ReactElement {
               <div className="hs-num">2.6–5.8×</div>
               <div className="hs-lbl">
                 Projected hospital ROI<br />across pilot cohort
-                <sup style={{ fontSize: '.5em', color: 'var(--text3)' }}>¹</sup>
+                <sup className="text-[.5em] text-text-3">¹</sup>
               </div>
             </div>
           </div>
-          <p style={{ fontSize: '.62rem', color: 'var(--text3)', marginTop: '14px', textAlign: 'center' }}>
+          <p className="mt-3.5 text-center text-[0.62rem] text-text-3">
             <sup>¹</sup> Projected based on pilot modeling and industry benchmarks. Individual hospital results vary by claim volume, payer mix, and EHR configuration.
           </p>
         </div>
